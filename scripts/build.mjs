@@ -969,11 +969,19 @@ function buildOrgGraphNodes(config, urlHelpers) {
     })),
   ];
 
+  const logoObject = {
+    '@type': 'ImageObject',
+    url: urlHelpers.abs('/assets/media/xicheng-logo.webp'),
+    width: 250,
+    height: 250,
+  };
+
   const orgNode = {
     '@type': 'Organization',
     '@id': orgId,
     name: pub.name,
     url: ensureHttpsUrl(pub.url, 'https://xicheng-lab.com'),
+    logo: logoObject,
     email: pub.email,
     telephone: pub.telephone,
     // Strictly ONLY the hub's own GitHub repo in sameAs (zero sibling XICHENG commercial domains!)
@@ -1001,6 +1009,7 @@ function buildOrgGraphNodes(config, urlHelpers) {
       name: parent.name,
       legalName: parent.legalName,
       url: ensureHttpsUrl(parent.url, 'https://plastic-xc.com'),
+      logo: logoObject,
       foundingDate: parent.established,
       location: locations,
     },
