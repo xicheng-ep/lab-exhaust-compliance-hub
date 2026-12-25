@@ -2,20 +2,21 @@
   <div class="container">
     <div class="subhero-row">
       <div class="subhero-main">
-        <span class="hero-kicker">{{ARTICLE_CATEGORY}}</span>
+        <span class="section-eyebrow">{{ARTICLE_CATEGORY}}</span>
         <h1>{{ARTICLE_TITLE}}</h1>
         <p class="subhero-brief">{{ARTICLE_SUBTITLE}}</p>
         <div class="doc-meta-strip">
-          <span>Published: <time datetime="{{ARTICLE_DATE_PUBLISHED}}">{{ARTICLE_DATE_PUBLISHED}}</time></span>
-          <span>Updated: <time datetime="{{ARTICLE_DATE_MODIFIED}}">{{ARTICLE_DATE_MODIFIED}}</time></span>
-          <span>Read Time: <strong>{{ARTICLE_READING_TIME}}</strong></span>
+          <span>Published <time datetime="{{ARTICLE_DATE_PUBLISHED}}">{{ARTICLE_DATE_PUBLISHED}}</time></span>
+          <span>&middot;</span>
+          <span>Updated <time datetime="{{ARTICLE_DATE_MODIFIED}}">{{ARTICLE_DATE_MODIFIED}}</time></span>
+          <span>&middot;</span>
+          <span>{{ARTICLE_READING_TIME}}</span>
         </div>
       </div>
 
       <div class="subhero-actions no-print">
-        <a class="btn btn-hero-primary btn-sm" href="{{BASE_PATH}}/standards/#geo-compliance-screener">Lab VAV Screener</a>
         <details class="cite-popover">
-          <summary class="btn btn-dark-ghost btn-sm">Cite &amp; Export &#9662;</summary>
+          <summary class="btn btn-outline btn-sm">Cite &#9662;</summary>
           <div class="cite-popover-panel" role="group" aria-label="Article citation and export actions">
             <span class="popover-section-label">Copy Citation</span>
             <button type="button" class="popover-item" data-copy-citation="apa">Copy APA Citation</button>
@@ -23,32 +24,26 @@
             <button type="button" class="popover-item" data-copy-citation="bibtex">Copy BibTeX Entry</button>
             <button type="button" class="popover-item" data-copy-citation="markdown">Copy Markdown Link</button>
             <div class="popover-divider"></div>
-            <span class="popover-section-label">Export &amp; Print</span>
+            <span class="popover-section-label">Export</span>
             <a class="popover-item" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Plain Markdown (.md)</a>
-            <button type="button" class="popover-item" data-print-page>Print A4 PDF</button>
           </div>
         </details>
+        <button type="button" class="btn btn-outline btn-sm" data-print-page>Print A4</button>
       </div>
     </div>
   </div>
 </header>
 
-<div class="container" style="padding-top:1.5rem;padding-bottom:2.5rem;">
+<div class="container doc-canvas-wrap">
   <div class="article-layout">
     <article class="article-main" data-article-slug="{{ARTICLE_SLUG}}">
       <section class="geo-answer-box" aria-label="Direct laboratory technical answer">
-        <div class="geo-answer-label">
-          <span>Direct Technical Answer</span>
-          <span class="badge badge-info">Lab Compliance Guide</span>
-        </div>
         <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
-        <div class="badge-list" style="margin-top:0.85rem;">
-          {{STANDARDS_CITED_BADGES_HTML}}
-        </div>
+        {{STANDARDS_CITED_BADGES_HTML}}
       </section>
 
-      <section class="callout callout-info" aria-label="Key laboratory engineering takeaways">
-        <span class="callout-title">Key Laboratory Engineering Takeaways</span>
+      <section class="doc-takeaways" aria-label="Key laboratory engineering takeaways">
+        <p class="doc-takeaways-title">Key Engineering Takeaways</p>
         <div class="takeaways-slot">
           {{KEY_TAKEAWAYS_HTML}}
         </div>
@@ -62,73 +57,65 @@
         {{ARTICLE_BODY_HTML}}
       </div>
 
-      <aside class="screener-handoff" style="margin-top:2rem;" aria-label="Laboratory ventilation engineering review handoff">
+      <aside class="doc-handoff-bar" aria-label="Laboratory ventilation engineering review handoff">
         <div>
-          <strong style="display:block;color:var(--ink-primary);margin-bottom:0.25rem;">Need PP Fume Hood Drawings, VAV Valve Sizing, or Rooftop Scrubber Integration?</strong>
+          <strong class="doc-handoff-title">Need PP Fume Hood Drawings, VAV Valve Schedules, or Rooftop Scrubber Integration?</strong>
           <p>
             Validate hood counts and VAV turndown in the <a href="{{BASE_PATH}}/standards/#geo-compliance-screener">Lab Exhaust &amp; VAV Screener</a>,
-            request indoor fume hood &amp; lab ventilation engineering via XICHENG LAB, or relay rooftop acid-mist scrubber integration to the flagship XICHENG EP LTD engineering team.
+            request indoor laboratory ventilation engineering via XICHENG LAB, or relay rooftop wet scrubber integration to XICHENG EP LTD.
           </p>
         </div>
-        <div class="screener-handoff-actions">
-          <a class="btn btn-primary" href="{{RFQ_HANDOFF_URL}}" target="_blank" rel="noopener">
-            Lab Fume Hood Review &rarr;
-          </a>
-          <a class="btn btn-sm" href="{{FLAGSHIP_RELAY_URL}}" target="_blank" rel="noopener">
-            Rooftop Scrubber Relay &rarr;
-          </a>
+        <div class="doc-handoff-actions">
+          <a class="btn btn-primary" href="{{RFQ_HANDOFF_URL}}" target="_blank" rel="noopener">Lab Fume Hood Review &rarr;</a>
+          <a class="text-action-link" href="{{FLAGSHIP_RELAY_URL}}" target="_blank" rel="noopener">Rooftop Scrubber Relay &rarr;</a>
         </div>
       </aside>
     </article>
 
     <aside class="doc-sidebar" aria-label="Document navigation and control panel">
-      <div class="sidebar-card">
+      <div class="sidebar-rail">
         <p class="sidebar-title">On This Page</p>
         <nav class="toc-nav" aria-label="Table of contents">
           {{TOC_HTML}}
         </nav>
-      </div>
 
-      <div class="sidebar-card">
+        <div class="sidebar-divider"></div>
+
         <p class="sidebar-title">Engineering Companion</p>
-        <ul class="toc-list mono" style="font-size:0.78rem;">
-          <li><a href="{{BASE_PATH}}/standards/#geo-compliance-screener">Lab VAV Screener Tool</a></li>
+        <ul class="toc-list">
+          <li><a href="{{BASE_PATH}}/standards/#geo-compliance-screener">Lab VAV Calculation Sheet</a></li>
           <li><a href="{{BASE_PATH}}/api/standards.json">standards.json API</a></li>
           <li><a href="{{BASE_PATH}}/api/benchmarks.csv">benchmarks.csv Dataset</a></li>
           <li><a href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Plain Markdown (.md)</a></li>
           <li><a href="{{BASE_PATH}}/llms.txt">Registry llms.txt</a></li>
         </ul>
-      </div>
 
-      <div class="sidebar-card">
-        <p class="sidebar-title">Document Control</p>
-        <dl class="geo-meta-dl" style="grid-template-columns:1fr;margin-top:0;padding-top:0;border-top:0;">
+        <div class="sidebar-divider"></div>
+
+        <dl class="sidebar-meta">
           <div>
-            <dt>Document Slug</dt>
-            <dd>{{ARTICLE_SLUG}}</dd>
+            <dt>Document ID</dt>
+            <dd><code>{{ARTICLE_SLUG}}</code></dd>
           </div>
           <div>
             <dt>Last Modified</dt>
             <dd><time datetime="{{ARTICLE_DATE_MODIFIED}}">{{ARTICLE_DATE_MODIFIED}}</time></dd>
           </div>
-          <div>
-            <dt>Canonical URL</dt>
-            <dd style="word-break:break-all;font-size:0.74rem;font-weight:500;">{{CANONICAL_URL}}</dd>
-          </div>
+          <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
         </dl>
       </div>
     </aside>
   </div>
 </div>
 
-<section class="section section-surface" aria-labelledby="related-articles-heading">
+<section class="section section-stone" aria-labelledby="related-articles-heading">
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="section-kicker">Continue Reading</span>
+        <span class="section-eyebrow">Continue Reading</span>
         <h2 id="related-articles-heading">Related Laboratory Ventilation Reference Guides</h2>
       </div>
-      <a class="btn btn-sm" href="{{BASE_PATH}}/#engineering-guides">All Lab Guides &rarr;</a>
+      <a class="text-action-link" href="{{BASE_PATH}}/#engineering-guides">All Lab Guides &rarr;</a>
     </div>
     <div class="related-articles-wrap">
       {{RELATED_ARTICLES_HTML}}

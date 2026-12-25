@@ -2,18 +2,16 @@
   <div class="container">
     <div class="subhero-row">
       <div class="subhero-main">
-        <span class="hero-kicker">7-Standard Laboratory Ventilation Registry</span>
-        <h1>{{PAGE_HEADING}}</h1>
-        <div class="doc-meta-strip">
-          <span>Frameworks: <strong>7 International Lab Standards</strong></span>
-          <span>Last Verified: <time datetime="{{LAST_VERIFIED}}">{{LAST_VERIFIED}}</time></span>
+        <div class="subhero-kicker-row">
+          <span class="section-eyebrow">03 &middot; Laboratory Ventilation Workbench</span>
+          <span class="subhero-inline-meta">7 International Lab Standards &middot; Verified <time datetime="{{LAST_VERIFIED}}">{{LAST_VERIFIED}}</time></span>
         </div>
+        <h1>{{PAGE_HEADING}}</h1>
       </div>
 
       <div class="subhero-actions no-print">
-        <a class="btn btn-hero-primary btn-sm" href="#geo-compliance-screener">Jump to VAV Screener</a>
         <details class="cite-popover">
-          <summary class="btn btn-dark-ghost btn-sm">Cite &amp; Export &#9662;</summary>
+          <summary class="btn btn-outline btn-sm">Cite &#9662;</summary>
           <div class="cite-popover-panel" role="group" aria-label="Citation and dataset export options">
             <span class="popover-section-label">Copy Citation</span>
             <button type="button" class="popover-item" data-copy-citation="apa">Copy APA Citation</button>
@@ -21,60 +19,46 @@
             <button type="button" class="popover-item" data-copy-citation="bibtex">Copy BibTeX Entry</button>
             <button type="button" class="popover-item" data-copy-citation="markdown">Copy Markdown Link</button>
             <div class="popover-divider"></div>
-            <span class="popover-section-label">Data &amp; Print</span>
+            <span class="popover-section-label">Open Data Files</span>
             <a class="popover-item" href="{{BASE_PATH}}/api/standards.json">Download standards.json</a>
             <a class="popover-item" href="{{BASE_PATH}}/api/benchmarks.csv">Download benchmarks.csv</a>
             <a class="popover-item" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Plain Markdown (.md)</a>
-            <button type="button" class="popover-item" data-print-page>Print A4 Datasheet</button>
           </div>
         </details>
+        <button type="button" class="btn btn-outline btn-sm" data-print-page>Print A4</button>
         <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
       </div>
     </div>
   </div>
 </header>
 
-<div class="container" style="padding-top:1.25rem;">
-  <section class="geo-answer-box" aria-label="Direct laboratory compliance standards summary">
-    <div class="geo-answer-label">
-      <span>Direct Laboratory Standards Summary</span>
-      <span class="badge badge-info">Verified {{LAST_VERIFIED}}</span>
-    </div>
-    <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
-  </section>
-
-  <div class="callout callout-info" role="note">
-    <span class="callout-title">As-Installed Testing &amp; EHS Commissioning Notice</span>
-    <p>{{STANDARDS_DISCLAIMER}}</p>
-  </div>
-</div>
-
-<section class="section" aria-labelledby="screener-heading">
+<section class="section section-workbench" aria-labelledby="screener-heading">
   <div class="container">
-    <section id="geo-compliance-screener" class="screener-section" data-screener-mode="full" aria-labelledby="screener-heading">
-      <div class="screener-topbar">
-        <div>
-          <span class="section-kicker">Interactive Laboratory HVAC Workbench</span>
-          <h2 id="screener-heading">ASHRAE 110 / EN 14175 Laboratory Fume Hood &amp; VAV Airflow Screener</h2>
-        </div>
-        <span class="badge badge-info">Deterministic &middot; Shareable #hash URL</span>
-      </div>
+    <section class="geo-answer-box" aria-label="Direct laboratory compliance standards summary">
+      <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
+    </section>
 
+    <section id="geo-compliance-screener" class="screener-section" data-screener-mode="full" aria-labelledby="screener-heading">
+      <h2 id="screener-heading" class="sr-only">ASHRAE 110 / EN 14175 Laboratory Fume Hood &amp; VAV Airflow Calculation Sheet</h2>
       <div class="screener-interactive-mount" data-screener-root></div>
+
+      <p class="workbench-footnote" role="note">
+        <strong>As-Installed Commissioning Basis:</strong> {{STANDARDS_DISCLAIMER}}
+      </p>
 
       <div class="screener-fallback-wrap" data-screener-fallback>
         <div class="section-header" style="margin-bottom:0.75rem;">
           <div>
-            <span class="section-kicker">Complete Reference Matrix</span>
+            <span class="section-eyebrow">Complete Reference Matrix</span>
             <h3 id="matrix-heading" style="margin:0;">Seven-Standard Laboratory Fume Hood &amp; Room Containment Table</h3>
           </div>
-          <a class="btn btn-sm" href="{{BASE_PATH}}/api/standards.json">Raw JSON API</a>
+          <a class="text-action-link" href="{{BASE_PATH}}/api/standards.json">standards.json API &rarr;</a>
         </div>
 
         <div class="table-filter-bar no-print">
           <label for="filter-standards-matrix" class="sr-only">Filter seven laboratory ventilation standards table</label>
           <input id="filter-standards-matrix" type="search" class="table-search-input" data-table-filter="standards-matrix-table" placeholder="Filter by code (ASHRAE-110, EN-14175, SEFA-1, NFPA-45, OSHA), face velocity, or hazard..." autocomplete="off">
-          <span class="mono" style="font-size:0.785rem;color:var(--ink-muted);" data-table-count="standards-matrix-table">7 International Standards</span>
+          <span class="table-count-label" data-table-count="standards-matrix-table">7 International Standards</span>
         </div>
 
         <p class="table-swipe-hint" aria-hidden="true">&larr; Swipe horizontally to inspect face velocity, sash opening, containment &amp; ACH &rarr;</p>
@@ -86,27 +70,28 @@
   </div>
 </section>
 
-<section class="section section-surface" aria-labelledby="red-flags-heading">
+<section class="section section-stone" aria-labelledby="red-flags-heading">
   <div class="container">
-    <span class="section-kicker">Mandatory Laboratory Safety Interlocks</span>
+    <span class="section-eyebrow">Mandatory Laboratory Safety Interlocks</span>
     <h2 id="red-flags-heading" style="margin-top:0;border:0;padding:0;">Five Critical Fume Hood &amp; Room Containment Red Flags</h2>
 
-    <div class="card-grid card-grid-3" style="margin-top:1.25rem;">
-      <div class="callout callout-danger" style="margin:0;">
-        <span class="callout-title">Red Flag 1 &amp; 2 &middot; Perchloric Acid &amp; HF Duty</span>
+    <div class="swiss-grid swiss-grid-3" style="margin-top:1.25rem;">
+      <div class="gate-summary-cell gate-cell-danger">
+        <span class="gate-summary-title"><span class="status-dot dot-danger" aria-hidden="true"></span>Perchloric Acid &amp; HF Duty</span>
         <p><strong>Perchloric Acid:</strong> Mandates a dedicated wash-down hood, vertical wash-down duct, and dedicated fan with zero organic sealants; never manifold with other fume hoods.</p>
         <p><strong>HF Digestion:</strong> Strictly bans tempered glass sashes and fiberglass FRP liners due to rapid silica etching; specify polycarbonate/acrylic sash and Virgin PP-H or PVDF liner.</p>
       </div>
 
-      <div class="callout callout-warn" style="margin:0;">
-        <span class="callout-title">Red Flag 3 &amp; 4 &middot; Face Velocity Extremes</span>
+      <div class="gate-summary-cell gate-cell-warn">
+        <span class="gate-summary-title"><span class="status-dot dot-warn" aria-hidden="true"></span>Face Velocity Extremes</span>
         <p><strong>Below 0.30 m/s (&lt;60 FPM):</strong> High risk of containment failure whenever corridor/diffuser cross-drafts exceed <code>0.15 m/s</code> or operators walk past the hood face.</p>
         <p><strong>Above 0.60 m/s (&gt;120 FPM):</strong> Triggers turbulent wake eddy rollback at the operator&rsquo;s chest while sharply inflating conditioned make-up air (MUA) operating energy.</p>
       </div>
 
-      <div class="callout callout-info" style="margin:0;">
-        <span class="callout-title">Red Flag 5 &middot; Flammable Solvents &amp; Rooftop Boundary</span>
-        <p><strong>Flammable Solvents (NFPA 45):</strong> Require Class I Div 1/2 electrical ratings, spark-resistant blowers, and electrically grounded PPs-el or metallic ducting. Where acid exhaust requires rooftop wet scrubbing, relay stack sizing cleanly to the <a href="https://xicheng-ep.github.io/industrial-emissions-compliance-hub/standards/" rel="noopener">Industrial Emissions Compliance Hub</a>.</p>
+      <div class="gate-summary-cell gate-cell-info">
+        <span class="gate-summary-title"><span class="status-dot dot-info" aria-hidden="true"></span>Flammable Solvents &amp; Rooftop Boundary</span>
+        <p><strong>Flammable Solvents (NFPA 45):</strong> Require Class I Div 1/2 electrical ratings, spark-resistant blowers, and electrically grounded PPs-el or metallic ducting.</p>
+        <p>Where acid exhaust requires rooftop wet scrubbing, relay stack sizing to the <a href="https://xicheng-ep.github.io/industrial-emissions-compliance-hub/standards/" rel="noopener">Industrial Emissions Compliance Hub</a>.</p>
       </div>
     </div>
   </div>
@@ -116,47 +101,45 @@
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="section-kicker">Issuing Authority &amp; Testing Scope</span>
+        <span class="section-eyebrow">Issuing Authority &amp; Full Testing Scope</span>
         <h2 id="standards-cards-heading">Standard-by-Standard Laboratory Compliance Profiles</h2>
       </div>
-      <a class="btn btn-sm" href="{{BASE_PATH}}/methodology/">Airflow &amp; VAV Sizing Basis &rarr;</a>
+      <a class="text-action-link" href="{{BASE_PATH}}/methodology/">Airflow &amp; VAV Sizing Basis &rarr;</a>
     </div>
-    <div class="card-grid card-grid-2">
+    <div class="profile-grid">
       {{STANDARDS_DETAIL_CARDS_HTML}}
     </div>
   </div>
 </section>
 
-<section class="section section-surface" aria-labelledby="standards-diagrams-heading">
+<section class="section section-stone" aria-labelledby="standards-diagrams-heading">
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="section-kicker">Engineering Airflow Reference</span>
+        <span class="section-eyebrow">Engineering Airflow Reference</span>
         <h2 id="standards-diagrams-heading">Fume Hood Aerodynamic Zones &amp; Room Pressure Cascade</h2>
       </div>
     </div>
 
     <div class="diagram-stack">
       <figure class="figure-diagram figure-editorial">
-        <div class="figure-header">
-          <span>FIG 1. PP/FRP Fume Hood Airflow Zones &amp; VAV Venturi Valve</span>
-          <a href="{{DIAGRAM_HOOD_URL}}">Open Full SVG &rarr;</a>
-        </div>
         <div class="figure-canvas">
           <img src="{{DIAGRAM_HOOD_URL}}" alt="PP/FRP laboratory fume hood cross-section depicting aerodynamic airfoil sill, 450 to 500 mm working sash stop, 0.30 to 0.50 m/s laminar face velocity, 3-slot rear baffle, top exhaust collar, and fast-response VAV Venturi valve" width="1120" height="660" decoding="async">
         </div>
-        <figcaption class="figure-caption">Aerodynamic sash geometry, 3-slot baffle capture, and mandatory chemical safety gates.</figcaption>
+        <figcaption class="figure-caption">
+          <span><strong>Fig. 1</strong> &mdash; PP/FRP fume hood aerodynamic sash geometry, 3-slot rear baffle capture, and mandatory chemical safety gates.</span>
+          <a class="figure-open-link" href="{{DIAGRAM_HOOD_URL}}">Open SVG &nearr;</a>
+        </figcaption>
       </figure>
 
       <figure class="figure-diagram figure-editorial">
-        <div class="figure-header">
-          <span>FIG 2. Negative-Pressure Containment Cascade (0 &rarr; -5 &rarr; -15 Pa)</span>
-          <a href="{{DIAGRAM_CASCADE_URL}}">Open Full SVG &rarr;</a>
-        </div>
         <div class="figure-canvas">
           <img src="{{DIAGRAM_CASCADE_URL}}" alt="Three-zone laboratory negative-pressure containment cascade stepping from 0 Pa corridor to -5 Pa ante-room and -15 Pa acid laboratory with VAV volumetric tracking offset and rooftop scrubber interface boundary" width="1120" height="620" decoding="async">
         </div>
-        <figcaption class="figure-caption">Supply/exhaust VAV volumetric offset tracking and indoor-to-rooftop system boundary.</figcaption>
+        <figcaption class="figure-caption">
+          <span><strong>Fig. 2</strong> &mdash; Supply/exhaust VAV volumetric offset tracking and indoor-to-rooftop system boundary.</span>
+          <a class="figure-open-link" href="{{DIAGRAM_CASCADE_URL}}">Open SVG &nearr;</a>
+        </figcaption>
       </figure>
     </div>
   </div>
@@ -166,16 +149,16 @@
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="section-kicker">Applied Facility Design Cases</span>
+        <span class="section-eyebrow">Applied Facility Design Cases</span>
         <h2 id="standards-bench-heading">Laboratory Exhaust &amp; VAV Sizing Benchmark Matrix</h2>
       </div>
-      <a class="btn btn-sm btn-teal" href="{{BASE_PATH}}/api/benchmarks.csv">Download CSV</a>
+      <a class="btn btn-sm btn-outline" href="{{BASE_PATH}}/api/benchmarks.csv">Download CSV</a>
     </div>
 
     <div class="table-filter-bar no-print">
       <label for="filter-standards-benchmarks" class="sr-only">Filter applied laboratory exhaust benchmarks</label>
       <input id="filter-standards-benchmarks" type="search" class="table-search-input" data-table-filter="benchmarks-table" placeholder="Filter benchmark scenarios by facility, standard, control mode, pressure, or liner..." autocomplete="off">
-      <span class="mono" style="font-size:0.785rem;color:var(--ink-muted);" data-table-count="benchmarks-table">12 Applied Lab Scenarios</span>
+      <span class="table-count-label" data-table-count="benchmarks-table">12 Applied Lab Scenarios</span>
     </div>
 
     <p class="table-swipe-hint" aria-hidden="true">&larr; Swipe horizontally to compare benchmark columns &rarr;</p>

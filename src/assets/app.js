@@ -1150,7 +1150,7 @@
       alertLines,
       ``,
       `## Reference & Engineering Handoff Links`,
-      `- Shareable Pre-Screening State: ${shareableUrl}`,
+      `- Shareable Specification Link: ${shareableUrl}`,
       `- Lab Fume Hood & VAV Review (\`xicheng-lab.com\`): ${rfqHandoffUrl}`,
       `- Rooftop Exhaust Scrubber Compliance Relay: ${rooftopScrubberUrl}`,
       ``,
@@ -1215,8 +1215,8 @@
         alerts.length ? alerts.map((a) => `${a.severity.toUpperCase()}:${a.code}`).join(" | ") : "NONE",
         alerts.length ? alerts.map((a) => a.title).join(" ; ") : "No active red flags",
       ],
-      ["Shareable_State_URL", shareableUrl, "#hash state link (zero query params)"],
-      ["Lab_Engineering_Handoff_URL", rfqHandoffUrl, "Clean #hash handoff to xicheng-lab.com"],
+      ["Shareable_State_URL", shareableUrl, "Prefilled specification link (zero query params)"],
+      ["Lab_Engineering_Handoff_URL", rfqHandoffUrl, "Prefilled laboratory engineering review link (xicheng-lab.com)"],
       ["Rooftop_Scrubber_Relay_URL", rooftopScrubberUrl, "Process-boundary relay to industrial-emissions hub"],
     ];
 
@@ -1307,19 +1307,12 @@
       container.querySelector("[data-screener-mount]") ||
       container.querySelector(".screener-interactive-mount");
 
-    const hasTopbar = Boolean(container.querySelector(".screener-topbar"));
-
     let mountEl = existingMount;
     if (!mountEl) {
       mountEl = document.createElement("div");
       mountEl.className = "screener-interactive-mount";
       mountEl.setAttribute("data-screener-root", "");
-      const topbar = container.querySelector(".screener-topbar");
-      if (topbar && topbar.parentNode === container) {
-        topbar.insertAdjacentElement("afterend", mountEl);
-      } else {
-        container.insertBefore(mountEl, container.firstChild);
-      }
+      container.insertBefore(mountEl, container.firstChild);
     }
 
     const stdOptions = dataset.standards
@@ -1353,92 +1346,111 @@
       )
       .join("");
 
-    const topbarHtml = hasTopbar
-      ? ""
-      : `<div class="screener-topbar">
-          <div>
-            <h2>ASHRAE 110 / EN 14175 Laboratory Fume Hood &amp; VAV Airflow Screener</h2>
-          </div>
-          <span class="badge badge-info">100% Browser-Side · Zero Login</span>
-        </div>`;
-
     mountEl.innerHTML = `
-      ${topbarHtml}
-      <div class="screener-workbench" data-mode="${escapeHtml(mode)}">
-        <form class="screener-inputs" id="geo-lab-screener-form" novalidate aria-label="Laboratory fume hood and VAV exhaust screening parameters">
-          <div class="screener-form-grid">
-            <div class="screener-field screener-field-full">
-              <label for="ls-std">Governing Standard (${dataset.standards.length} Lab Ventilation Standards)</label>
-              <select id="ls-std" name="std">${stdOptions}</select>
-            </div>
+      <div class="calc-shell" data-mode="${escapeHtml(mode)}">
+        <div class="calc-tabbar no-print">
+          <div class="calc-tabs" role="tablist" aria-label="Laboratory airflow control mode">
+            <button type="button" class="calc-tab is-active" role="tab" data-mode-tab="vav" aria-selected="true">VAV Venturi Valve</button>
+            <button type="button" class="calc-tab" role="tab" data-mode-tab="cav" aria-selected="false">CAV Constant Volume</button>
+          </div>
+          <button type="button" class="calc-reset-link" id="ls-reset-btn">Reset Defaults</button>
+        </div>
 
-            <div class="screener-field">
-              <label for="ls-width">Hood Width (mm / ft)</label>
-              <select id="ls-width" name="width">${widthOptions}</select>
-            </div>
-
-            <div class="screener-field">
-              <label for="ls-sash">Working Sash Opening</label>
-              <select id="ls-sash" name="sash">${sashOptions}</select>
-            </div>
-
-            <div class="screener-field">
-              <label for="ls-vel">Target Face Velocity (m/s) <span id="ls-vel-fpm" class="mono" style="font-weight: 600; color: var(--accent-primary, #0b5d8a);"></span></label>
-              <input id="ls-vel" name="vel" type="number" min="0.15" max="0.90" step="0.01" inputmode="decimal" required>
-              <span id="ls-vel-clamp-note" class="screener-clamp-note" role="alert" aria-live="polite" hidden></span>
-            </div>
-
-            <div class="screener-field">
-              <label for="ls-hoods">Number of Hoods (1–20)</label>
-              <input id="ls-hoods" name="hoods" type="number" min="1" max="20" step="1" inputmode="numeric" required>
-              <span id="ls-hoods-clamp-note" class="screener-clamp-note" role="alert" aria-live="polite" hidden></span>
-            </div>
-
-            <div class="screener-field screener-field-full">
-              <label for="ls-duty">Chemical Duty &amp; Hazard Class</label>
-              <select id="ls-duty" name="duty">${dutyOptions}</select>
-            </div>
-
-            <div class="screener-field screener-field-full">
-              <label for="ls-mode">Airflow Control Strategy</label>
-              <select id="ls-mode" name="mode">${controlOptions}</select>
-            </div>
-
-            <div class="screener-field screener-field-full">
-              <label for="ls-idle">Sash-Closed Idle Share for VAV Turndown: <strong id="ls-idle-val" class="mono">60%</strong> <span style="font-weight: 400; color: var(--ink-muted);">(0–80%, 30% min box floor)</span></label>
-              <div class="screener-input-row">
-                <input id="ls-idle-range" type="range" min="0" max="80" step="5" value="60" aria-label="Sash-closed idle percentage slider">
-                <input id="ls-idle" name="idle" type="number" min="0" max="80" step="5" inputmode="numeric" required>
+        <div class="screener-workbench" data-mode="${escapeHtml(mode)}">
+          <form class="screener-inputs" id="geo-lab-screener-form" novalidate aria-label="Laboratory fume hood and VAV exhaust screening parameters">
+            <fieldset class="calc-group">
+              <legend class="calc-group-title">01 &middot; Standards &amp; Hood Geometry</legend>
+              <div class="screener-field">
+                <label for="ls-std">Governing Standard (${dataset.standards.length} Standards)</label>
+                <select id="ls-std" name="std">${stdOptions}</select>
               </div>
-              <span id="ls-idle-clamp-note" class="screener-clamp-note" role="alert" aria-live="polite" hidden></span>
-            </div>
-          </div>
-
-          <div class="screener-form-footer">
-            <span class="screener-hint">Safe band: 0.30–0.50 m/s (60–100 FPM) · Duct: 8–12 m/s</span>
-            <button type="button" class="btn btn-sm" id="ls-reset-btn">Reset Defaults</button>
-          </div>
-        </form>
-
-        <div class="screener-outputs" id="ls-outputs" aria-live="polite">
-          <div class="screener-kpi-grid" id="ls-kpi-grid"></div>
-          <div id="ls-spec-summary" class="callout callout-info" style="margin-top: 0; margin-bottom: 1rem;"></div>
-          <div class="screener-alerts" id="ls-alerts"></div>
-          <div class="screener-handoff" id="ls-handoff-shell">
-            <div class="screener-handoff-copy" id="ls-handoff-copy"></div>
-            <div class="screener-handoff-actions">
-              <a class="btn btn-primary" id="ls-primary-cta" href="#" target="_blank" rel="noopener">Request Lab Hood &amp; VAV Review &rarr;</a>
-              <details class="export-dropdown" id="ls-exports">
-                <summary class="btn btn-secondary">Export &amp; Share &#9662;</summary>
-                <div class="export-dropdown-menu" role="group" aria-label="Export laboratory exhaust screening results">
-                  <button type="button" class="popover-item" data-gs-export="markdown">Copy Markdown Brief</button>
-                  <button type="button" class="popover-item" data-gs-export="csv">Download CSV Spec</button>
-                  <button type="button" class="popover-item" data-gs-export="json">Download JSON Spec</button>
-                  <button type="button" class="popover-item" data-gs-export="hash">Copy Shareable #hash URL</button>
+              <div class="screener-field-row2">
+                <div class="screener-field">
+                  <label for="ls-width">Hood Width</label>
+                  <select id="ls-width" name="width">${widthOptions}</select>
                 </div>
-              </details>
+                <div class="screener-field">
+                  <label for="ls-sash">Working Sash</label>
+                  <select id="ls-sash" name="sash">${sashOptions}</select>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="calc-group">
+              <legend class="calc-group-title">02 &middot; Airflow &amp; Face Velocity</legend>
+              <div class="screener-field-row2">
+                <div class="screener-field">
+                  <label for="ls-vel">Face Velocity <span id="ls-vel-fpm" class="mono calc-inline-readout"></span></label>
+                  <div class="input-with-unit">
+                    <input id="ls-vel" name="vel" type="number" min="0.15" max="0.90" step="0.01" inputmode="decimal" required>
+                    <span class="input-unit" aria-hidden="true">m/s</span>
+                  </div>
+                  <span id="ls-vel-clamp-note" class="screener-clamp-note" role="alert" aria-live="polite" hidden></span>
+                </div>
+                <div class="screener-field">
+                  <label for="ls-hoods">Hood Count</label>
+                  <div class="input-with-unit">
+                    <input id="ls-hoods" name="hoods" type="number" min="1" max="20" step="1" inputmode="numeric" required>
+                    <span class="input-unit" aria-hidden="true">units</span>
+                  </div>
+                  <span id="ls-hoods-clamp-note" class="screener-clamp-note" role="alert" aria-live="polite" hidden></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="calc-group">
+              <legend class="calc-group-title">03 &middot; Duty &amp; VAV Turndown</legend>
+              <div class="screener-field">
+                <label for="ls-duty">Chemical Duty &amp; Hazard Class</label>
+                <select id="ls-duty" name="duty">${dutyOptions}</select>
+              </div>
+              <div class="screener-field">
+                <label for="ls-mode">Airflow Control Strategy</label>
+                <select id="ls-mode" name="mode">${controlOptions}</select>
+              </div>
+              <div class="screener-field">
+                <label for="ls-idle">Sash-Closed Idle Share: <strong id="ls-idle-val" class="mono">60%</strong> <span class="calc-field-note">(30% box floor)</span></label>
+                <div class="screener-input-row">
+                  <input id="ls-idle-range" type="range" min="0" max="80" step="5" value="60" aria-label="Sash-closed idle percentage slider">
+                  <div class="input-with-unit input-with-unit-compact">
+                    <input id="ls-idle" name="idle" type="number" min="0" max="80" step="5" inputmode="numeric" required>
+                    <span class="input-unit" aria-hidden="true">%</span>
+                  </div>
+                </div>
+                <span id="ls-idle-clamp-note" class="screener-clamp-note" role="alert" aria-live="polite" hidden></span>
+              </div>
+            </fieldset>
+
+            <div class="screener-form-footer">
+              <span class="screener-hint">Safe band: 0.30&ndash;0.50 m/s (60&ndash;100 FPM) &middot; Duct: 8&ndash;12 m/s</span>
             </div>
-            <div class="screener-relay-row" id="ls-handoff"></div>
+          </form>
+
+          <div class="screener-outputs" id="ls-outputs" aria-live="polite">
+            <div class="calc-sheet-head">
+              <span class="calc-sheet-title">CALCULATION SHEET &middot; LAB EXHAUST &amp; VAV</span>
+              <span class="calc-sheet-basis mono" id="ls-sheet-basis">BASIS: ASHRAE-110 &middot; VAV</span>
+            </div>
+
+            <div class="calc-sheet-strip" id="ls-kpi-grid"></div>
+            <div class="calc-ledger-wrap" id="ls-spec-summary"></div>
+            <div class="calc-gate-list" id="ls-alerts"></div>
+
+            <div class="calc-handoff-bar no-print" id="ls-handoff-shell">
+              <div class="calc-handoff-primary">
+                <a class="btn btn-primary btn-sm" id="ls-primary-cta" href="#" target="_blank" rel="noopener">Request Lab Hood &amp; VAV Review &rarr;</a>
+                <details class="export-dropdown" id="ls-exports">
+                  <summary class="btn btn-outline btn-sm">Export Spec &#9662;</summary>
+                  <div class="export-dropdown-menu" role="group" aria-label="Export laboratory exhaust screening results">
+                    <button type="button" class="popover-item" data-gs-export="markdown">Copy Markdown Brief</button>
+                    <button type="button" class="popover-item" data-gs-export="csv">Download CSV Spec</button>
+                    <button type="button" class="popover-item" data-gs-export="json">Download JSON Spec</button>
+                    <button type="button" class="popover-item" data-gs-export="hash">Copy Shareable Link</button>
+                  </div>
+                </details>
+              </div>
+              <div class="calc-handoff-relays" id="ls-handoff"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -1457,7 +1469,9 @@
       state,
       stdObj,
       dutyMeta,
+      controlMeta,
       faceVelFpm,
+      faceAreaM2,
       perHoodPeakM3h,
       perHoodPeakCfm,
       totalPeakM3h,
@@ -1468,6 +1482,7 @@
       muaReductionPct,
       potentialVavSavingsPct,
       headerDiversity,
+      mainHeaderDesignM3h,
       branchDuct,
       mainDuct,
       pressureOffsetPa,
@@ -1489,127 +1504,211 @@
       idleValEl.textContent = `${state.idlePct}%`;
     }
 
+    const sheetBasisEl = mountEl.querySelector("#ls-sheet-basis");
+    if (sheetBasisEl) {
+      sheetBasisEl.textContent = `BASIS: ${stdObj.code} · ${state.mode.toUpperCase()} · ${state.hoods}×${state.widthMm}mm`;
+    }
+
     const kpiGrid = mountEl.querySelector("#ls-kpi-grid");
     const specSummary = mountEl.querySelector("#ls-spec-summary");
     const alertsBox = mountEl.querySelector("#ls-alerts");
     const handoffBox = mountEl.querySelector("#ls-handoff");
 
     if (kpiGrid) {
-      const muaBadge =
-        muaReductionPct >= 30
-          ? `<span class="badge badge-ok" style="margin-left: 0.35rem;">-${Math.round(
-              muaReductionPct
-            )}% MUA</span>`
-          : muaReductionPct > 0
-          ? `<span class="badge badge-info" style="margin-left: 0.35rem;">-${Math.round(
-              muaReductionPct
-            )}% MUA</span>`
-          : `<span class="badge badge-neutral" style="margin-left: 0.35rem;">0% TURNDOWN</span>`;
-
-      const vavSub = isEffectiveVav
-        ? `${formatNumber(avgExhaustCfm, 0)} CFM avg · ${muaReductionPct.toFixed(
-            0
-          )}% conditioned MUA saved vs CAV (${state.idlePct}% sash closed)`
+      const muaDotCls =
+        muaReductionPct >= 30 ? "dot-ok" : muaReductionPct > 0 ? "dot-info" : "dot-warn";
+      const muaStatusText = isEffectiveVav
+        ? `-${Math.round(muaReductionPct)}% MUA (${formatNumber(avgExhaustCfm, 0)} CFM)`
         : state.duty === "perchloric"
-        ? `${formatNumber(avgExhaustCfm, 0)} CFM · Dedicated constant wash-down exhaust (no shared VAV turndown)`
-        : `${formatNumber(avgExhaustCfm, 0)} CFM constant (VAV Venturi could save ~${Math.round(
-            potentialVavSavingsPct
-          )}% MUA at ${state.idlePct}% idle)`;
+        ? `0% turndown (dedicated wash-down)`
+        : `0% CAV (VAV saves ~${Math.round(potentialVavSavingsPct)}%)`;
 
       const mainDuctVal =
         state.duty === "perchloric"
-          ? `DN ${branchDuct.nominalDnMm} mm × ${state.hoods} (Dedicated)`
-          : `Branch DN ${branchDuct.nominalDnMm} / Main DN ${mainDuct.nominalDnMm} mm`;
+          ? `DN ${branchDuct.nominalDnMm} × ${state.hoods}`
+          : `DN ${branchDuct.nominalDnMm} / DN ${mainDuct.nominalDnMm}`;
 
       const mainDuctSub =
         state.duty === "perchloric"
-          ? `${branchDuct.velocityMs.toFixed(1)} m/s per dedicated wash-down duct — NEVER manifold`
-          : `Branch ${branchDuct.velocityMs.toFixed(1)} m/s · Main ${mainDuct.velocityMs.toFixed(
-              1
-            )} m/s (${Math.round(headerDiversity * 100)}% diversity, target 8–12 m/s)`;
+          ? `${branchDuct.velocityMs.toFixed(1)} m/s dedicated (no manifold)`
+          : `${branchDuct.velocityMs.toFixed(1)} / ${mainDuct.velocityMs.toFixed(1)} m/s (${Math.round(
+              headerDiversity * 100
+            )}% div.)`;
+
+      const shortOffset =
+        state.std === "ISO-14644-NP" ? "-15 Pa" : pressureOffsetPa;
 
       kpiGrid.innerHTML = `
-        <div class="screener-kpi-card">
-          <span class="screener-kpi-label">Per-Hood &amp; Total Peak Exhaust</span>
-          <span class="screener-kpi-val">${escapeHtml(formatNumber(totalPeakM3h, 0))} m³/h</span>
-          <span class="screener-kpi-sub">${escapeHtml(
-            formatNumber(perHoodPeakM3h, 0)
-          )} m³/h (${escapeHtml(formatNumber(perHoodPeakCfm, 0))} CFM)/hood · ${escapeHtml(
+        <div class="calc-metric">
+          <span class="calc-metric-label">Total Peak Exhaust</span>
+          <strong class="calc-metric-val">${escapeHtml(formatNumber(totalPeakM3h, 0))} m³/h</strong>
+          <span class="calc-metric-sub">${escapeHtml(formatNumber(perHoodPeakM3h, 0))} m³/h/hood &middot; ${escapeHtml(
         formatNumber(totalPeakCfm, 0)
-      )} CFM total peak</span>
+      )} CFM</span>
         </div>
 
-        <div class="screener-kpi-card">
-          <span class="screener-kpi-label">VAV Avg Exhaust &amp; MUA Savings ${muaBadge}</span>
-          <span class="screener-kpi-val">${escapeHtml(formatNumber(avgExhaustM3h, 0))} m³/h</span>
-          <span class="screener-kpi-sub">${escapeHtml(vavSub)}</span>
+        <div class="calc-metric">
+          <span class="calc-metric-label">VAV Avg Exhaust</span>
+          <strong class="calc-metric-val">${escapeHtml(formatNumber(avgExhaustM3h, 0))} m³/h</strong>
+          <span class="calc-metric-sub"><span class="status-dot ${muaDotCls}" aria-hidden="true"></span>${escapeHtml(
+        muaStatusText
+      )}</span>
         </div>
 
-        <div class="screener-kpi-card">
-          <span class="screener-kpi-label">Recommended Duct Size (8–12 m/s)</span>
-          <span class="screener-kpi-val">${escapeHtml(mainDuctVal)}</span>
-          <span class="screener-kpi-sub">${escapeHtml(mainDuctSub)}</span>
+        <div class="calc-metric">
+          <span class="calc-metric-label">Branch / Main Duct</span>
+          <strong class="calc-metric-val">${escapeHtml(mainDuctVal)}</strong>
+          <span class="calc-metric-sub">${escapeHtml(mainDuctSub)}</span>
         </div>
 
-        <div class="screener-kpi-card">
-          <span class="screener-kpi-label">Room Negative-Pressure Offset</span>
-          <span class="screener-kpi-val">${escapeHtml(pressureOffsetPa)}</span>
-          <span class="screener-kpi-sub">${escapeHtml(pressureCascadeNote)}</span>
+        <div class="calc-metric">
+          <span class="calc-metric-label">Room Pressure Offset</span>
+          <strong class="calc-metric-val">${escapeHtml(shortOffset)}</strong>
+          <span class="calc-metric-sub">${escapeHtml(
+            state.std === "ISO-14644-NP"
+              ? "Cascade 0 -> -5 -> -15 Pa"
+              : `${dutyMeta.shortLabel} cascade`
+          )}</span>
         </div>
       `;
     }
 
     if (specSummary) {
+      let velDot = "dot-ok";
+      let velBasis = "PASS — Within 0.30–0.50 m/s laminar containment band";
+      if (state.faceVelMs < 0.3) {
+        velDot = "dot-danger";
+        velBasis = "BREACH — Below 0.30 m/s (60 FPM) cross-draft threshold";
+      } else if (state.faceVelMs > 0.6) {
+        velDot = "dot-warn";
+        velBasis = "ROLLBACK — Exceeds 0.60 m/s (120 FPM) eddy wake threshold";
+      } else if (state.faceVelMs > 0.5) {
+        velDot = "dot-info";
+        velBasis = "ELEVATED — Above 0.50 m/s standard window; review MUA energy";
+      }
+
+      const ductLedgerVal =
+        state.duty === "perchloric"
+          ? `DN ${branchDuct.nominalDnMm} mm × ${state.hoods}`
+          : `DN ${branchDuct.nominalDnMm} / DN ${mainDuct.nominalDnMm} mm`;
+      const ductLedgerBasis =
+        state.duty === "perchloric"
+          ? `${branchDuct.velocityMs.toFixed(1)} m/s per dedicated sloped wash-down duct — NEVER manifold`
+          : `Branch ${branchDuct.velocityMs.toFixed(1)} m/s · Main ${mainDuct.velocityMs.toFixed(
+              1
+            )} m/s (${Math.round(headerDiversity * 100)}% diversity, target 8–12 m/s)`;
+
+      const muaLedgerVal = isEffectiveVav
+        ? `-${muaReductionPct.toFixed(0)}% MUA (${formatNumber(avgExhaustM3h, 0)} m³/h)`
+        : `0% (${controlMeta.shortLabel})`;
+      const muaLedgerBasis = isEffectiveVav
+        ? `${state.idlePct}% sash-closed idle share at 30% minimum closed-sash box floor`
+        : state.duty === "perchloric"
+        ? "Constant high-velocity dedicated wash-down; shared VAV turndown prohibited"
+        : `Constant volume; switching to VAV Venturi saves ~${Math.round(
+            potentialVavSavingsPct
+          )}% MUA at ${state.idlePct}% idle`;
+
+      const linerShort =
+        state.duty === "acid_hf"
+          ? "PP-H / PVDF + Polycarb"
+          : state.duty === "perchloric"
+          ? "316L / PVC-U Wash-Down"
+          : state.duty === "flammable"
+          ? "PPs-el Grounded (NFPA 45)"
+          : "Virgin PP-H + Laminated";
+
       specSummary.innerHTML = `
-        <span class="callout-title">Governing Basis — ${escapeHtml(stdObj.code)} (${escapeHtml(
-        stdObj.issuingBody
-      )})</span>
-        <p style="font-size: 0.875rem; margin-bottom: 0.35rem;">
-          <strong>Face Velocity &amp; Containment:</strong> ${escapeHtml(stdObj.faceVelocity)} · ${escapeHtml(
-        stdObj.containmentMetric
-      )}<br>
-          <strong>Room ACH / Exhaust Rule:</strong> ${escapeHtml(stdObj.achRequirement)}<br>
-          <strong>Liner &amp; Sash Guidance (${escapeHtml(dutyMeta.shortLabel)}):</strong> ${escapeHtml(
-        dutyMeta.linerGuidance
-      )}. ${escapeHtml(dutyMeta.sashGuidance)}.
-        </p>
-        ${
-          stdObj.permitCaveat
-            ? `<p style="font-size: 0.8rem; color: var(--ink-muted); margin: 0;"><strong>Commissioning Caveat:</strong> ${escapeHtml(
-                stdObj.permitCaveat
-              )}</p>`
-            : ""
-        }
+        <table class="calc-ledger" aria-label="Laboratory exhaust engineering specification ledger">
+          <thead>
+            <tr>
+              <th scope="col">Parameter</th>
+              <th scope="col" data-num>Calculated Value</th>
+              <th scope="col">Engineering Basis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Per-Hood Peak Exhaust</th>
+              <td data-num class="mono">${escapeHtml(formatNumber(perHoodPeakM3h, 0))} m³/h (${escapeHtml(
+        formatNumber(perHoodPeakCfm, 0)
+      )} CFM)</td>
+              <td>Gross aperture ${escapeHtml(faceAreaM2.toFixed(2))} m² (${escapeHtml(
+        String(state.widthMm)
+      )} × ${escapeHtml(String(state.sashMm))} mm) &times; ${escapeHtml(state.faceVelMs.toFixed(2))} m/s</td>
+            </tr>
+            <tr>
+              <th scope="row">Face Velocity Status</th>
+              <td data-num class="mono">${escapeHtml(state.faceVelMs.toFixed(2))} m/s (${escapeHtml(
+        String(Math.round(faceVelFpm))
+      )} FPM)</td>
+              <td><span class="status-dot ${velDot}" aria-hidden="true"></span>${escapeHtml(velBasis)}</td>
+            </tr>
+            <tr>
+              <th scope="row">VAV Diversity &amp; MUA</th>
+              <td data-num class="mono">${escapeHtml(muaLedgerVal)}</td>
+              <td>${escapeHtml(muaLedgerBasis)}</td>
+            </tr>
+            <tr>
+              <th scope="row">Duct Transport Sizing</th>
+              <td data-num class="mono">${escapeHtml(ductLedgerVal)}</td>
+              <td>${escapeHtml(ductLedgerBasis)}</td>
+            </tr>
+            <tr>
+              <th scope="row">Room Pressure Cascade</th>
+              <td data-num class="mono">${escapeHtml(pressureOffsetPa)}</td>
+              <td>${escapeHtml(pressureCascadeNote)}</td>
+            </tr>
+            <tr>
+              <th scope="row">Liner &amp; Sash Spec</th>
+              <td data-num class="mono">${escapeHtml(linerShort)}</td>
+              <td>${escapeHtml(dutyMeta.linerGuidance)}. ${escapeHtml(dutyMeta.sashGuidance)}.</td>
+            </tr>
+            <tr>
+              <th scope="row">Governing Standard</th>
+              <td data-num class="mono">${escapeHtml(stdObj.code)}</td>
+              <td>${escapeHtml(stdObj.issuingBody)} &mdash; ${escapeHtml(stdObj.containmentMetric)}. ${escapeHtml(
+        stdObj.achRequirement
+      )}.</td>
+            </tr>
+          </tbody>
+        </table>
       `;
     }
 
     if (alertsBox) {
       if (!alerts.length) {
         alertsBox.innerHTML = `
-          <div class="callout callout-ok">
-            <span class="callout-title">Screening Clear — Within Safe Lab Exhaust Operating Window</span>
-            <p style="font-size: 0.875rem;">Face velocity (${escapeHtml(
+          <div class="calc-gate-row gate-ok">
+            <span class="status-dot dot-ok" aria-hidden="true"></span>
+            <div><strong>All 5 Laboratory Safety Gates Clear</strong> &mdash; Face velocity (${escapeHtml(
               state.faceVelMs.toFixed(2)
-            )} m/s / ${escapeHtml(
-          String(Math.round(faceVelFpm))
-        )} FPM), sash height (${escapeHtml(
+            )} m/s / ${escapeHtml(String(Math.round(faceVelFpm)))} FPM), ${escapeHtml(
           String(state.sashMm)
-        )} mm), and duty configuration triggered no critical containment, HF-vs-FRP, perchloric, or flammable red flags. Verify As-Installed (AI) cross-drafts (&lt; 0.15 m/s) during commissioning.</p>
+        )} mm sash, and ${escapeHtml(
+          dutyMeta.shortLabel
+        )} duty triggered zero perchloric, HF-vs-glass/FRP, velocity, or NFPA 45 flags. Verify As-Installed cross-drafts (&lt; 0.15 m/s).</div>
           </div>
         `;
       } else {
         alertsBox.innerHTML = alerts
           .map((alert) => {
-            const cls =
+            const rowCls =
               alert.severity === "danger"
-                ? "callout-danger"
+                ? "gate-danger"
                 : alert.severity === "warn"
-                ? "callout-warn"
-                : "callout-info";
+                ? "gate-warn"
+                : "gate-info";
+            const dotCls =
+              alert.severity === "danger"
+                ? "dot-danger"
+                : alert.severity === "warn"
+                ? "dot-warn"
+                : "dot-info";
             return `
-              <div class="callout ${cls}">
-                <span class="callout-title">${escapeHtml(alert.title)}</span>
-                <p style="font-size: 0.875rem;">${escapeHtml(alert.detail)}</p>
+              <div class="calc-gate-row ${rowCls}">
+                <span class="status-dot ${dotCls}" aria-hidden="true"></span>
+                <div><strong>${escapeHtml(alert.title)}</strong> &mdash; ${escapeHtml(alert.detail)}</div>
               </div>
             `;
           })
@@ -1617,22 +1716,7 @@
       }
     }
 
-    const handoffCopy = mountEl.querySelector("#ls-handoff-copy");
     const primaryCta = mountEl.querySelector("#ls-primary-cta");
-    const domainLabel = String(siteConfig.publisher.divisionDomain || "xicheng-lab.com").replace(
-      /^https?:\/\//i,
-      ""
-    );
-
-    if (handoffCopy) {
-      handoffCopy.innerHTML = `
-        <p>
-          <strong>Need PP fume hood drawings, VAV Venturi schedules, or rooftop acid scrubber integration?</strong>
-          Clean <code>#hash</code> handoff to <code>${escapeHtml(domainLabel)}</code> with these parameters prefilled (zero cookies, zero query pollution).
-        </p>
-      `;
-    }
-
     if (primaryCta) {
       primaryCta.setAttribute("href", rfqHandoffUrl);
     }
@@ -1642,18 +1726,23 @@
         mode === "compact"
           ? `<a class="relay-link" href="${escapeHtml(
               `${siteConfig.basePath}/standards/#${stateHash}`
-            )}">Open Full 7-Standard Matrix &rarr;</a>`
+            )}">Full 7-Standard Matrix &rarr;</a><span class="relay-sep" aria-hidden="true">&middot;</span>`
           : "";
 
+      const scrubberFlowLabel = formatNumber(
+        Math.round(state.duty === "perchloric" ? totalPeakM3h : mainHeaderDesignM3h),
+        0
+      );
+
       handoffBox.innerHTML = `
-        <span class="relay-label">Process Boundary Relays:</span>
         ${compactFullLink}
         <a class="relay-link" href="${escapeHtml(
           rooftopScrubberUrl
-        )}" target="_blank" rel="noopener">Rooftop Scrubber Sizing Hub &rarr;</a>
+        )}" target="_blank" rel="noopener">Size ${escapeHtml(scrubberFlowLabel)} m³/h Rooftop Scrubber &rarr;</a>
+        <span class="relay-sep" aria-hidden="true">&middot;</span>
         <a class="relay-link" href="${escapeHtml(
           flagshipRfqUrl
-        )}" target="_blank" rel="noopener">Flagship Full-Line (plastic-xc.com) &rarr;</a>
+        )}" target="_blank" rel="noopener">plastic-xc.com &rarr;</a>
       `;
     }
   }
@@ -1683,8 +1772,18 @@
     const idleNumEl = mountEl.querySelector("#ls-idle");
     const idleClampNote = mountEl.querySelector("#ls-idle-clamp-note");
     const resetBtn = mountEl.querySelector("#ls-reset-btn");
+    const modeTabs = Array.from(mountEl.querySelectorAll("[data-mode-tab]"));
 
     let currentResult = null;
+
+    function syncModeTabs(activeMode) {
+      const normalized = normalizeControlMode(activeMode);
+      modeTabs.forEach((tab) => {
+        const isCurrent = tab.getAttribute("data-mode-tab") === normalized;
+        tab.setAttribute("aria-selected", isCurrent ? "true" : "false");
+        tab.classList.toggle("is-active", isCurrent);
+      });
+    }
 
     function setClampNotice(inputEl, noteEl, msg) {
       if (!noteEl) return;
@@ -1764,6 +1863,7 @@
       if (hoodsEl) hoodsEl.value = String(state.hoods);
       if (dutyEl) dutyEl.value = state.duty;
       if (modeEl) modeEl.value = state.mode;
+      syncModeTabs(state.mode);
       if (idleRangeEl) idleRangeEl.value = String(state.idlePct);
       if (idleNumEl) idleNumEl.value = String(state.idlePct);
     }
@@ -1787,9 +1887,20 @@
 
     function recompute() {
       const state = readStateFromInputs();
+      syncModeTabs(state.mode);
       currentResult = evaluateLabScreening(state, dataset, siteConfig);
       updateScreenerView(mountEl, currentResult, siteConfig, mode);
     }
+
+    modeTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const nextMode = tab.getAttribute("data-mode-tab") || "vav";
+        if (modeEl) modeEl.value = nextMode;
+        syncModeTabs(nextMode);
+        recompute();
+        announceStatus(`Airflow control mode set to ${nextMode.toUpperCase()}.`);
+      });
+    });
 
     const initialHash = parseHashParams(window.location.hash);
     const initialState = sanitizeScreenerState(
@@ -1935,8 +2046,8 @@
           }
           const ok = await copyToClipboard(currentResult.shareableUrl);
           if (ok) {
-            flashButtonFeedback(btn, "Copied #hash URL!");
-            announceStatus("Copied shareable #hash state URL to clipboard.");
+            flashButtonFeedback(btn, "Link Copied!");
+            announceStatus("Copied shareable specification link to clipboard.");
           }
         }
       });
@@ -2368,6 +2479,40 @@
     });
   }
 
+  function initTocScrollSpy() {
+    const tocLinks = Array.from(document.querySelectorAll(".toc-nav a[href^='#']"));
+    if (!tocLinks.length || typeof IntersectionObserver !== "function") return;
+
+    const map = new Map();
+    tocLinks.forEach((link) => {
+      const id = (link.getAttribute("href") || "").slice(1);
+      if (!id) return;
+      const heading = document.getElementById(id);
+      if (heading) map.set(heading, link);
+    });
+    if (!map.size) return;
+
+    const setActive = (activeLink) => {
+      tocLinks.forEach((l) => l.classList.toggle("is-active", l === activeLink));
+    };
+    setActive(tocLinks[0]);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length) {
+          const link = map.get(visible[0].target);
+          if (link) setActive(link);
+        }
+      },
+      { rootMargin: "-84px 0px -65% 0px", threshold: 0 }
+    );
+
+    map.forEach((_, heading) => observer.observe(heading));
+  }
+
   // =========================================================================
   // Bootstrap
   // =========================================================================
@@ -2401,6 +2546,12 @@
 
     try {
       initPopoverDismiss();
+    } catch {
+      // Fail silently
+    }
+
+    try {
+      initTocScrollSpy();
     } catch {
       // Fail silently
     }

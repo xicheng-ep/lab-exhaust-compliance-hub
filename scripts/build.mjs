@@ -606,11 +606,11 @@ function buildCompanionToolsListHtml(config) {
 function buildCompanionToolsCardsHtml(config) {
   return (config.companionTools || [])
     .map(
-      (t) => `<article class="card card-is-linked tool-card">
-  <div class="card-meta"><span class="badge badge-info">${escapeHtml(t.role)}</span></div>
+      (t, idx) => `<article class="swiss-cell card-is-linked">
+  <div class="swiss-cell-meta"><span>0${idx + 1} &middot; ${escapeHtml(t.role)}</span></div>
   <h3 class="card-title"><a class="card-stretched-link" href="${escapeHtml(t.url)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.name)}</a></h3>
   <p class="card-excerpt">${escapeHtml(t.description)}</p>
-  ${t.scopeNote ? `<p class="tool-scope-note">${escapeHtml(t.scopeNote)}</p>` : ''}
+  ${t.scopeNote ? `<p class="swiss-cell-foot">${escapeHtml(t.scopeNote)}</p>` : ''}
 </article>`
     )
     .join('\n');
@@ -630,35 +630,78 @@ function buildStatsSummaryHtml(content) {
     .join('')}</div>`;
 }
 
+function summarizeText(str, maxLen = 96) {
+  const clean = String(str || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const cut = clean.slice(0, maxLen).replace(/\s+\S*$/, '');
+  return `${cut}…`;
+}
+
 function buildStandardsMatrixTableHtml(standardsData) {
+  const SHORT_BODY = {
+    'ASHRAE-110': 'ASHRAE (USA)',
+    'ANSI-Z9.5': 'ASSP / ANSI',
+    'EN-14175': 'CEN (EU)',
+    'SEFA-1': 'SEFA (Global)',
+    'NFPA-45': 'NFPA (Fire)',
+    'OSHA-1910.1450': 'US OSHA',
+    'ISO-14644-NP': 'ISO TC 209',
+  };
+  const SHORT_SASH = {
+    'ASHRAE-110': '450 mm (18 in)',
+    'ANSI-Z9.5': '450 mm stop',
+    'EN-14175': '500 mm (19.7 in)',
+    'SEFA-1': '450 mm (<=22 N)',
+    'NFPA-45': '450 mm stop',
+    'OSHA-1910.1450': '450 mm labeled',
+    'ISO-14644-NP': '450–500 mm',
+  };
+  const SHORT_CONTAINMENT = {
+    'ASHRAE-110': 'SF6 AM <= 0.05 / AI <= 0.10 ppm',
+    'ANSI-Z9.5': 'ASHRAE 110 + continuous monitor',
+    'EN-14175': 'SF6 inner/outer + 1.0 m/s walk-by',
+    'SEFA-1': 'ASHRAE 110 AM <= 0.05 ppm @ 4 L/m',
+    'NFPA-45': 'Negative indoor ducts · FSI <= 25',
+    'OSHA-1910.1450': 'Below PELs · annual certification',
+    'ISO-14644-NP': 'Cascade 0 -> -5 -> -15 Pa (>=5 Pa)',
+  };
+  const SHORT_GATE = {
+    'ASHRAE-110': 'Cross-draft <= 0.15 m/s · 40–100 Pa',
+    'ANSI-Z9.5': '6–8 ACH occ · 10–15 m/s duct',
+    'EN-14175': 'Part 6 VAV <=3 s · Part 7 acid',
+    'SEFA-1': '>=25 CFM/ft² idle · <=90 Pa drop',
+    'NFPA-45': 'Dedicated perchloric wash-down',
+    'OSHA-1910.1450': '4–12 ACH · zero recirculation',
+    'ISO-14644-NP': '6–12+ ACH · <1 s VAV tracking',
+  };
+
   const rows = standardsData.standards
-    .map(
-      (s) => `<tr>
-  <th scope="row"><code>${escapeHtml(s.code)}</code></th>
-  <td><strong>${escapeHtml(s.name)}</strong><br><span class="muted small">${escapeHtml(s.issuingBody)}</span></td>
-  <td>${escapeHtml(s.faceVelocityMs)}${s.faceVelocityFpm ? `<br><span class="muted small">${escapeHtml(s.faceVelocityFpm)}</span>` : ''}</td>
-  <td>${escapeHtml(s.sashOpeningMm)}</td>
-  <td>${escapeHtml(s.containmentMetric)}</td>
-  <td>${escapeHtml(s.minExhaustAch)}</td>
-  <td>${escapeHtml(s.specialHazardRules)}</td>
-</tr>`
-    )
+    .map((s) => {
+      const velShort = String(s.faceVelocityMs || '').replace(/\s*\([^)]*\)/g, '').trim();
+      const fpmMatch = String(s.faceVelocityFpm || '').match(/\d+[–-]\d+\s*FPM/i);
+      const bodyShort = SHORT_BODY[s.code] || summarizeText(s.issuingBody, 28);
+      return `<tr>
+  <th scope="row"><a class="table-code-link" href="#std-${escapeHtml(slugify(s.code))}"><code>${escapeHtml(s.code)}</code></a><span class="cell-sub">${escapeHtml(bodyShort)}</span></th>
+  <td data-num><span class="mono-val">${escapeHtml(velShort)}</span>${fpmMatch ? `<span class="cell-sub">${escapeHtml(fpmMatch[0])}</span>` : ''}</td>
+  <td data-num><span class="mono-val">${escapeHtml(SHORT_SASH[s.code] || summarizeText(s.sashOpeningMm, 26))}</span></td>
+  <td>${escapeHtml(SHORT_CONTAINMENT[s.code] || summarizeText(s.containmentMetric, 56))}</td>
+  <td>${escapeHtml(SHORT_GATE[s.code] || summarizeText(s.specialHazardRules, 56))}</td>
+</tr>`;
+    })
     .join('\n');
 
   return `<table id="standards-matrix-table" class="spec-table">
   <thead>
     <tr>
-      <th scope="col">Code</th>
-      <th scope="col">Standard &amp; Body</th>
-      <th scope="col">Face Velocity</th>
-      <th scope="col">Sash Opening</th>
-      <th scope="col">Containment Metric</th>
-      <th scope="col">Min Exhaust / ACH</th>
-      <th scope="col">Special Hazard Rules</th>
+      <th scope="col">Code &amp; Body</th>
+      <th scope="col" data-num>Face Velocity</th>
+      <th scope="col" data-num>Design Sash</th>
+      <th scope="col">Containment Benchmark</th>
+      <th scope="col">Exhaust / Key Safety Gate</th>
     </tr>
   </thead>
   <tbody>
-${rows || '<tr><td colspan="7">No standard records loaded.</td></tr>'}
+${rows || '<tr><td colspan="5">No standard records loaded.</td></tr>'}
   </tbody>
 </table>`;
 }
@@ -669,13 +712,13 @@ function buildStandardsDetailCardsHtml(standardsData) {
       const srcLink = s.sourceUrl
         ? `<a href="${escapeHtml(s.sourceUrl)}" rel="noopener noreferrer" target="_blank">${escapeHtml(s.sourceTitle || s.code)}</a>`
         : escapeHtml(s.sourceTitle || s.code);
-      return `<article class="card standard-card" id="std-${escapeHtml(slugify(s.code))}">
-  <div class="card-meta"><span class="badge badge-info">${escapeHtml(s.code)}</span> <span class="badge badge-neutral">${escapeHtml(s.regionScope)}</span></div>
+      return `<article class="profile-card" id="std-${escapeHtml(slugify(s.code))}">
+  <div class="profile-meta"><code>${escapeHtml(s.code)}</code> &middot; <span>${escapeHtml(s.regionScope)}</span></div>
   <h3 class="card-title">${escapeHtml(s.name)}</h3>
   <p class="card-excerpt">${escapeHtml(s.scope)}</p>
   <dl class="geo-meta-dl">
     <div><dt>Issuing Body</dt><dd>${escapeHtml(s.issuingBody)}</dd></div>
-    <div><dt>Face Velocity</dt><dd>${escapeHtml(s.faceVelocityMs)} · ${escapeHtml(s.faceVelocityFpm)}</dd></div>
+    <div><dt>Face Velocity</dt><dd>${escapeHtml(s.faceVelocityMs)} &middot; ${escapeHtml(s.faceVelocityFpm)}</dd></div>
     <div><dt>Design Sash</dt><dd>${escapeHtml(s.sashOpeningMm)}</dd></div>
     <div><dt>Containment Test</dt><dd>${escapeHtml(s.containmentMetric)}</dd></div>
     <div><dt>Exhaust / ACH</dt><dd>${escapeHtml(s.minExhaustAch)}</dd></div>
@@ -683,7 +726,7 @@ function buildStandardsDetailCardsHtml(standardsData) {
     <div><dt>Special Hazards</dt><dd>${escapeHtml(s.specialHazardRules)}</dd></div>
     <div><dt>Official Reference</dt><dd>${srcLink}</dd></div>
   </dl>
-  ${s.permitCaveat ? `<p class="standard-permit-note"><strong>Engineering Caveat:</strong> ${escapeHtml(s.permitCaveat)}</p>` : ''}
+  ${s.permitCaveat ? `<p class="standard-permit-note"><strong>Commissioning Basis:</strong> ${escapeHtml(s.permitCaveat)}</p>` : ''}
 </article>`;
     })
     .join('\n');
@@ -700,27 +743,30 @@ function buildBenchmarksTableHtml(benchmarksData) {
           : String(b.hoodSpec || b.hoodWidthMm || '');
       const avgVav = b.avgVavFlowM3h ? `${b.avgVavFlowM3h} m³/h` : '—';
       const rawSav = b.muaSavingsPct;
-      const savStr = rawSav !== undefined && rawSav !== null && String(rawSav).trim() !== '' && String(rawSav).trim() !== '0' && String(rawSav).trim() !== '0%'
-        ? (String(rawSav).includes('%') ? String(rawSav) : `${rawSav}%`)
-        : '';
-      const savings = savStr ? ` (${savStr} MUA saved)` : '';
+      const savStr =
+        rawSav !== undefined &&
+        rawSav !== null &&
+        String(rawSav).trim() !== '' &&
+        String(rawSav).trim() !== '0' &&
+        String(rawSav).trim() !== '0%'
+          ? String(rawSav).includes('%')
+            ? String(rawSav)
+            : `-${rawSav}% MUA`
+          : '0% (CAV)';
       const rawRp = b.roomPressurePa;
       const roomPressure =
         rawRp !== undefined && rawRp !== null && String(rawRp).trim() !== ''
-          ? (/pa/i.test(String(rawRp)) ? String(rawRp) : `${rawRp} Pa`)
+          ? /pa/i.test(String(rawRp))
+            ? String(rawRp)
+            : `${rawRp} Pa`
           : '—';
       return `<tr>
-  <th scope="row"><code>${escapeHtml(b.id)}</code></th>
-  <td><strong>${escapeHtml(b.title)}</strong><br><span class="muted small">${escapeHtml(b.facilityType || '')}</span></td>
-  <td><code>${escapeHtml(b.standardCode || '')}</code></td>
-  <td>${escapeHtml(hoodSpec)}${b.sashOpeningMm ? `<br><span class="muted small">Sash ${escapeHtml(b.sashOpeningMm)} mm</span>` : ''}</td>
-  <td>${escapeHtml(b.faceVelocityMs)} m/s</td>
-  <td>${escapeHtml(b.controlMode || '')}</td>
-  <td>${escapeHtml(peakM3h)} m³/h<br><span class="muted small">${escapeHtml(peakCfm)} CFM</span></td>
-  <td>${escapeHtml(avgVav)}${escapeHtml(savings)}</td>
-  <td>${escapeHtml(roomPressure)}</td>
-  <td>${escapeHtml(b.linerMaterial || '')}</td>
-  <td>${escapeHtml(b.keySafetyFlag || '')}</td>
+  <th scope="row"><code>${escapeHtml(b.id)}</code><span class="cell-title">${escapeHtml(b.title)}</span><span class="cell-sub">${escapeHtml(b.facilityType || '')}</span></th>
+  <td><code>${escapeHtml(b.standardCode || '')}</code><span class="cell-sub">${escapeHtml(b.controlMode || '')}</span></td>
+  <td data-num><span class="mono-val">${escapeHtml(hoodSpec)}</span><span class="cell-sub">${escapeHtml(b.faceVelocityMs)} m/s${b.sashOpeningMm ? ` · ${escapeHtml(b.sashOpeningMm)} mm` : ''}</span></td>
+  <td data-num><span class="mono-val">${escapeHtml(peakM3h)} m³/h</span><span class="cell-sub">Avg ${escapeHtml(avgVav)} · ${escapeHtml(peakCfm)} CFM</span></td>
+  <td data-num><span class="mono-val">${escapeHtml(savStr)}</span><span class="cell-sub">${escapeHtml(roomPressure)}</span></td>
+  <td>${escapeHtml(b.linerMaterial || '')}<span class="cell-sub">${escapeHtml(b.keySafetyFlag || '')}</span></td>
 </tr>`;
     })
     .join('\n');
@@ -728,45 +774,36 @@ function buildBenchmarksTableHtml(benchmarksData) {
   return `<table id="benchmarks-table" class="spec-table">
   <thead>
     <tr>
-      <th scope="col">ID</th>
-      <th scope="col">Laboratory Scenario</th>
-      <th scope="col">Standard</th>
-      <th scope="col">Hood Config</th>
-      <th scope="col">Face Vel.</th>
-      <th scope="col">Control</th>
-      <th scope="col">Peak Exhaust</th>
-      <th scope="col">VAV Avg / Savings</th>
-      <th scope="col">Room ΔP</th>
-      <th scope="col">Liner / Duct</th>
-      <th scope="col">Key Safety Guardrail</th>
+      <th scope="col">ID &amp; Laboratory Scenario</th>
+      <th scope="col">Standard &amp; Mode</th>
+      <th scope="col" data-num>Hood Config</th>
+      <th scope="col" data-num>Peak / VAV Avg</th>
+      <th scope="col" data-num>MUA Saved &amp; ΔP</th>
+      <th scope="col">Liner &amp; Key Safety Gate</th>
     </tr>
   </thead>
   <tbody>
-${rows || '<tr><td colspan="11">No benchmark scenarios loaded.</td></tr>'}
+${rows || '<tr><td colspan="6">No benchmark scenarios loaded.</td></tr>'}
   </tbody>
 </table>`;
 }
 
 function buildArticlesGridHtml(articles, urlHelpers) {
   const articleCards = articles.map(
-    (a) => `<article class="article-card card card-is-linked">
-  <div class="card-meta"><span class="badge badge-info">${escapeHtml(a.category)}</span> <span class="muted small">${escapeHtml(a.readingTime)}</span></div>
+    (a, idx) => `<article class="swiss-cell card-is-linked">
+  <div class="swiss-cell-meta"><span>0${idx + 1} &middot; ${escapeHtml(a.category)}</span><span>${escapeHtml(a.readingTime)}</span></div>
   <h3 class="card-title"><a class="card-stretched-link" href="${escapeHtml(urlHelpers.rel(`/articles/${a.slug}/`))}">${escapeHtml(a.title)}</a></h3>
   <p class="card-excerpt">${escapeHtml(a.directAnswer || a.description)}</p>
-  <div class="card-footer">
-    <span class="card-cta-label">Read Engineering Guide &rarr;</span>
-  </div>
+  <div class="swiss-cell-foot"><span class="card-cta-label">Read Guide &rarr;</span></div>
 </article>`
   );
 
-  // 6th symmetrical companion card completing the 3x2 full-width desktop grid
-  const companionCard = `<article class="article-card card card-is-linked card-companion-accent">
-  <div class="card-meta"><span class="badge badge-ok">Q&amp;A &amp; GLOSSARY</span> <span class="muted small">18 FAQs &middot; 20 Terms</span></div>
+  // 6th symmetrical companion card completing the 3x2 full-width Swiss grid
+  const companionCard = `<article class="swiss-cell swiss-cell-tinted card-is-linked">
+  <div class="swiss-cell-meta"><span>06 &middot; Q&amp;A &amp; Glossary</span><span>18 FAQs &middot; 20 Terms</span></div>
   <h3 class="card-title"><a class="card-stretched-link" href="${escapeHtml(urlHelpers.rel('/faq/'))}">Technical FAQ &amp; Lab HVAC Glossary</a></h3>
   <p class="card-excerpt">Direct-answer engineering lookup covering ASHRAE 110 SF6 containment, VAV Venturi valve payback, perchloric acid wash-down rules, HF polycarbonate sashes, and 20 standardized laboratory ventilation definitions.</p>
-  <div class="card-footer">
-    <span class="card-cta-label">Technical FAQ &amp; Lab HVAC Glossary &rarr;</span>
-  </div>
+  <div class="swiss-cell-foot"><span class="card-cta-label">Open FAQ &amp; Glossary &rarr;</span></div>
 </article>`;
 
   return [...articleCards, companionCard].join('\n');
@@ -787,15 +824,13 @@ function buildFaqListHtml(faqsData) {
   return faqsData.faqs
     .map((f) => {
       const searchText = `${f.question} ${f.directAnswer} ${f.detail} ${(f.standardsCited || []).join(' ')} ${f.category}`.toLowerCase();
-      const cited = (f.standardsCited || [])
-        .map((c) => `<span class="badge badge-neutral">${escapeHtml(c)}</span>`)
-        .join(' ');
-      return `<article class="faq-item card" id="${escapeHtml(f.id || slugify(f.question))}" data-faq-item data-category="${escapeHtml(f.category)}" data-search-text="${escapeHtml(searchText)}">
-  <div class="card-meta"><span class="badge">${escapeHtml(f.category)}</span></div>
+      const citedLine = (f.standardsCited || []).join(' · ');
+      return `<article class="faq-item" id="${escapeHtml(f.id || slugify(f.question))}" data-faq-item data-category="${escapeHtml(f.category)}" data-search-text="${escapeHtml(searchText)}">
+  <div class="faq-cat-label">${escapeHtml(f.category)}</div>
   <h3>${escapeHtml(f.question)}</h3>
   <p class="faq-direct-answer"><strong>Direct Answer:</strong> ${escapeHtml(f.directAnswer)}</p>
   ${f.detail ? `<p>${escapeHtml(f.detail)}</p>` : ''}
-  ${cited ? `<div class="badge-list">${cited}</div>` : ''}
+  ${citedLine ? `<p class="faq-cited-line"><strong>Standards Referenced:</strong> <code>${escapeHtml(citedLine)}</code></p>` : ''}
 </article>`;
     })
     .join('\n');
@@ -805,9 +840,9 @@ function buildGlossaryDlHtml(glossaryData) {
   return `<dl class="glossary-dl">${glossaryData.terms
     .map((t) => {
       const sym = t.symbol ? ` <code>${escapeHtml(t.symbol)}</code>` : '';
-      const unit = t.unit ? ` <span class="badge badge-neutral">${escapeHtml(t.unit)}</span>` : '';
+      const unit = t.unit ? ` <span class="glossary-unit-text">${escapeHtml(t.unit)}</span>` : '';
       return `<div class="glossary-entry" id="term-${escapeHtml(t.id || slugify(t.term))}">
-  <dt>${escapeHtml(t.term)}${sym}${unit}</dt>
+  <dt><span>${escapeHtml(t.term)}${sym}</span>${unit}</dt>
   <dd>${escapeHtml(t.definition)}${t.note ? ` <span class="muted small">(${escapeHtml(t.note)})</span>` : ''}</dd>
 </div>`;
     })
@@ -830,25 +865,23 @@ function buildManufacturingFootprintHtml(config) {
     .map((v) => `<li><strong>${escapeHtml(v.name)} (${escapeHtml(v.city)})</strong> — ${escapeHtml(v.address)} · ${escapeHtml(v.regionRole)}</li>`)
     .join('');
   const fatList = (cap.fatCheckpoints || []).map((c) => `<li>${escapeHtml(c)}</li>`).join('');
-  const certs = (parent.certifications || [])
-    .map((c) => `<span class="badge badge-neutral">${escapeHtml(c)}</span>`)
-    .join(' ');
+  const certsLine = (parent.certifications || []).join(' · ');
 
   return `<div class="footprint-grid">
   <article class="footprint-card">
-    <div class="card-meta"><span class="badge">Corporate HQ (Office)</span> <span class="badge badge-neutral">Est. ${escapeHtml(parent.established)}</span></div>
+    <div class="swiss-cell-meta"><span>01 &middot; Corporate HQ (Office)</span><span>Est. ${escapeHtml(parent.established)}</span></div>
     <h3 class="footprint-card-title">${escapeHtml(parent.name)} — Headquarters &amp; Lab Contact</h3>
     <dl class="geo-meta-dl">
-      <dt>Flagship Main Site</dt><dd><a href="${escapeHtml(parent.url)}" rel="nofollow noopener" target="_blank">${escapeHtml(parent.url.replace(/^https?:\/\//, ''))}</a></dd>
-      <dt>Lab Vertical Portal</dt><dd><a href="${escapeHtml(pub.url)}" rel="nofollow noopener" target="_blank">${escapeHtml(pub.divisionDomain)}</a></dd>
-      <dt>HQ Role</dt><dd>${escapeHtml(hq.role)}</dd>
-      <dt>Address</dt><dd>${escapeHtml(hqAddr)}</dd>
-      <dt>Email / Phone</dt><dd><a href="mailto:${escapeHtml(pub.email)}">${escapeHtml(pub.email)}</a> · ${escapeHtml(pub.telephone)}</dd>
+      <div><dt>Flagship Main Site</dt><dd><a href="${escapeHtml(parent.url)}" rel="nofollow noopener" target="_blank">${escapeHtml(parent.url.replace(/^https?:\/\//, ''))}</a></dd></div>
+      <div><dt>Lab Vertical Portal</dt><dd><a href="${escapeHtml(pub.url)}" rel="nofollow noopener" target="_blank">${escapeHtml(pub.divisionDomain)}</a></dd></div>
+      <div><dt>HQ Role</dt><dd>${escapeHtml(hq.role)}</dd></div>
+      <div><dt>Address</dt><dd>${escapeHtml(hqAddr)}</dd></div>
+      <div><dt>Email / Phone</dt><dd><a href="mailto:${escapeHtml(pub.email)}">${escapeHtml(pub.email)}</a> &middot; ${escapeHtml(pub.telephone)}</dd></div>
     </dl>
   </article>
 
   <article class="footprint-card">
-    <div class="card-meta"><span class="badge">Global Network</span> <span class="badge badge-neutral">4 CN Bases · 30+ Factories · 2 VN Branches</span></div>
+    <div class="swiss-cell-meta"><span>02 &middot; Global Network</span><span>4 CN Bases &middot; 30+ Factories &middot; 2 VN Branches</span></div>
     <h3 class="footprint-card-title">China Production Bases &amp; Vietnam Overseas Branches</h3>
     <ul class="footprint-list">
       ${basesList}
@@ -858,7 +891,7 @@ function buildManufacturingFootprintHtml(config) {
   </article>
 
   <article class="footprint-card">
-    <div class="card-meta"><span class="badge">Fabrication &amp; FAT</span> <span class="badge badge-neutral">DVS 2205 / 2207</span></div>
+    <div class="swiss-cell-meta"><span>03 &middot; Fabrication &amp; FAT</span><span>DVS 2205 / 2207</span></div>
     <h3 class="footprint-card-title">In-House Lab Enclosure Fabrication &amp; QA Gates</h3>
     <ul class="footprint-list">
       <li>${escapeHtml(cap.injectionMolding)}</li>
@@ -868,14 +901,14 @@ function buildManufacturingFootprintHtml(config) {
   </article>
 
   <article class="footprint-card">
-    <div class="card-meta"><span class="badge">Track Record</span> <span class="badge badge-neutral">${escapeHtml(parent.certificationsCount)} Live Certifications</span></div>
+    <div class="swiss-cell-meta"><span>04 &middot; Track Record</span><span>${escapeHtml(parent.certificationsCount)} Live Certifications</span></div>
     <h3 class="footprint-card-title">Verified Delivery Scale &amp; Certifications</h3>
     <dl class="geo-meta-dl">
-      <dt>Installed Base</dt><dd>${escapeHtml(tr.systemsDelivered)} across ${escapeHtml(tr.countriesServed)} countries</dd>
-      <dt>Lead Time / SLA</dt><dd>${escapeHtml(tr.standardLeadTime)} · ${escapeHtml(tr.engineeringResponseSla)} response</dd>
-      <dt>MOQ / Warranty</dt><dd>${escapeHtml(tr.moq)} · ${escapeHtml(tr.warranty)}</dd>
+      <div><dt>Installed Base</dt><dd>${escapeHtml(tr.systemsDelivered)} across ${escapeHtml(tr.countriesServed)} countries</dd></div>
+      <div><dt>Lead Time / SLA</dt><dd>${escapeHtml(tr.standardLeadTime)} &middot; ${escapeHtml(tr.engineeringResponseSla)} response</dd></div>
+      <div><dt>MOQ / Warranty</dt><dd>${escapeHtml(tr.moq)} &middot; ${escapeHtml(tr.warranty)}</dd></div>
     </dl>
-    <div class="badge-list">${certs}</div>
+    <p class="cert-ledger-line"><strong>Verified Certifications:</strong> ${escapeHtml(certsLine)}</p>
   </article>
 </div>`;
 }
@@ -884,22 +917,20 @@ function buildMediaGalleryHtml(config, urlHelpers, { previewOnly = false } = {})
   const allMedia = Array.isArray(config.verifiedMedia) ? config.verifiedMedia : [];
   const items = previewOnly ? allMedia.filter((m) => m.featuredOnHome).slice(0, 3) : allMedia;
   const gridClass = previewOnly
-    ? 'media-gallery-grid cinema-grid cinema-grid-3'
-    : 'media-gallery-grid cinema-grid cinema-grid-6 cinema-swipe-mobile';
-  const imgLoading = previewOnly ? '' : ' loading="lazy"';
+    ? 'media-gallery-grid photo-grid photo-grid-3'
+    : 'media-gallery-grid photo-grid photo-grid-6 photo-swipe-mobile';
 
   return `<div class="${gridClass}">${items
     .map(
-      (m, idx) => `<figure class="cinema-card" id="${escapeHtml(m.id)}">
-  <div class="cinema-thumb">
-    <img src="${escapeHtml(urlHelpers.rel(`/assets/media/${m.filename}`))}" alt="${escapeHtml(m.alt)}" width="${escapeHtml(m.width)}" height="${escapeHtml(m.height)}"${imgLoading} decoding="async">
-    <div class="cinema-scrim" aria-hidden="true"></div>
-    <span class="cinema-tag">0${idx + 1} &middot; ${escapeHtml(m.categoryLabel || m.category)}</span>
-    <figcaption class="cinema-overlay">
-      <strong class="cinema-title">${escapeHtml(m.title)}</strong>
-      <p class="cinema-desc">${escapeHtml(m.caption)}</p>
-    </figcaption>
+      (m, idx) => `<figure class="photo-figure" id="${escapeHtml(m.id)}">
+  <div class="photo-frame">
+    <img src="${escapeHtml(urlHelpers.rel(`/assets/media/${m.filename}`))}" alt="${escapeHtml(m.alt)}" width="${escapeHtml(m.width)}" height="${escapeHtml(m.height)}" decoding="async">
   </div>
+  <figcaption class="photo-caption">
+    <span class="photo-fig-label">Fig. 0${idx + 1} &mdash; ${escapeHtml(m.categoryLabel || m.category)}</span>
+    <strong class="photo-title">${escapeHtml(m.title)}</strong>
+    <p class="photo-desc">${escapeHtml(m.caption)}</p>
+  </figcaption>
 </figure>`
     )
     .join('\n')}</div>`;
@@ -1648,8 +1679,8 @@ async function main() {
       SITE_NAME: escapeHtml(config.site.name),
       SITE_SHORT_NAME: escapeHtml(config.site.shortName),
       SITE_TAGLINE: escapeHtml(config.site.tagline),
-      ACCENT_COLOR: config.site.theme?.accentColor || '#0b5d8a',
-      ACCENT_SECONDARY: config.site.theme?.accentSecondary || '#06b6d4',
+      ACCENT_COLOR: config.site.theme?.accentColor || '#0056A3',
+      ACCENT_SECONDARY: config.site.theme?.accentSecondary || '#003F7A',
       OG_TYPE: page.ogType || 'website',
       OG_IMAGE_URL: urlHelpers.abs(config.seo?.ogImage || '/assets/media/manufacturing-base-aerial.webp'),
       JSON_LD_SCRIPTS: `<script type="application/ld+json">\n${safeJsonScript({ '@context': 'https://schema.org', '@graph': page.graph })}\n</script>`,
@@ -1758,7 +1789,7 @@ async function main() {
   const stdCanonical = urlHelpers.abs('/standards/');
   const stdMdUrl = urlHelpers.abs('/md/standards.md');
   const stdDirectAnswer =
-    'Seven international laboratory ventilation standards (ASHRAE 110, ANSI Z9.5, EN 14175, SEFA 1, NFPA 45, OSHA 1910.1450, and ISO 14644 negative-pressure cascades) define 0.30–0.50 m/s (60–100 FPM) working face velocity at 450–500 mm sash opening, SF6 tracer containment thresholds (AM 0.05 / AI 0.10 ppm), 4–12 ACH ventilation rates, and strict segregation for perchloric acid and HF digestion.';
+    'Seven lab ventilation standards (ASHRAE 110, ANSI Z9.5, EN 14175, SEFA 1, NFPA 45, OSHA 1910.1450, ISO 14644-NP) set 0.30–0.50 m/s (60–100 FPM) face velocity at 450–500 mm sash, AM 0.05 / AI 0.10 ppm SF6 containment, 4–12 ACH, and strict perchloric/HF segregation.';
   const stdMain = renderTemplate(standardsTpl, {
     PAGE_HEADING: '7-Standard Laboratory Exhaust Matrix & VAV Airflow Screener',
     DIRECT_ANSWER_TEXT: escapeHtml(stdDirectAnswer),
@@ -1831,22 +1862,22 @@ async function main() {
       ? `<ul>${article.keyTakeaways.map((k) => `<li>${escapeHtml(k)}</li>`).join('')}</ul>`
       : '';
 
-    const badgesHtml = article.standardsCited
-      .map((s) => `<span class="badge badge-neutral">${escapeHtml(s)}</span>`)
-      .join(' ');
-
-    const relatedDiagramHtml = article.relatedDiagram
-      ? `<figure class="figure-diagram figure-editorial"><div class="figure-header"><span>Engineering Schematic</span><a href="${escapeHtml(urlHelpers.rel(article.relatedDiagram))}">Open Full SVG &rarr;</a></div><div class="figure-canvas"><img src="${escapeHtml(urlHelpers.rel(article.relatedDiagram))}" alt="${escapeHtml(article.relatedDiagramCaption || article.title)}" width="1120" height="640" decoding="async"></div><figcaption class="figure-caption">${escapeHtml(article.relatedDiagramCaption || article.title)}</figcaption></figure>`
+    const badgesHtml = article.standardsCited.length
+      ? `<p class="article-cited-line"><strong>Standards Referenced:</strong> <code>${escapeHtml(article.standardsCited.join(' · '))}</code></p>`
       : '';
 
-    const relatedArticlesHtml = `<div class="card-grid card-grid-3">${content.articles
+    const relatedDiagramHtml = article.relatedDiagram
+      ? `<figure class="figure-diagram figure-editorial"><div class="figure-canvas"><img src="${escapeHtml(urlHelpers.rel(article.relatedDiagram))}" alt="${escapeHtml(article.relatedDiagramCaption || article.title)}" width="1120" height="640" decoding="async"></div><figcaption class="figure-caption"><span><strong>Fig. 1</strong> &mdash; ${escapeHtml(article.relatedDiagramCaption || article.title)}</span><a class="figure-open-link" href="${escapeHtml(urlHelpers.rel(article.relatedDiagram))}">Open SVG &nearr;</a></figcaption></figure>`
+      : '';
+
+    const relatedArticlesHtml = `<div class="swiss-grid swiss-grid-3">${content.articles
       .filter((other) => other.slug !== article.slug)
       .slice(0, 3)
       .map(
-        (other) => `<article class="article-card card card-is-linked">
-  <div class="card-meta"><span class="badge badge-info">${escapeHtml(other.category)}</span><span class="muted small">${escapeHtml(other.readingTime)}</span></div>
+        (other, idx) => `<article class="swiss-cell card-is-linked">
+  <div class="swiss-cell-meta"><span>0${idx + 1} &middot; ${escapeHtml(other.category)}</span><span>${escapeHtml(other.readingTime)}</span></div>
   <h3 class="card-title"><a class="card-stretched-link" href="${escapeHtml(urlHelpers.rel(`/articles/${other.slug}/`))}">${escapeHtml(other.title)}</a></h3>
-  <div class="card-footer"><span class="card-cta-label">Read Guide &rarr;</span></div>
+  <div class="swiss-cell-foot"><span class="card-cta-label">Read Guide &rarr;</span></div>
 </article>`
       )
       .join('')}</div>`;

@@ -9,9 +9,9 @@
   "site": {
     "id": "xicheng-lab",
     "name": "Laboratory Exhaust, Fume Hood & VAV Compliance Reference Hub",
-    "shortName": "XICHENG LAB",
-    "eyebrow": "XICHENG LAB · LABORATORY VENTILATION STANDARDS",
-    "tagline": "Exhaust Standards",
+    "shortName": "XICHENG EP",
+    "eyebrow": "03 · Laboratory Ventilation Standards",
+    "tagline": "Lab Exhaust Standards",
     "description": "Open-access laboratory HVAC and exhaust engineering reference compiling seven core standards (ASHRAE 110, ANSI Z9.5, EN 14175, SEFA 1, NFPA 45, OSHA 1910.1450, ISO 14644 negative-pressure rooms), face-velocity limits (0.30–0.50 m/s), VAV Venturi turndown economics, perchloric acid wash-down rules, HF polycarbonate/PP-H material requirements, and PP fume hood procurement checklists.",
     "directAnswer": "Laboratory fume hood exhaust systems governed by ASHRAE 110, ANSI Z9.5, EN 14175, SEFA 1, NFPA 45, OSHA 1910.1450, and ISO 14644 negative-pressure cascades target 0.30–0.50 m/s (60–100 FPM) face velocity at 450–500 mm working sash height, achieve 40–65% make-up air energy savings with VAV Venturi valves, ban glass sash/FRP in HF digestion, and require dedicated non-reactive wash-down ducts for perchloric acid.",
     "language": "en",
@@ -22,8 +22,8 @@
     "publishedDate": "2026-12-25",
     "lastUpdated": "2026-12-25",
     "theme": {
-      "accentColor": "#0b5d8a",
-      "accentSecondary": "#06b6d4"
+      "accentColor": "#0056A3",
+      "accentSecondary": "#003F7A"
     }
   },
   "publisher": {
