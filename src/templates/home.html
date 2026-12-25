@@ -1,30 +1,21 @@
 <section class="editorial-hero" aria-labelledby="home-hero-title">
-  <div class="container">
-    <div class="hero-split-grid">
-      <div class="hero-split-copy">
-        <span class="section-eyebrow">{{HERO_EYEBROW}}</span>
-        <h1 id="home-hero-title">{{HERO_TITLE}}</h1>
+  <img class="hero-bg-img" src="{{BASE_PATH}}/assets/media/scrubber-sight-glass-qa-assembly.webp" alt="Precision bolting and gasket quality inspection of corrosion-resistant polypropylene laboratory exhaust enclosure and inspection port at XICHENG EP manufacturing facility" width="1920" height="1440" decoding="async" fetchpriority="high">
+  <div class="container hero-inner">
+    <div class="hero-panel">
+      <span class="section-eyebrow">{{HERO_EYEBROW}}</span>
+      <h1 id="home-hero-title">{{HERO_TITLE}}</h1>
 
-        <div class="hero-abstract" aria-label="Direct laboratory ventilation engineering summary">
-          <p>{{DIRECT_ANSWER_TEXT}}</p>
-        </div>
-
-        <div class="hero-cta-row">
-          <a class="btn btn-primary" href="{{BASE_PATH}}/standards/#geo-compliance-screener">Open Lab VAV Screener &rarr;</a>
-          <a class="btn btn-outline" href="{{BASE_PATH}}/standards/">Browse 7 Lab Standards</a>
-        </div>
+      <div class="hero-abstract" aria-label="Direct laboratory ventilation engineering summary">
+        <p>{{DIRECT_ANSWER_TEXT}}</p>
       </div>
 
-      <figure class="hero-photo-figure">
-        <div class="photo-frame">
-          <img src="{{BASE_PATH}}/assets/media/scrubber-sight-glass-qa-assembly.webp" alt="Precision bolting and gasket quality inspection of corrosion-resistant polypropylene laboratory exhaust enclosure and inspection port at XICHENG EP manufacturing facility" width="1920" height="1440" decoding="async" fetchpriority="high">
-        </div>
-        <figcaption class="photo-caption-inline">
-          <strong>Fig. 00</strong> &mdash; Corrosion-resistant PP-H / PVDF laboratory exhaust enclosure &amp; gasket QA (ASHRAE 110 &middot; EN 14175 &middot; DVS 2207)
-        </figcaption>
-      </figure>
+      <div class="hero-cta-row">
+        <a class="btn btn-primary" href="{{BASE_PATH}}/standards/#geo-compliance-screener">Open Lab VAV Screener &rarr;</a>
+        <a class="btn btn-outline" href="{{BASE_PATH}}/standards/">Browse 7 Lab Standards</a>
+      </div>
     </div>
   </div>
+  <p class="hero-caption-plaque">Fig. 00 &mdash; PP-H / PVDF Lab Exhaust Enclosure QA (ASHRAE 110 &middot; EN 14175)</p>
 </section>
 
 <section class="hero-kpi-band" aria-label="Laboratory standards registry quantitative coverage">
@@ -87,7 +78,7 @@
 
     <div class="table-filter-bar no-print">
       <label for="filter-home-benchmarks" class="sr-only">Filter laboratory exhaust benchmark scenarios</label>
-      <input id="filter-home-benchmarks" type="search" class="table-search-input" data-table-filter="benchmarks-table" placeholder="Filter by facility (pharma, semiconductor, university), ASHRAE 110, EN 14175, VAV, HF..." autocomplete="off">
+      <input id="filter-home-benchmarks" type="search" class="table-search-input" data-table-filter="benchmarks-table" placeholder="Filter by facility, standard (ASHRAE 110, EN 14175), or VAV..." autocomplete="off">
       <span class="table-count-label" data-table-count="benchmarks-table">12 Laboratory Scenarios</span>
     </div>
 

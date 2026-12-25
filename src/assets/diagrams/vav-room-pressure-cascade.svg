@@ -24,8 +24,8 @@
   <!-- Swiss-DIN Light-Stone CAD Title Block with 2px #0056A3 Top Rule -->
   <rect x="12" y="12" width="1096" height="48" fill="#F4F6F8" stroke="#E5E9EF" stroke-width="1"/>
   <rect x="12" y="12" width="1096" height="2.5" fill="#0056A3"/>
-  <text x="28" y="42" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" font-weight="600" fill="#111827">FIG 2. LABORATORY NEGATIVE-PRESSURE CASCADE (0 → -5 → -15 Pa) &amp; VAV TRACKING OFFSET</text>
-  <text x="1092" y="42" text-anchor="end" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#0056A3">ANSI Z9.5 / ISO 14644-NP · Q_exh − Q_sup = Q_offset</text>
+  <text x="28" y="42" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#111827">FIG 2. NEGATIVE-PRESSURE CASCADE (0 -&gt; -5 -&gt; -15 Pa) &amp; VAV OFFSET</text>
+  <text x="1092" y="42" text-anchor="end" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#0056A3">ANSI Z9.5 / ISO 14644-NP · Q_exh - Q_sup = Q_offset</text>
 
   <!-- ROOFTOP BOUNDARY BAND (Above Roof Slab) -->
   <rect x="28" y="72" width="1064" height="106" rx="2" fill="#F4F6F8" stroke="#CFD7E0" stroke-width="1.2"/>
@@ -59,20 +59,20 @@
   <text x="465" y="233" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#0056A3">SUPPLY VAV (Q_sup)</text>
   <line x1="576" y1="278" x2="576" y2="312" stroke="#0056A3" stroke-width="2.6" marker-end="url(#arr-supply)"/>
 
-  <!-- Exhaust Duct Header & Exhaust VAV Venturi Valves -->
-  <polyline points="770,316 770,170" fill="none" stroke="#111827" stroke-width="2.8" marker-end="url(#arr-exhaust)"/>
-  <polyline points="966,316 966,254 770,254" fill="none" stroke="#111827" stroke-width="2.4"/>
-  <path d="M 758 302 L 766 286 L 766 268 L 758 252 L 782 252 L 774 268 L 774 286 L 782 302 Z" fill="#F4F6F8" stroke="#111827" stroke-width="1.6"/>
-  <text x="748" y="282" text-anchor="end" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#111827">HOOD VAV</text>
-  <path d="M 838 242 L 856 250 L 878 250 L 896 242 L 896 266 L 878 258 L 856 258 L 838 266 Z" fill="#F4F6F8" stroke="#111827" stroke-width="1.6"/>
-  <text x="867" y="233" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#111827">GEN EXH VAV</text>
+  <!-- Exhaust Duct Header & Exhaust VAV Venturi Valves (x=801 centered on Fume Hood, clear of -15 Pa label) -->
+  <polyline points="801,316 801,170" fill="none" stroke="#111827" stroke-width="2.8" marker-end="url(#arr-exhaust)"/>
+  <polyline points="979,316 979,254 801,254" fill="none" stroke="#111827" stroke-width="2.4"/>
+  <path d="M 789 302 L 797 286 L 797 268 L 789 252 L 813 252 L 805 268 L 805 286 L 813 302 Z" fill="#F4F6F8" stroke="#111827" stroke-width="1.6"/>
+  <text x="779" y="282" text-anchor="end" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#111827">HOOD VAV</text>
+  <path d="M 858 242 L 876 250 L 898 250 L 916 242 L 916 266 L 898 258 L 876 258 L 858 266 Z" fill="#F4F6F8" stroke="#111827" stroke-width="1.6"/>
+  <text x="887" y="233" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#111827">GEN EXH VAV</text>
 
   <!-- Digital VAV Tracking Controller (DDC) -->
-  <rect x="576" y="218" width="152" height="50" rx="2" fill="#FFFFFF" stroke="#B45309" stroke-width="1.5"/>
-  <text x="652" y="239" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#B45309">VAV-DDC TRACKER</text>
-  <text x="652" y="258" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" fill="#374151">Q_sup = Q_exh − ΔQ</text>
-  <line x1="576" y1="248" x2="498" y2="248" stroke="#B45309" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#arr-ctrl)"/>
-  <line x1="728" y1="248" x2="758" y2="248" stroke="#B45309" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#arr-ctrl)"/>
+  <rect x="556" y="218" width="152" height="50" rx="2" fill="#FFFFFF" stroke="#B45309" stroke-width="1.5"/>
+  <text x="632" y="239" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#B45309">VAV-DDC TRACKER</text>
+  <text x="632" y="258" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" fill="#374151">Q_sup = Q_exh - ΔQ</text>
+  <line x1="556" y1="248" x2="498" y2="248" stroke="#B45309" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#arr-ctrl)"/>
+  <line x1="708" y1="248" x2="788" y2="248" stroke="#B45309" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#arr-ctrl)"/>
 
   <!-- THREE-ZONE PRESSURE CASCADE FLOOR PLAN / SECTION -->
   <!-- Zone A: Clean / Public Corridor (0 Pa) -->
@@ -99,31 +99,31 @@
   <rect x="528" y="318" width="556" height="202" fill="#F8FAFC" stroke="#111827" stroke-width="1.8"/>
   <rect x="528" y="318" width="556" height="36" fill="#F4F6F8" stroke="#E5E9EF"/>
   <rect x="528" y="318" width="556" height="2.5" fill="#111827"/>
-  <text x="806" y="341" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#111827">CHEMICAL / ACID WET LAB · -15 Pa NEGATIVE CONTAINMENT (6–12 ACH)</text>
+  <text x="544" y="341" text-anchor="start" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#111827">ACID WET LAB · -15 Pa (6-12 ACH)</text>
 
   <!-- Pressure Readout inside Lab -->
   <rect x="546" y="368" width="166" height="90" rx="2" fill="#FFFFFF" stroke="#0056A3" stroke-width="1.4"/>
   <text x="629" y="400" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="24" font-weight="600" fill="#0056A3">-15 Pa</text>
-  <text x="629" y="424" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#111827">OFFSET: 150–350</text>
+  <text x="629" y="424" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#111827">OFFSET: 150-350</text>
   <text x="629" y="443" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" fill="#5B6675">m³/h per door</text>
 
   <!-- Fume Hood Unit Block Inside Lab -->
   <rect x="726" y="368" width="150" height="136" rx="2" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
   <rect x="736" y="378" width="130" height="52" fill="#EDF4FB" stroke="#0056A3" stroke-width="1.2"/>
   <text x="801" y="400" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#111827">PP FUME HOOD</text>
-  <text x="801" y="420" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" fill="#0056A3">0.30–0.50 m/s</text>
+  <text x="801" y="420" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" fill="#0056A3">0.30-0.50 m/s</text>
   <text x="801" y="458" text-anchor="middle" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="12" fill="#5B6675">Primary Exhaust</text>
   <text x="801" y="480" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#111827">Q_hood (VAV)</text>
-  <line x1="770" y1="368" x2="770" y2="318" stroke="#111827" stroke-width="2.4"/>
+  <line x1="801" y1="368" x2="801" y2="318" stroke="#111827" stroke-width="2.4"/>
 
   <!-- General Lab Exhaust Grille -->
   <rect x="890" y="368" width="178" height="136" rx="2" fill="#FFFFFF" stroke="#CFD7E0" stroke-width="1.4"/>
   <text x="979" y="394" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#111827">GENERAL EXHAUST</text>
   <text x="979" y="418" text-anchor="middle" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="12" fill="#374151">Maintains minimum</text>
-  <text x="979" y="438" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#0056A3">6–12 ACH occupied</text>
+  <text x="979" y="438" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#0056A3">6-12 ACH occupied</text>
   <text x="979" y="460" text-anchor="middle" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="12" fill="#374151">and 4 ACH setback</text>
   <text x="979" y="480" text-anchor="middle" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="12" fill="#374151">when sashes close</text>
-  <line x1="966" y1="368" x2="966" y2="318" stroke="#111827" stroke-width="2.2"/>
+  <line x1="979" y1="368" x2="979" y2="318" stroke="#111827" stroke-width="2.2"/>
 
   <!-- Directional Transfer Air Arrows Through Interlocked Doors -->
   <rect x="266" y="468" width="34" height="38" fill="#FFFFFF" stroke="#15803D" stroke-width="1.4"/>

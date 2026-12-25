@@ -332,7 +332,9 @@ hr {
   top: 0;
   z-index: 40;
   min-block-size: var(--header-h);
-  background: var(--bg-canvas);
+  background: #FFFFFF;
+  background-color: #FFFFFF;
+  opacity: 1;
   border-bottom: 1px solid var(--border-weak);
 }
 
@@ -644,34 +646,60 @@ body.page-standards .btn.header-cta-desktop {
   margin-bottom: 1.5rem;
 }
 
-/* ---------- Home Architectural Editorial Hero ---------- */
+/* ---------- Home Full-Bleed Architectural Hero (Swiss / Nederman Pattern) ---------- */
 .editorial-hero {
-  background: var(--bg-canvas);
-  padding-block: clamp(2rem, 3.6vw, 3.25rem);
-  border-bottom: 1px solid var(--border-weak);
-}
-
-.hero-split-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: clamp(1.75rem, 3.5vw, 3.25rem);
+  position: relative;
+  overflow: hidden;
+  min-block-size: clamp(480px, 60vh, 620px);
+  display: flex;
   align-items: center;
+  background: #e8eef4;
+  border-bottom: 1px solid var(--border-std);
+  padding: 0;
 }
 
-.hero-split-copy {
-  min-width: 0;
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% 40%;
+  z-index: 0;
+  display: block;
 }
 
-.hero-split-copy h1 {
-  margin-bottom: 1rem;
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+.hero-panel {
+  max-width: 560px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  border-left: 3px solid var(--brand-primary);
+  border-radius: var(--radius-xs);
+  padding: clamp(1.6rem, 2.5vw, 2.25rem);
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.12);
+}
+
+.hero-panel h1 {
+  font-size: clamp(1.85rem, 2.6vw, 2.5rem);
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 0.9rem;
 }
 
 .hero-abstract {
-  border-left: 2px solid var(--brand-primary);
-  padding-left: 1rem;
-  margin-bottom: 1.4rem;
+  margin-bottom: 1.35rem;
   color: var(--ink-secondary);
-  font-size: 0.96875rem;
+  font-size: 0.9375rem;
+  line-height: 1.58;
 }
 
 .hero-abstract p:last-child {
@@ -683,23 +711,24 @@ body.page-standards .btn.header-cta-desktop {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
-}
-
-.hero-photo-figure {
-  margin: 0;
+  max-width: 100%;
   min-width: 0;
 }
 
-.photo-caption-inline {
-  margin-top: 0.55rem;
-  font-size: 0.8125rem;
-  line-height: 1.45;
-  color: var(--ink-muted);
-}
-
-.photo-caption-inline strong {
-  color: var(--ink-primary);
-  font-weight: 600;
+.hero-caption-plaque {
+  position: absolute;
+  right: clamp(1rem, 2.5vw, 2rem);
+  bottom: 1rem;
+  z-index: 2;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.35;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgba(207, 215, 224, 0.92);
+  border-radius: var(--radius-xs);
 }
 
 /* ---------- Home KPI Hairline Band ---------- */
@@ -2504,8 +2533,13 @@ blockquote.callout-info,
   }
 }
 
+@media (max-width: 1023px) {
+  .hero-caption-plaque {
+    display: none;
+  }
+}
+
 @media (max-width: 960px) {
-  .hero-split-grid,
   .screener-workbench,
   .article-layout,
   .profile-grid,
@@ -2586,6 +2620,43 @@ blockquote.callout-info,
     display: block;
   }
 
+  .editorial-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-block-size: auto;
+    background: var(--bg-canvas);
+  }
+
+  .hero-bg-img {
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: 65% 40%;
+  }
+
+  .hero-inner {
+    padding-block: 0;
+  }
+
+  .hero-panel {
+    max-width: 100%;
+    background: var(--bg-canvas);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 0;
+    border-top: 3px solid var(--brand-primary);
+    border-radius: 0;
+    box-shadow: none;
+    padding: 1.25rem 0 1.5rem;
+  }
+
+  .hero-panel h1 {
+    font-size: clamp(1.45rem, 5.5vw, 1.85rem);
+  }
+
   .kpi-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2656,10 +2727,62 @@ blockquote.callout-info,
     padding-inline: 0.9rem;
   }
 
-  .calc-ledger thead th,
-  .calc-ledger tbody th,
-  .calc-ledger tbody td {
-    padding: 0.52rem 0.75rem;
+  .calc-ledger-wrap {
+    overflow-x: visible;
+  }
+
+  .calc-ledger,
+  .calc-ledger tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .calc-ledger thead {
+    display: none;
+  }
+
+  .calc-ledger tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.16rem 0.6rem;
+    padding: 0.62rem 0.9rem;
+    border-bottom: 1px solid var(--border-weak);
+  }
+
+  .calc-ledger tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .calc-ledger tbody th {
+    width: auto;
+    padding: 0;
+    border: 0;
+    white-space: normal;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .calc-ledger tbody td[data-num] {
+    padding: 0;
+    border: 0;
+    text-align: right;
+    white-space: normal;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  .calc-ledger tbody td:last-child {
+    flex: 1 0 100%;
+    padding: 0.16rem 0 0;
+    border: 0;
+    font-size: 0.78rem;
+    line-height: 1.42;
+    color: var(--ink-secondary);
+    overflow-wrap: break-word;
   }
 
   .geo-meta-dl > div {
