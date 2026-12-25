@@ -1,13 +1,14 @@
 ---
 slug: "ashrae-110-vs-en-14175-fume-hood-standards-comparison"
 title: "ASHRAE 110 vs. EN 14175 Fume Hood Standards: Face Velocity, SF6 Containment & Commissioning Guide"
+metaTitle: "ASHRAE 110 vs. EN 14175 Fume Hood Guide | XICHENG EP"
 subtitle: "Side-by-side comparison of North American ANSI/ASHRAE 110-2016 + ANSI/ASSP Z9.5-2022 and European EN 14175 (Parts 2, 3, 4, 6 & 7) test geometry, sash heights, tracer-gas criteria, and field commissioning"
-description: "Engineering comparison of ASHRAE 110, ANSI/ASSP Z9.5, EN 14175, SEFA 1, and OSHA 1910.1450 chemical fume hood performance standards covering 0.30–0.50 m/s face velocity, 450 mm vs 500 mm sash height, SF6 AM/AI limits, and walk-by robustness testing."
+description: "ASHRAE 110 vs. EN 14175 fume hood comparison by XICHENG EP LTD: 0.30–0.50 m/s face velocity, 450 vs 500 mm sash, SF6 AM/AI limits & commissioning."
 category: "Containment Standards"
-datePublished: "2026-12-25"
+datePublished: "2026-06-14"
 dateModified: "2026-12-25"
 readingTime: "10 min read"
-directAnswer: "ASHRAE 110-2016 tests fume hoods at a 450 mm (18 in) sash opening using a breathing-zone mannequin with 4.0 L/min SF6 tracer gas (ANSI Z9.5 limits <=0.05 ppm AM, <=0.10 ppm AI), whereas EN 14175-3 maps SF6 across inner and outer grid planes at 500 mm height plus a 1.0 m/s walk-by robustness plate."
+directAnswer: "ASHRAE 110-2016 tests fume hoods at 450 mm (18 in) sash opening with 4.0 L/min SF6 tracer gas (ANSI Z9.5 limits <=0.05 ppm AM, <=0.10 ppm AI), whereas EN 14175-3 maps SF6 grid planes at 500 mm height plus a 1.0 m/s robustness plate—the exact containment envelope used in XICHENG EP LTD's 1,000–2,400 mm welded PP-H and UL94 V-0 PPs fume hoods."
 keyTakeaways:
   - "Neither ASHRAE 110 nor EN 14175-3 sets pass/fail numbers inside the test-method text; owners must bind acceptance thresholds (ANSI/ASSP Z9.5, SEFA 1, or national EU limits) inside the tender specification."
   - "Face velocity alone never guarantees containment: velocities above 0.60 m/s (120 FPM) trigger torso wake eddies that pull vapors backward into the operator's breathing zone."
@@ -34,7 +35,7 @@ Two opposing aerodynamic failure modes trap unverified designs:
 1. **Under-Velocity Escape (`< 0.30 m/s` / `< 60 FPM`)**: Normal corridor walk-by drafts (`0.25–0.50 m/s`) or supply diffuser jets (`> 0.15 m/s` at the sash face) strip fumes directly out of the chamber.
 2. **Over-Velocity Turbulence Rollback (`> 0.60 m/s` / `> 120 FPM`)**: When an operator stands directly in front of the sash, high-speed incoming air separates around the operator's chest and creates a low-pressure vortex zone right in front of the breathing zone—actively drawing vapors *out* of the hood while wasting 20–50% more conditioned make-up air.
 
-Consequently, international university, pharmaceutical, petrochemical, and semiconductor projects now verify physical containment directly using sulfur hexafluoride (`SF6`) tracer gas.
+Consequently, international university, pharmaceutical, petrochemical, and semiconductor projects now verify physical containment directly using sulfur hexafluoride (`SF6`) tracer gas. In **XICHENG EP LTD**'s (`xicheng-lab.com` / `plastic-xc.com`) standard laboratory enclosure designs, every `1,200–2,400 mm` virgin PP-H and flame-retardant UL94 V-0 PPs hood integrates a contoured flush airfoil sill and 3-slot rear baffle geometry engineered to maintain laminar capture across `0.30–0.50 m/s` (`60–100 FPM`).
 
 ## Head-to-Head Matrix: ASHRAE 110 vs. EN 14175 vs. SEFA 1 & OSHA
 
@@ -67,7 +68,7 @@ Q_peak (CFM)  = Q_peak (m³/h) × 0.58858
 | **EN 14175 (High-Efficiency)** | 1.28 m (50.4 in) | **500 mm (19.7 in)** | 0.35 m/s (70 FPM) | 0.640 m² | **806 m³/h** | **475 CFM** |
 | **EN 14175 (Standard 0.50 m/s)** | 1.28 m (50.4 in) | **500 mm (19.7 in)** | 0.50 m/s (100 FPM) | 0.640 m² | **1,152 m³/h** | **678 CFM** |
 
-At `0.50 m/s`, raising the design sash stop from `450 mm` to `500 mm` increases peak exhaust by **+115 m³/h (+68 CFM) per hood (+11.1%)**—or **+2,300 m³/h (+1,354 CFM)** across a 20-hood chemistry wing. Conversely, moving from a legacy `0.50 m/s` hood to an aerodynamically certified `0.35 m/s` unit cuts peak conditioned make-up air demand by **30% before VAV sash-closing turndown even begins**.
+At `0.50 m/s`, raising the design sash stop from `450 mm` to `500 mm` increases peak exhaust by **+115 m³/h (+68 CFM) per hood (+11.1%)**—or **+2,300 m³/h (+1,354 CFM)** across a 20-hood chemistry wing. Conversely, moving from a legacy `0.50 m/s` hood to an aerodynamically certified `0.35 m/s` unit cuts peak conditioned make-up air demand by **30% before VAV sash-closing turndown even begins**. Across **XICHENG EP LTD**'s 4 China production bases and 2 Vietnam branches (`Bac Giang` est. 2023 & `Ho Chi Minh City`), mechanical sash stops and airflow alarm setpoints are factory-calibrated to either `450 mm` (`ASHRAE 110 / SEFA 1`) or `500 mm` (`EN 14175`) per project drawing during pre-shipment 9-point anemometer FAT (`15–30 working days`, `MOQ 1 Set`, backed by `CE ×4` & `ISO 9001/14001`).
 
 ## Bridging Factory Certification (AM) to Field Acceptance (AI / Part 4)
 

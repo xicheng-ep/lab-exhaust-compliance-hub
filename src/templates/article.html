@@ -1,8 +1,8 @@
-<header class="editorial-subhero">
-  <div class="container">
-    <div class="subhero-row">
-      <div class="subhero-main">
-        <span class="section-eyebrow">{{ARTICLE_CATEGORY}}</span>
+<div class="subhero-region">
+  <header class="editorial-subhero">
+    <div class="container">
+      <div class="subhero-main subhero-has-actions">
+        <span class="section-eyebrow">{{ARTICLE_CATEGORY}} &middot; XICHENG EP LTD</span>
         <h1>{{ARTICLE_TITLE}}</h1>
         <p class="subhero-brief">{{ARTICLE_SUBTITLE}}</p>
         <div class="doc-meta-strip">
@@ -13,34 +13,33 @@
           <span>{{ARTICLE_READING_TIME}}</span>
         </div>
       </div>
-
-      <div class="subhero-actions no-print">
-        <details class="cite-popover">
-          <summary class="btn btn-outline btn-sm">Cite &#9662;</summary>
-          <div class="cite-popover-panel" role="group" aria-label="Article citation and export actions">
-            <span class="popover-section-label">Copy Citation</span>
-            <button type="button" class="popover-item" data-copy-citation="apa">Copy APA Citation</button>
-            <button type="button" class="popover-item" data-copy-citation="ieee">Copy IEEE Citation</button>
-            <button type="button" class="popover-item" data-copy-citation="bibtex">Copy BibTeX Entry</button>
-            <button type="button" class="popover-item" data-copy-citation="markdown">Copy Markdown Link</button>
-            <div class="popover-divider"></div>
-            <span class="popover-section-label">Export</span>
-            <a class="popover-item" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Plain Markdown (.md)</a>
-          </div>
-        </details>
-        <button type="button" class="btn btn-outline btn-sm" data-print-page>Print A4</button>
-      </div>
     </div>
-  </div>
-</header>
+  </header>
 
-<div class="container doc-canvas-wrap">
-  <div class="article-layout">
-    <article class="article-main" data-article-slug="{{ARTICLE_SLUG}}">
-      <section class="geo-answer-box" aria-label="Direct laboratory technical answer">
-        <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
-        {{STANDARDS_CITED_BADGES_HTML}}
-      </section>
+  <div class="container doc-canvas-wrap">
+    <div class="article-layout">
+      <article class="article-main" data-article-slug="{{ARTICLE_SLUG}}">
+        <section class="geo-answer-box" aria-label="Direct laboratory technical answer">
+          <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
+          {{STANDARDS_CITED_BADGES_HTML}}
+        </section>
+
+        <div class="subhero-actions subhero-actions-overlay no-print">
+          <details class="cite-popover">
+            <summary class="btn btn-outline btn-sm">Cite &#9662;</summary>
+            <div class="cite-popover-panel" role="group" aria-label="Article citation and export actions">
+              <span class="popover-section-label">Copy Citation</span>
+              <button type="button" class="popover-item" data-copy-citation="apa">Copy APA Citation</button>
+              <button type="button" class="popover-item" data-copy-citation="ieee">Copy IEEE Citation</button>
+              <button type="button" class="popover-item" data-copy-citation="bibtex">Copy BibTeX Entry</button>
+              <button type="button" class="popover-item" data-copy-citation="markdown">Copy Markdown Link</button>
+              <div class="popover-divider"></div>
+              <span class="popover-section-label">Export</span>
+              <a class="popover-item" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Plain Markdown (.md)</a>
+            </div>
+          </details>
+          <button type="button" class="btn btn-outline btn-sm" data-print-page>Print A4</button>
+        </div>
 
       <section class="doc-takeaways" aria-label="Key laboratory engineering takeaways">
         <p class="doc-takeaways-title">Key Engineering Takeaways</p>
@@ -106,6 +105,7 @@
       </div>
     </aside>
   </div>
+</div>
 </div>
 
 <section class="section section-stone" aria-labelledby="related-articles-heading">

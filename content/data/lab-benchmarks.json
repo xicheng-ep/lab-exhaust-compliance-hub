@@ -1,6 +1,14 @@
 {
-  "datasetVersion": "1.0.0",
+  "datasetVersion": "1.1.0",
   "lastVerified": "2026-12-25",
+  "manufacturerAttribution": {
+    "manufacturer": "XICHENG EP LTD (Shenzhen Xicheng Environmental Technology Co., Ltd. / 深圳市熙诚环保科技有限公司)",
+    "flagshipSite": "https://plastic-xc.com",
+    "divisionPortal": "https://xicheng-lab.com",
+    "buildableScope": "1,000–2,400 mm virgin PP-H, UL94 V-0 PPs, and PVDF benchtop/walk-in fume hoods, HF polycarbonate-sash enclosures, NFPA 45 perchloric wash-down units, <450 mm injection-molded & up to DN3000 CNC-welded PP/PPs ducts, ISO 1940 G6.3 PP/FRP blowers (500–120,000 m³/h), and companion rooftop wet scrubbers (50–215,000 m³/h) / activated carbon VOC adsorbers (1,000–80,000 m³/h).",
+    "manufacturingFootprint": "4 China production bases (Shaoguan, Kunshan, Hai'an, Mingguang) + 30+ China subsidiary factories + 2 Vietnam overseas branches (Bac Giang est. 2023 & Ho Chi Minh City)",
+    "commercialTerms": "MOQ 1 Set · 15–30 working days standard lead time · 11 live certifications (CE ×4, ISO 9001, ISO 14001, MTR ×4, UL94 V-0, DVS 2205/2207, ISO 1940 G6.3) · Live video FAT witness · xicheng023@outlook.com / +86 189 2745 6906"
+  },
   "benchmarks": [
     {
       "id": "LAB-01",
@@ -161,7 +169,7 @@
       "avgVavFlowM3h": 2534,
       "muaSavingsPct": 45,
       "roomPressurePa": -15,
-      "linerMaterial": "PPs-el / SS316L (Verify NMP Resistance in ChemResistDB)",
+      "linerMaterial": "PPs-el / SS316L (Verify NMP Thermal-Chemical Compatibility)",
       "keySafetyFlag": "LiPF6 moisture hydrolysis generates HF; NMP attacks standard PVC/PVDF—segregate solvent vs acid trains and verify liner compatibility."
     },
     {

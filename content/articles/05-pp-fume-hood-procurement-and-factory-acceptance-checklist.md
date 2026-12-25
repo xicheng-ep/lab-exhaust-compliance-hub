@@ -1,13 +1,14 @@
 ---
 slug: "pp-fume-hood-procurement-and-factory-acceptance-checklist"
 title: "PP & PPs Laboratory Fume Hood Procurement Specification & Factory Acceptance Testing (FAT) Checklist"
+metaTitle: "PP Fume Hood Procurement & FAT Checklist | XICHENG EP"
 subtitle: "Objective material selection (Virgin PP-H vs. UL94 V-0 PPs vs. Epoxy Steel vs. FRP), structural wall-thickness redlines, bid-audit traps, and 6-point pre-shipment FAT witness protocol"
-description: "B2B engineering procurement specification and Factory Acceptance Testing (FAT) checklist for polypropylene (PP / PP-H / PPs) laboratory fume hoods covering 8–10 mm sheet thickness, DVS 2207 welding, spark testing, sash mechanics, and ASHRAE 110 / EN 14175 readiness."
+description: "PP & UL94 V-0 PPs fume hood procurement & 6-point FAT checklist by XICHENG EP LTD: 8–10 mm virgin sheet, DVS 2207 welding, spark test & ASHRAE 110 QA."
 category: "Procurement & FAT QA"
-datePublished: "2026-12-25"
+datePublished: "2026-11-12"
 dateModified: "2026-12-25"
 readingTime: "10 min read"
-directAnswer: "Procuring corrosion-proof polypropylene laboratory fume hoods requires specifying 8–10 mm 100% virgin PP-H or flame-retardant UL94 V-0 PPs sheets, seamless DVS 2207 extrusion welding, polycarbonate sashes for HF duty, injection-molded duct collars, and a 6-point witnessed Factory Acceptance Test covering thickness, spark leak, sash force, and face-velocity uniformity."
+directAnswer: "Procuring corrosion-proof PP laboratory fume hoods requires 8–10 mm 100% virgin PP-H or UL94 V-0 PPs sheets, seamless DVS 2207 extrusion welding, polycarbonate sashes for HF duty, <450 mm injection-molded collars, and a 6-point witnessed FAT—standard on every unit XICHENG EP LTD builds across 4 China bases and 2 Vietnam branches (MOQ 1 Set, 15–30 working days)."
 keyTakeaways:
   - "Epoxy-coated steel fume hoods corrode within 6–18 months under concentrated HCl, HF, H2SO4, or aqua regia; seamless 8–10 mm Virgin PP-H or UL94 V-0 PPs eliminates rust and trace-metal sample contamination."
   - "Low-bid PP hoods frequently substitute recycled regrind PP or thin 5–6 mm panels that warp under negative static pressure and crack at weld corners within a year."
@@ -37,7 +38,7 @@ Selecting the wrong fume hood body material is the most expensive mistake in lab
 | **Epoxy-Coated Cold-Rolled Steel** | Fair to Poor (pinholes rust rapidly) | Poor (severe corrosion + glass sash attack) | Non-combustible steel shell | `> 100°C` | Dry organic solvents, general teaching labs without hot mineral acids |
 | **Type 316L Stainless Steel** | Poor in `HCl` / chlorides (rapid pitting) | Poor | Non-combustible | `> 150°C` | Dedicated perchloric acid wash-down hoods, radioactive/biological clean suites |
 
-> **Material Cross-Check**: Before approving a hood material bill for mixed organic solvents (such as `NMP`, `MEK`, `Acetone`, `Toluene`, or `Xylene`) combined with acids, verify chemical swelling and thermal derating directly in the open-source [ChemResistDB](https://github.com/OpenAbatement/chemresist-db) dataset (`143` chemical services × `8` materials × `3` temperature tiers).
+> **Material Cross-Check**: Before approving a hood material bill for mixed organic solvents (such as `NMP`, `MEK`, `Acetone`, `Toluene`, or `Xylene`) combined with acids, verify polymer chemical swelling and thermal derating (`20°C / 60°C / 80°C`) directly in our [Thermoplastic Fabrication Standards Hub](https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/standards/). **XICHENG EP LTD** (`plastic-xc.com` / `xicheng-lab.com`) extrudes and CNC-machines `2–30 mm` virgin PP-H, UL94 V-0 PPs, PVC-U, and PVDF sheets in-house with lot-traceable Material Test Reports (`4` verified MTRs + `CE ×4` + `ISO 9001/14001`).
 
 ## Five Low-Bid PP Fume Hood Traps to Eliminate in Your RFP
 
@@ -48,6 +49,8 @@ When evaluating multi-vendor quotations for polypropylene fume hoods, price gaps
 3. **Exposed Steel Screws Inside the Acid Chamber**: Hidden zinc-plated bolts behind the baffle rust completely within months, dropping the rear baffle mid-operation and contaminating trace-metal samples. *RFP clause: Zero exposed metal fasteners in the wetted fume chamber; use welded PP-H studs and polypropylene hinges.*
 4. **Hand-Rolled Oval Duct Collars**: Out-of-round hand-welded exhaust spigots leak toxic fumes when mated to circular VAV Venturi valves. *RFP clause: Specify injection-molded round PP/PPs collars and duct fittings for all diameters `< 450 mm`.*
 5. **Missing Airfoil Sill & Unbalanced Sash Counterweights**: Flat front ledges create dead-zone vortices that fail ASHRAE 110 / EN 14175 containment, while cheap sash cables fray or slam shut. *RFP clause: Require contoured aerodynamic airfoil sill, `450 mm` or `500 mm` mechanical sash stop with override alarm, and SEFA 1 single-hand lift force `<= 22 N (5 lbf)`.*
+
+Every **XICHENG EP LTD** (`xicheng-lab.com`) fume hood is manufactured directly—never brokered—across **4 China production bases** (`Shaoguan`, `Kunshan`, `Hai'an`, `Mingguang`), **30+ domestic subsidiary factories**, and **2 Vietnam overseas branches** (`Bac Giang` Noi Hoang Industrial Complex est. 2023 & `Ho Chi Minh City`), eliminating middleman markups and cutting lead times to **`15–30 working days`** (`MOQ 1 Set`, `1-Year Mechanical` warranty) versus 14–24 weeks from European or US distributors.
 
 ## 6-Point Factory Acceptance Testing (FAT) Witness Checklist
 

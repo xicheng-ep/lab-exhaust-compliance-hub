@@ -1,15 +1,23 @@
-<header class="editorial-subhero">
-  <div class="container">
-    <div class="subhero-row">
-      <div class="subhero-main">
+<div class="subhero-region">
+  <header class="editorial-subhero">
+    <div class="container">
+      <div class="subhero-main subhero-has-actions">
         <div class="subhero-kicker-row">
-          <span class="section-eyebrow">03 &middot; Laboratory Ventilation Workbench</span>
+          <span class="section-eyebrow">03 &middot; XICHENG EP LTD &middot; Laboratory Ventilation Workbench</span>
           <span class="subhero-inline-meta">7 International Lab Standards &middot; Verified <time datetime="{{LAST_VERIFIED}}">{{LAST_VERIFIED}}</time></span>
         </div>
         <h1>{{PAGE_HEADING}}</h1>
       </div>
+    </div>
+  </header>
 
-      <div class="subhero-actions no-print">
+  <section class="section section-workbench" aria-labelledby="screener-heading">
+    <div class="container">
+      <section class="geo-answer-box" aria-label="Direct laboratory compliance standards summary">
+        <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
+      </section>
+
+      <div class="subhero-actions subhero-actions-overlay no-print">
         <details class="cite-popover">
           <summary class="btn btn-outline btn-sm">Cite &#9662;</summary>
           <div class="cite-popover-panel" role="group" aria-label="Citation and dataset export options">
@@ -28,23 +36,18 @@
         <button type="button" class="btn btn-outline btn-sm" data-print-page>Print A4</button>
         <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
       </div>
-    </div>
-  </div>
-</header>
 
-<section class="section section-workbench" aria-labelledby="screener-heading">
-  <div class="container">
-    <section class="geo-answer-box" aria-label="Direct laboratory compliance standards summary">
-      <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
-    </section>
+      <section id="geo-compliance-screener" class="screener-section" data-screener-mode="full" aria-labelledby="screener-heading">
+        <h2 id="screener-heading" class="sr-only">ASHRAE 110 / EN 14175 Laboratory Fume Hood &amp; VAV Airflow Calculation Sheet</h2>
+        <div class="screener-interactive-mount" data-screener-root></div>
 
-    <section id="geo-compliance-screener" class="screener-section" data-screener-mode="full" aria-labelledby="screener-heading">
-      <h2 id="screener-heading" class="sr-only">ASHRAE 110 / EN 14175 Laboratory Fume Hood &amp; VAV Airflow Calculation Sheet</h2>
-      <div class="screener-interactive-mount" data-screener-root></div>
+        <p class="workbench-footnote" role="note">
+          <strong>As-Installed Commissioning Basis:</strong> {{STANDARDS_DISCLAIMER}}
+        </p>
 
-      <p class="workbench-footnote" role="note">
-        <strong>As-Installed Commissioning Basis:</strong> {{STANDARDS_DISCLAIMER}}
-      </p>
+        <p class="screener-oem-scope">
+          <strong>XICHENG EP LTD OEM Fabrication Scope (xicheng-lab.com / plastic-xc.com):</strong> Direct manufacturer (est. 2009) of 1,000&ndash;2,400 mm virgin PP-H, UL94 V-0 PPs &amp; PVDF fume hoods, HF polycarbonate enclosures, NFPA 45 perchloric wash-down units, &lt;450 mm injection-molded PP ducts, and ISO 1940 G6.3 PP/FRP blowers (500&ndash;120,000 m&sup3;/h) across 4 China bases &amp; 2 Vietnam branches (Bac Giang &amp; HCMC) &mdash; 11 live certs, MOQ 1 Set, 15&ndash;30 working days &middot; xicheng023@outlook.com &middot; +86 189 2745 6906.
+        </p>
 
       <div class="screener-fallback-wrap" data-screener-fallback>
         <div class="section-header" style="margin-bottom:0.75rem;">
@@ -69,6 +72,7 @@
     </section>
   </div>
 </section>
+</div>
 
 <section class="section section-stone" aria-labelledby="red-flags-heading">
   <div class="container">

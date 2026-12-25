@@ -146,6 +146,13 @@ function slugify(str) {
     .replace(/^-+|-+$/g, '') || 'section';
 }
 
+function fitMetaText(str, maxLen) {
+  const clean = String(str ?? '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const cut = clean.slice(0, maxLen - 1).replace(/\s+\S*$/, '').replace(/[,;:\-–—·|]+$/, '').trim();
+  return cut || clean.slice(0, maxLen).trim();
+}
+
 function csvEscape(val) {
   const str = String(val ?? '');
   if (/[",\r\n]/.test(str)) {
@@ -463,6 +470,13 @@ async function loadAllContent(config) {
   const standardsData = {
     datasetVersion: rawStandards.datasetVersion || config.site.version,
     lastVerified: rawStandards.lastVerified || config.site.lastUpdated,
+    manufacturerAttribution: {
+      manufacturer: config.publisher.parentOrganization.legalName,
+      chineseLegalName: config.publisher.parentOrganization.chineseLegalName || '深圳市熙诚环保科技有限公司',
+      flagshipSite: config.publisher.parentOrganization.url,
+      divisionPortal: config.publisher.url,
+      contact: `${config.publisher.email} / ${config.publisher.telephone}`,
+    },
     disclaimer:
       rawStandards.disclaimer ||
       'Reference laboratory ventilation benchmarks compiled from public engineering standards. Local AHJ permits and site Chemical Hygiene Plans govern final design.',
@@ -501,6 +515,7 @@ async function loadAllContent(config) {
   const benchmarksData = {
     datasetVersion: rawBenchmarks.datasetVersion || config.site.version,
     lastVerified: rawBenchmarks.lastVerified || config.site.lastUpdated,
+    ...(rawBenchmarks.manufacturerAttribution ? { manufacturerAttribution: rawBenchmarks.manufacturerAttribution } : {}),
     benchmarks: benchmarksList,
   };
 
@@ -550,6 +565,7 @@ async function loadAllContent(config) {
       slug,
       order: Number.isFinite(Number(data.order)) ? Number(data.order) : 99,
       title: String(data.title || slug),
+      metaTitle: String(data.metaTitle || ''),
       subtitle: String(data.subtitle || ''),
       description: String(data.description || data.directAnswer || ''),
       category: String(data.category || 'Laboratory Engineering'),
@@ -788,7 +804,7 @@ ${rows || '<tr><td colspan="6">No benchmark scenarios loaded.</td></tr>'}
 </table>`;
 }
 
-function buildArticlesGridHtml(articles, urlHelpers) {
+function buildArticlesGridHtml(articles, urlHelpers, faqCount = 22) {
   const articleCards = articles.map(
     (a, idx) => `<article class="swiss-cell card-is-linked">
   <div class="swiss-cell-meta"><span>0${idx + 1} &middot; ${escapeHtml(a.category)}</span><span>${escapeHtml(a.readingTime)}</span></div>
@@ -800,9 +816,9 @@ function buildArticlesGridHtml(articles, urlHelpers) {
 
   // 6th symmetrical companion card completing the 3x2 full-width Swiss grid
   const companionCard = `<article class="swiss-cell swiss-cell-tinted card-is-linked">
-  <div class="swiss-cell-meta"><span>06 &middot; Q&amp;A &amp; Glossary</span><span>18 FAQs &middot; 20 Terms</span></div>
+  <div class="swiss-cell-meta"><span>06 &middot; Q&amp;A &amp; Glossary</span><span>${escapeHtml(String(faqCount))} FAQs &middot; 20 Terms</span></div>
   <h3 class="card-title"><a class="card-stretched-link" href="${escapeHtml(urlHelpers.rel('/faq/'))}">Technical FAQ &amp; Lab HVAC Glossary</a></h3>
-  <p class="card-excerpt">Direct-answer engineering lookup covering ASHRAE 110 SF6 containment, VAV Venturi valve payback, perchloric acid wash-down rules, HF polycarbonate sashes, and 20 standardized laboratory ventilation definitions.</p>
+  <p class="card-excerpt">Direct-answer engineering and OEM sourcing lookup covering ASHRAE 110 SF6 containment, VAV Venturi valve payback, perchloric acid wash-down rules, HF polycarbonate sashes, XICHENG EP capabilities, and 20 lab HVAC definitions.</p>
   <div class="swiss-cell-foot"><span class="card-cta-label">Open FAQ &amp; Glossary &rarr;</span></div>
 </article>`;
 
@@ -1007,42 +1023,104 @@ function buildOrgGraphNodes(config, urlHelpers) {
     height: 250,
   };
 
+  const hqAddress = {
+    '@type': 'PostalAddress',
+    streetAddress: hq.streetAddress,
+    addressLocality: hq.addressLocality,
+    addressRegion: hq.addressRegion,
+    postalCode: hq.postalCode,
+    addressCountry: hq.addressCountry,
+    description: hq.role,
+  };
+
+  const contactPoints = [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'technical support',
+      email: pub.email,
+      telephone: pub.telephone,
+      url: pub.rfqUrl,
+      availableLanguage: ['English'],
+    },
+  ];
+
+  const credentials = (parent.certifications || []).map((certName) => ({
+    '@type': 'EducationalOccupationalCredential',
+    credentialCategory: 'Industrial Quality, Safety & Compliance Certification',
+    name: certName,
+  }));
+
+  const offerCatalog = {
+    '@type': 'OfferCatalog',
+    name: 'XICHENG EP LTD Corrosion-Resistant Thermoplastic & Laboratory Ventilation Equipment Catalog',
+    itemListElement: (parent.offerCatalog || []).map((item, idx) => ({
+      '@type': 'Offer',
+      position: idx + 1,
+      itemOffered: {
+        '@type': 'Product',
+        name: item.name,
+        description: item.envelope,
+      },
+    })),
+  };
+
+  const altNames = parent.alternateNames || [
+    'XICHENG EP',
+    'Xicheng Environmental',
+    'Plastic-XC',
+    '深圳市熙诚环保科技有限公司',
+    '熙诚环保',
+  ];
+
   const orgNode = {
-    '@type': 'Organization',
+    '@type': ['Organization', 'Manufacturer'],
     '@id': orgId,
     name: pub.name,
+    legalName: parent.legalName,
+    alternateName: altNames,
+    description: parent.description || config.site.description,
+    foundingDate: parent.established,
     url: ensureHttpsUrl(pub.url, 'https://xicheng-lab.com'),
     logo: logoObject,
     email: pub.email,
     telephone: pub.telephone,
     // Strictly ONLY the hub's own GitHub repo in sameAs (zero sibling XICHENG commercial domains!)
     sameAs: [config.github.repoUrl],
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: hq.streetAddress,
-      addressLocality: hq.addressLocality,
-      addressRegion: hq.addressRegion,
-      postalCode: hq.postalCode,
-      addressCountry: hq.addressCountry,
-    },
-    contactPoint: [
-      {
-        '@type': 'ContactPoint',
-        contactType: 'technical support',
-        email: pub.email,
-        telephone: pub.telephone,
-        url: pub.rfqUrl,
-        availableLanguage: ['en'],
-      },
-    ],
+    address: hqAddress,
+    location: locations,
+    areaServed: parent.areaServed || ['60+ Countries Worldwide'],
+    knowsAbout: parent.knowsAbout || ['ASHRAE 110', 'EN 14175', 'ANSI/ASSP Z9.5', 'SEFA 1', 'NFPA 45'],
+    hasCredential: credentials,
+    hasOfferCatalog: offerCatalog,
+    contactPoint: contactPoints,
     parentOrganization: {
-      '@type': 'Organization',
+      '@type': ['Organization', 'Manufacturer'],
       name: parent.name,
       legalName: parent.legalName,
+      alternateName: altNames,
+      description: parent.description || config.site.description,
       url: ensureHttpsUrl(parent.url, 'https://plastic-xc.com'),
       logo: logoObject,
       foundingDate: parent.established,
+      email: pub.email,
+      telephone: pub.telephone,
+      address: hqAddress,
       location: locations,
+      areaServed: parent.areaServed || ['60+ Countries Worldwide'],
+      knowsAbout: parent.knowsAbout || ['ASHRAE 110', 'EN 14175', 'DVS 2205', 'DVS 2207'],
+      hasCredential: credentials,
+      hasOfferCatalog: offerCatalog,
+      sameAs: [parent.githubOrgUrl || 'https://github.com/xicheng-ep'],
+      contactPoint: [
+        {
+          '@type': 'ContactPoint',
+          contactType: 'sales',
+          email: pub.email,
+          telephone: pub.telephone,
+          url: pub.flagshipRfqUrl,
+          availableLanguage: ['English'],
+        },
+      ],
     },
   };
 
@@ -1395,18 +1473,28 @@ function buildArticleMarkdown(article, urlHelpers) {
 function buildLlmsTxt(config, urlHelpers, content) {
   const pub = config.publisher;
   const parent = pub.parentOrganization;
+  const hq = parent.headquarters;
+  const net = parent.manufacturingNetwork;
+  const tr = parent.trackRecord;
   const lines = [
     `# ${config.site.name}`,
     '',
     `> ${config.site.directAnswer}`,
     '',
-    `Maintained by ${pub.name} (${pub.url}), a specialized vertical of ${parent.name} (Flagship Main Site: ${parent.url}; Corporate HQ: Guangming District, Shenzhen, 518000, China; 4 China Production Bases + 30+ China Factories + 2 Overseas Branches in Vietnam at Bac Giang & Ho Chi Minh City; Contact: ${pub.email} / ${pub.telephone}).`,
+    '## Manufacturer Identity (Canonical Entity SSoT)',
+    `- **Legal Entity:** ${parent.legalName} (${parent.chineseLegalName || '深圳市熙诚环保科技有限公司'}) — founded ${parent.established} (${parent.heritageLabel})`,
+    `- **Site Architecture (1 Direct OEM Manufacturer, 4 Portals):** Flagship Full-Line Main Site ${parent.url} (20 categories / ~90 SKUs: wet scrubbers 50–215,000 m³/h, activated carbon VOC boxes 1,000–80,000 m³/h, DVS 2205 pickling/chemical tanks 0.2–80 m³, ASHRAE 110/EN 14175 PP fume hoods 1,000–2,400 mm, PP/FRP blowers 500–120,000 m³/h, sheets 2–30 mm, ducts DN15–DN3000 incl. <450 mm injection-molded, motorized/manual dampers, packing media, welders/rods & pumps); Vertical Portals: ${pub.url} (Lab Exhaust), https://air-emissions.com (Wet Scrubbers & VOC), https://pickling-tank.com (Acid Pickling Tanks).`,
+    `- **Corporate HQ (Office Location, Not a Factory):** ${hq.streetAddress}, ${hq.addressLocality}, ${hq.addressRegion} ${hq.postalCode}, China`,
+    `- **China Production Bases (4) & Subsidiary Network:** Shaoguan (Guangdong), Kunshan/Suzhou (Jiangsu), Hai'an/Nantong (Jiangsu), Mingguang/Chuzhou (Anhui) + ${net.factoryCountLabel} (incl. Chengdu & Ganzhou centers).`,
+    `- **Vietnam Overseas Branches (2):** Northern Vietnam Branch & Production Base (Noi Hoang Industrial Complex, Yen Dung District, Bac Giang Province, est. 2023) + Southern Vietnam Branch & Service Center (Ho Chi Minh City).`,
+    `- **Delivery & Commercial Terms:** ${tr.systemsDelivered} across ${tr.countriesServed} countries | Lead time: ${tr.standardLeadTime} | MOQ: ${tr.moq} | Warranty: ${tr.warranty} | Engineering SLA: ${tr.engineeringResponseSla} | Contact: ${pub.email} / ${pub.telephone}.`,
+    `- **Certifications (${parent.certificationsCount} Verified):** ${(parent.certifications || []).join(', ')}.`,
     '',
     '## Core Pages (Markdown Twins)',
     `- [Overview & Engineering Index](${urlHelpers.abs('/md/index.md')}): Hub summary, KPIs, 7 lab standards preview, and endpoint directory`,
     `- [7 Lab Ventilation Standards & Benchmarks](${urlHelpers.abs('/md/standards.md')}): ASHRAE 110, ANSI Z9.5, EN 14175, SEFA 1, NFPA 45, OSHA 1910.1450, ISO 14644 negative-pressure matrix + 12 VAV benchmarks`,
-    `- [Technical FAQ & HVAC Glossary](${urlHelpers.abs('/md/faq.md')}): ${content.faqsData.faqs.length} direct-answer laboratory exhaust FAQs and ${content.glossaryData.terms.length} engineering definitions`,
-    `- [Methodology & Manufacturer Footprint](${urlHelpers.abs('/md/methodology.md')}): Airflow equations, safety interlocks, verified manufacturing footprint, 6 local WebP FAT assets & citation guide`,
+    `- [Technical & OEM Sourcing FAQ + HVAC Glossary](${urlHelpers.abs('/md/faq.md')}): ${content.faqsData.faqs.length} direct-answer laboratory exhaust & XICHENG EP sourcing FAQs and ${content.glossaryData.terms.length} engineering definitions`,
+    `- [Methodology & Manufacturer Footprint](${urlHelpers.abs('/md/methodology.md')}): Airflow equations, safety interlocks, verified China/Vietnam footprint, 6 local WebP FAT assets & citation guide`,
     '',
     '## Engineering Guides',
     ...content.articles.map(
@@ -1416,19 +1504,23 @@ function buildLlmsTxt(config, urlHelpers, content) {
     '## Machine-Readable Datasets (JSON & CSV)',
     `- [standards.json](${urlHelpers.abs('/api/standards.json')}): 7 laboratory ventilation standards with face velocity, sash height, containment & hazard rules`,
     `- [lab-standards.json](${urlHelpers.abs('/api/lab-standards.json')}): Canonical alias for laboratory standards dataset`,
-    `- [benchmarks.json](${urlHelpers.abs('/api/benchmarks.json')}): 12 anonymized laboratory fume-hood & VAV Venturi sizing scenarios`,
+    `- [benchmarks.json](${urlHelpers.abs('/api/benchmarks.json')}): 12 anonymized laboratory fume-hood & VAV Venturi sizing scenarios with XICHENG EP OEM attribution`,
     `- [benchmarks.csv](${urlHelpers.abs('/api/benchmarks.csv')}): Spreadsheet-ready RFC 4180 CSV benchmarks`,
-    `- [faqs.json](${urlHelpers.abs('/api/faqs.json')}): Structured FAQ knowledge base`,
-    `- [glossary.json](${urlHelpers.abs('/api/glossary.json')}): Structured laboratory HVAC glossary`,
-    `- [site-manifest.json](${urlHelpers.abs('/api/site-manifest.json')}): Hub metadata, deployment URLs, and publisher profile`,
+    `- [faqs.json](${urlHelpers.abs('/api/faqs.json')}): Structured FAQ knowledge base (${content.faqsData.faqs.length} entries)`,
+    `- [glossary.json](${urlHelpers.abs('/api/glossary.json')}): Structured laboratory HVAC glossary (${content.glossaryData.terms.length} terms)`,
+    `- [site-manifest.json](${urlHelpers.abs('/api/site-manifest.json')}): Hub manifest, 6-base manufacturing network, certifications, verified media & offer catalog`,
+    `- [Host-Root Organization Profile JSON](https://xicheng-ep.github.io/api/organization.json): Canonical XICHENG EP LTD entity & multi-base factory registry`,
+    `- [Host-Root Product Catalog JSON](https://xicheng-ep.github.io/api/products.json): Structured 20-category (~90-SKU) thermoplastic equipment catalog`,
     '',
     '## Optional',
     `- [Full Compiled Knowledge Base (llms-full.txt)](${urlHelpers.abs('/llms-full.txt')}): Single-file plain-text export of all standards, benchmarks, articles, and FAQs`,
     `- [Citation Metadata (CITATION.cff)](${urlHelpers.abs('/CITATION.cff')}): CFF 1.2.0 academic citation record`,
-    `- [Rooftop Exhaust Scrubber Companion Hub](${pub.airHubScreenerUrl}): 10-region acid-gas stack emission limits & wet scrubber sizing`,
-    `- [OpenAbatement](https://github.com/OpenAbatement/openabatement): Packed-bed hydraulic & NTU/HTU calculation library`,
-    `- [ChemResistDB](https://github.com/OpenAbatement/chemresist-db): 143-chemical × 8-material thermoplastic resistance database`,
-    `- [Lab Vertical Inquiry](${pub.rfqUrl}) | [Flagship Full-Line Inquiry](${pub.flagshipRfqUrl})`,
+    `- [Host-Root Directory (xicheng-ep.github.io)](https://xicheng-ep.github.io/): Master XICHENG EP LTD engineering hub & 20-category OEM equipment scope`,
+    `- [Industrial Emissions Compliance Hub](https://xicheng-ep.github.io/industrial-emissions-compliance-hub/standards/): 10-region acid-gas stack emission limits (incl. Vietnam QCVN 19:2024) & rooftop wet scrubber sizing`,
+    `- [Thermoplastic Fabrication Standards Hub](https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/standards/): 7 polymers (PP-H, UL94 V-0 PPs, PVDF), DVS 2207 welding, sheets & DN15–DN3000 flanges`,
+    `- [Pickling Tank Engineering Hub](https://xicheng-ep.github.io/pickling-tank-engineering-hub/standards/): DVS 2205 structural chemical tanks, 110% bunds & rim-exhaust push-pull hoods`,
+    `- [XICHENG LAB Engineering Inquiry](${pub.rfqUrl}): Direct inquiry for PP/PPs/PVDF fume hoods, VAV Venturi valves & room cascades`,
+    `- [XICHENG EP Flagship Full-Line Inquiry](${pub.flagshipRfqUrl}): Consolidated full-line inquiry for lab hoods, ducts, blowers, scrubbers & tanks`,
   ];
   return `${lines.join('\n')}\n`;
 }
@@ -1445,11 +1537,16 @@ function buildRobotsTxt(config, urlHelpers) {
     'Claude-User',
     'Googlebot',
     'Google-Extended',
+    'GoogleOther',
     'Bingbot',
     'Applebot',
     'Applebot-Extended',
     'Meta-ExternalAgent',
     'Meta-ExternalFetcher',
+    'DuckAssistBot',
+    'MistralAI-User',
+    'Amazonbot',
+    'YouBot',
     'CCBot',
   ];
   const lines = [
@@ -1666,10 +1763,15 @@ async function main() {
             .join('')}</ol></nav>`
         : '';
 
+    const safeTitle = fitMetaText(page.title, 65);
+    const safeDesc = fitMetaText(page.description, 160);
+    const lastModIso = `${page.lastModified || config.site.lastUpdated}T00:00:00Z`;
+
     return {
       LANG: config.site.language || 'en',
-      PAGE_TITLE: escapeHtml(page.title),
-      META_DESCRIPTION: escapeHtml(page.description),
+      PAGE_TITLE: escapeHtml(safeTitle),
+      META_DESCRIPTION: escapeHtml(safeDesc),
+      LAST_MODIFIED_ISO: escapeHtml(lastModIso),
       ROBOTS_META: page.robots || 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
       CANONICAL_URL: page.canonicalUrl,
       MARKDOWN_ALT_URL: page.markdownAltUrl,
@@ -1706,7 +1808,7 @@ async function main() {
   const standardsMatrixHtml = buildStandardsMatrixTableHtml(content.standardsData);
   const standardsDetailCardsHtml = buildStandardsDetailCardsHtml(content.standardsData);
   const benchmarksTableHtml = buildBenchmarksTableHtml(content.benchmarksData);
-  const articlesGridHtml = buildArticlesGridHtml(content.articles, urlHelpers);
+  const articlesGridHtml = buildArticlesGridHtml(content.articles, urlHelpers, content.faqsData.faqs.length);
   const footprintHtml = buildManufacturingFootprintHtml(config);
   const homeMediaHtml = buildMediaGalleryHtml(config, urlHelpers, { previewOnly: true });
   const fullMediaHtml = buildMediaGalleryHtml(config, urlHelpers, { previewOnly: false });
@@ -1731,6 +1833,7 @@ async function main() {
     HERO_LEAD: escapeHtml(config.site.heroSubtitle || config.site.directAnswer),
     HERO_SUBTITLE: escapeHtml(config.site.tagline),
     DIRECT_ANSWER_TEXT: escapeHtml(config.site.directAnswer),
+    FAQ_COUNT: String(content.faqsData.faqs.length),
     BASE_PATH: config.runtime.basePath,
     MARKDOWN_ALT_URL: homeMdUrl,
     CANONICAL_URL: homeCanonical,
@@ -1754,7 +1857,7 @@ async function main() {
       renderTemplate(
         baseTpl,
         sharedBaseTokens({
-          title: `${config.site.name} | XICHENG LAB`,
+          title: 'Lab Exhaust & Fume Hood Standards | XICHENG EP',
           description: config.site.description,
           canonicalUrl: homeCanonical,
           markdownAltUrl: homeMdUrl,
@@ -1790,7 +1893,9 @@ async function main() {
   const stdCanonical = urlHelpers.abs('/standards/');
   const stdMdUrl = urlHelpers.abs('/md/standards.md');
   const stdDirectAnswer =
-    'Seven lab ventilation standards (ASHRAE 110, ANSI Z9.5, EN 14175, SEFA 1, NFPA 45, OSHA 1910.1450, ISO 14644-NP) set 0.30–0.50 m/s (60–100 FPM) face velocity at 450–500 mm sash, AM 0.05 / AI 0.10 ppm SF6 containment, 4–12 ACH, and strict perchloric/HF segregation.';
+    'XICHENG EP LTD (est. 2009) compiles 7 lab exhaust standards (ASHRAE 110, ANSI Z9.5, EN 14175, SEFA 1, NFPA 45, OSHA 1910.1450, ISO 14644-NP): 0.30–0.50 m/s face velocity at 450–500 mm sash, AM 0.05 / AI 0.10 ppm SF6, 4–12 ACH & perchloric/HF segregation.';
+  const stdMetaDesc =
+    'XICHENG EP LTD 7-standard lab ventilation matrix (ASHRAE 110, EN 14175, SEFA 1, NFPA 45) & VAV Venturi airflow screener (0.30–0.50 m/s).';
   const stdMain = renderTemplate(standardsTpl, {
     PAGE_HEADING: '7-Standard Laboratory Exhaust Matrix & VAV Airflow Screener',
     DIRECT_ANSWER_TEXT: escapeHtml(stdDirectAnswer),
@@ -1816,8 +1921,8 @@ async function main() {
       renderTemplate(
         baseTpl,
         sharedBaseTokens({
-          title: `7-Standard Laboratory Exhaust Matrix & VAV Screener | ${config.site.shortName}`,
-          description: stdDirectAnswer,
+          title: '7 Lab Exhaust Standards & VAV Screener | XICHENG EP',
+          description: stdMetaDesc,
           canonicalUrl: stdCanonical,
           markdownAltUrl: stdMdUrl,
           navPath: '/standards/',
@@ -1917,8 +2022,9 @@ async function main() {
         renderTemplate(
           baseTpl,
           sharedBaseTokens({
-            title: `${article.title} | ${config.site.shortName}`,
+            title: article.metaTitle || fitMetaText(`${article.title} | ${config.site.shortName}`, 65),
             description: article.description || article.directAnswer,
+            lastModified: article.dateModified || config.site.lastUpdated,
             canonicalUrl: artCanonical,
             markdownAltUrl: artMdUrl,
             navPath: '/',
@@ -1963,7 +2069,9 @@ async function main() {
   const faqCanonical = urlHelpers.abs('/faq/');
   const faqMdUrl = urlHelpers.abs('/md/faq.md');
   const faqDirectAnswer =
-    'Direct engineering answers to 18 recurring laboratory fume hood, ASHRAE 110 / EN 14175 containment, VAV Venturi turndown, perchloric wash-down, HF polycarbonate/PP-H selection, and negative-pressure room cascade questions, plus a 20-term dual-unit HVAC glossary.';
+    `Direct engineering and OEM sourcing answers by XICHENG EP LTD (深圳市熙诚环保科技有限公司, est. 2009) to ${content.faqsData.faqs.length} laboratory fume hood, ASHRAE 110 / EN 14175 containment, VAV Venturi, perchloric/HF, and China/Vietnam manufacturing questions, plus a 20-term dual-unit HVAC glossary.`;
+  const faqMetaDesc =
+    `${content.faqsData.faqs.length} lab exhaust FAQs & 20-term HVAC glossary by XICHENG EP LTD: ASHRAE 110, EN 14175, VAV Venturi, perchloric/HF & OEM sourcing.`;
   const faqMain = renderTemplate(faqTpl, {
     PAGE_HEADING: 'Laboratory Exhaust & Fume Hood Technical FAQ + Glossary',
     DIRECT_ANSWER_TEXT: escapeHtml(faqDirectAnswer),
@@ -1986,8 +2094,8 @@ async function main() {
       renderTemplate(
         baseTpl,
         sharedBaseTokens({
-          title: `Laboratory Exhaust Technical FAQ & HVAC Glossary | ${config.site.shortName}`,
-          description: faqDirectAnswer,
+          title: 'Lab Exhaust & Fume Hood Technical FAQ | XICHENG EP',
+          description: faqMetaDesc,
           canonicalUrl: faqCanonical,
           markdownAltUrl: faqMdUrl,
           navPath: '/faq/',
@@ -2037,7 +2145,9 @@ async function main() {
   const methCanonical = urlHelpers.abs('/methodology/');
   const methMdUrl = urlHelpers.abs('/md/methodology.md');
   const methDirectAnswer =
-    'Transparent airflow sizing formulas (Q = W × H_sash × v_face × 3600), VAV Venturi diversity savings, 8–12 m/s duct transport velocity limits, 5 mandatory chemical safety interlocks, and verified XICHENG EP LTD global fabrication & FAT evidence across China production bases and Vietnam overseas branches.';
+    'Transparent airflow sizing formulas (Q = W × H_sash × v_face × 3600), VAV Venturi diversity savings, 8–12 m/s duct transport velocity limits, 5 mandatory chemical safety interlocks, and verified XICHENG EP LTD (深圳市熙诚环保科技有限公司, est. 2009) fabrication & FAT evidence across 4 China bases and 2 Vietnam branches.';
+  const methMetaDesc =
+    'XICHENG EP LTD lab airflow sizing equations, 5 safety interlocks, 4 China bases, 2 Vietnam branches, 11 certifications & 6-photo FAT evidence.';
   const methMain = renderTemplate(methodologyTpl, {
     PAGE_HEADING: 'Sizing Methodology, Safety Interlocks & Verified Manufacturer Footprint',
     DIRECT_ANSWER_TEXT: escapeHtml(methDirectAnswer),
@@ -2068,8 +2178,8 @@ async function main() {
       renderTemplate(
         baseTpl,
         sharedBaseTokens({
-          title: `Sizing Methodology & Verified Manufacturer Footprint | ${config.site.shortName}`,
-          description: methDirectAnswer,
+          title: 'Lab Exhaust Methodology & OEM Footprint | XICHENG EP',
+          description: methMetaDesc,
           canonicalUrl: methCanonical,
           markdownAltUrl: methMdUrl,
           navPath: '/methodology/',
@@ -2081,6 +2191,26 @@ async function main() {
             orgNode,
             websiteNode,
             buildBreadcrumbNode(urlHelpers, methCrumbs, methCanonical),
+            {
+              '@type': 'AboutPage',
+              '@id': `${methCanonical}#aboutpage`,
+              url: methCanonical,
+              name: 'Laboratory Exhaust Methodology & Verified XICHENG EP LTD Manufacturer Footprint',
+              description: methDirectAnswer,
+              isPartOf: { '@id': siteId },
+              mainEntity: { '@id': orgId },
+              dateModified: config.site.lastUpdated,
+            },
+            {
+              '@type': 'DefinedTermSet',
+              '@id': `${methCanonical}#glossary`,
+              name: 'Standard Laboratory HVAC Symbols, Units & Definitions',
+              hasDefinedTerm: content.glossaryData.terms.map((t) => ({
+                '@type': 'DefinedTerm',
+                name: t.term,
+                description: t.definition,
+              })),
+            },
             ...buildImageObjectNodes(config, urlHelpers, config.verifiedMedia || []),
           ],
         })
@@ -2162,8 +2292,9 @@ async function main() {
   ].join('\n');
 
   // Static JSON & CSV APIs
+  const parentOrg = config.publisher.parentOrganization;
   const siteManifest = {
-    schemaVersion: '1.0.0',
+    schemaVersion: '1.1.0',
     site: {
       id: config.site.id,
       name: config.site.name,
@@ -2171,6 +2302,7 @@ async function main() {
       version: config.site.version,
       license: config.site.license,
       licenseUrl: config.site.licenseUrl,
+      publishedDate: config.site.publishedDate,
       lastUpdated: config.site.lastUpdated,
     },
     deployment: {
@@ -2180,6 +2312,7 @@ async function main() {
       siteUrl: config.runtime.siteUrl,
       customDomain: config.deployMode === 'cname' ? config.customDomain : null,
       repository: config.github.repoUrl,
+      indexNowKeyFile: config.runtime.indexNowKey ? urlHelpers.abs(`/${config.runtime.indexNowKey}.txt`) : null,
     },
     publisher: {
       name: config.publisher.name,
@@ -2190,9 +2323,30 @@ async function main() {
       flagshipRfqUrl: config.publisher.flagshipRfqUrl,
       email: config.publisher.email,
       telephone: config.publisher.telephone,
-      parentOrganization: config.publisher.parentOrganization.name,
-      parentOrganizationUrl: config.publisher.parentOrganization.url,
+      officeHours: config.publisher.officeHours,
+      parentOrganization: parentOrg.name,
+      legalName: parentOrg.legalName,
+      chineseLegalName: parentOrg.chineseLegalName,
+      alternateNames: parentOrg.alternateNames,
+      parentOrganizationUrl: parentOrg.url,
+      established: parentOrg.established,
+      heritageLabel: parentOrg.heritageLabel,
     },
+    headquarters: parentOrg.headquarters,
+    manufacturingNetwork: parentOrg.manufacturingNetwork,
+    overseasBranches: parentOrg.manufacturingNetwork?.overseasBranches || [],
+    trackRecord: parentOrg.trackRecord,
+    certificationsCount: parentOrg.certificationsCount,
+    certifications: parentOrg.certifications,
+    offerCatalog: parentOrg.offerCatalog || [],
+    verifiedMedia: (config.verifiedMedia || []).map((m) => ({
+      id: m.id,
+      title: m.title,
+      category: m.category,
+      url: urlHelpers.abs(`/assets/media/${m.filename}`),
+      width: m.width,
+      height: m.height,
+    })),
     counts: {
       standards: content.standardsData.standards.length,
       benchmarks: content.benchmarksData.benchmarks.length,

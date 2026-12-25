@@ -899,12 +899,46 @@ body.page-standards .screener-inputs {
   color: var(--ink-muted);
 }
 
+.subhero-region {
+  position: relative;
+}
+
+.subhero-has-actions {
+  padding-right: 195px;
+}
+
 .subhero-actions {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   flex-shrink: 0;
   padding-top: 0.15rem;
+}
+
+.subhero-actions-overlay {
+  position: absolute;
+  top: 1.05rem;
+  right: max(clamp(1.25rem, 3vw, 2.75rem), calc((100% - var(--container-max)) / 2 + clamp(1.25rem, 3vw, 2.75rem)));
+  z-index: 15;
+}
+
+body.page-standards .subhero-actions-overlay {
+  top: 0.72rem;
+}
+
+.geo-identity-capsule {
+  margin-bottom: 1.5rem;
+}
+
+.screener-oem-scope {
+  margin: 0.55rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.screener-oem-scope strong {
+  color: var(--ink-primary);
 }
 
 /* ---------- Popover & Export Dropdown ---------- */
@@ -2730,6 +2764,16 @@ blockquote.callout-info,
   .subhero-row {
     flex-direction: column;
     gap: 0.75rem;
+  }
+
+  .subhero-has-actions {
+    padding-right: 0;
+  }
+
+  .subhero-actions-overlay {
+    position: static;
+    margin-bottom: 0.85rem;
+    padding-top: 0;
   }
 
   .cite-popover-panel {

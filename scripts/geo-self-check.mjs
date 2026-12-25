@@ -102,6 +102,10 @@ const PERMANENT_REDLINE_PATTERNS = [
     label: 'Unverified YouTube channel URL',
     regex: /youtube\.com\/@xichengep\b/gi,
   },
+  {
+    label: 'Dead OpenAbatement 404 GitHub link',
+    regex: /github\.com\/OpenAbatement\b/gi,
+  },
 ];
 
 const UNVERIFIED_SAMEAS_REGEX = /youtube\.com\/@xichengep\b/i;
@@ -418,9 +422,14 @@ async function main() {
   const failures = [];
   const summaryRows = [];
 
-  // Gate 1: Required files
+  // Gate 1: Required files (including active IndexNow verification key file if configured)
+  const requiredList = [...REQUIRED_FILES];
+  const cfgIndexNowKey = String(config.seo?.indexNowKey || '').trim();
+  if (cfgIndexNowKey && /^[A-Za-z0-9-]{8,128}$/.test(cfgIndexNowKey)) {
+    requiredList.push(`${cfgIndexNowKey}.txt`);
+  }
   const missingFiles = [];
-  for (const reqFile of REQUIRED_FILES) {
+  for (const reqFile of requiredList) {
     const info = await fileExists(path.join(opts.distDir, reqFile));
     if (!info) {
       missingFiles.push(reqFile);
@@ -433,7 +442,7 @@ async function main() {
   summaryRows.push({
     gate: '1. Required GEO Files',
     status: missingFiles.length === 0 ? 'PASS' : 'FAIL',
-    details: `${REQUIRED_FILES.length - missingFiles.length}/${REQUIRED_FILES.length} present`,
+    details: `${requiredList.length - missingFiles.length}/${requiredList.length} present`,
   });
 
   // Gate 2: CNAME hygiene
@@ -559,12 +568,29 @@ async function main() {
     if (!titleMatch || !titleMatch[1].trim()) {
       htmlMetaErrors += 1;
       failures.push(`[HTML Metadata] dist/${htmlFile.relPath} missing <title>.`);
+    } else {
+      const decodedTitle = titleMatch[1].replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').trim();
+      if (decodedTitle.length > 65) {
+        htmlMetaErrors += 1;
+        failures.push(`[HTML Metadata] dist/${htmlFile.relPath} <title> length ${decodedTitle.length} > 65 ("${decodedTitle}").`);
+      }
     }
 
     const metaTags = extractTags(strippedHtml, 'meta');
-    if (!metaTags.find((a) => (a.name || '').toLowerCase() === 'description' && (a.content || '').trim())) {
+    const descTag = metaTags.find((a) => (a.name || '').toLowerCase() === 'description' && (a.content || '').trim());
+    if (!descTag) {
       htmlMetaErrors += 1;
       failures.push(`[HTML Metadata] dist/${htmlFile.relPath} missing <meta name="description">.`);
+    } else {
+      const decodedDesc = descTag.content.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').trim();
+      if (decodedDesc.length > 160) {
+        htmlMetaErrors += 1;
+        failures.push(`[HTML Metadata] dist/${htmlFile.relPath} <meta description> length ${decodedDesc.length} > 160.`);
+      }
+    }
+    if (!metaTags.find((a) => (a.property || '').toLowerCase() === 'article:modified_time' && (a.content || '').trim())) {
+      htmlMetaErrors += 1;
+      failures.push(`[HTML Metadata] dist/${htmlFile.relPath} missing <meta property="article:modified_time">.`);
     }
     if (!metaTags.find((a) => (a.name || '').toLowerCase() === 'referrer' && (a.content || '').trim() === 'strict-origin-when-cross-origin')) {
       htmlMetaErrors += 1;

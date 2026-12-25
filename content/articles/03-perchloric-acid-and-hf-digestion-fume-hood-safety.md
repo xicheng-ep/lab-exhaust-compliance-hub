@@ -1,19 +1,20 @@
 ---
 slug: "perchloric-acid-and-hf-digestion-fume-hood-safety"
 title: "Perchloric Acid Wash-Down & Hydrofluoric Acid (HF) Digestion Fume Hoods: Non-Negotiable Material & Safety Redlines"
+metaTitle: "Perchloric Wash-Down & HF Fume Hood Safety | XICHENG EP"
 subtitle: "NFPA 45 Chapter 7 dedicated wash-down duct rules, >=2% drainage slopes, HF silica-etching bans on tempered glass & FRP, and segregated acid/cyanide/ammonia exhaust manifolds"
-description: "Authoritative engineering safety guide for perchloric acid wash-down fume hoods and hydrofluoric acid (HF) wet-bench enclosures covering NFPA 45 no-manifolding rules, polycarbonate sashes, seamless welded PP-H/PVDF liners, and chemical segregation."
+description: "Perchloric wash-down & HF fume hood safety guide by XICHENG EP LTD: NFPA 45 dedicated ducts, polycarbonate sashes, welded PP-H/PVDF liners & segregation."
 category: "Special Hazard Safety"
-datePublished: "2026-12-25"
+datePublished: "2026-08-24"
 dateModified: "2026-12-25"
 readingTime: "11 min read"
-directAnswer: "Heated perchloric acid fume hoods require dedicated non-manifolded ductwork sloped >=2% to drain with integral baffle, duct, and fan water wash-down and zero organic sealants under NFPA 45, whereas hydrofluoric acid (HF) hoods ban tempered glass sashes and E-glass FRP in favor of polycarbonate sashes and seamless PP-H or PVDF liners."
+directAnswer: "Heated perchloric acid fume hoods mandate dedicated non-manifolded ducts sloped >=2% with integral baffle/duct/fan water wash-down and zero organic sealants under NFPA 45, while HF hoods ban tempered glass and FRP—fabricated by XICHENG EP LTD with clear polycarbonate/PVC sashes, seamless 8–10 mm DVS 2207 PP-H/PVDF liners, and 24-hour hydrostatic FAT."
 keyTakeaways:
   - "Heated perchloric acid vapors condense into shock-sensitive metal/organic perchlorate crystals that can detonate on impact; NFPA 45 strictly forbids sharing ductwork with any other fume hood."
   - "Hydrofluoric acid (HF) rapidly dissolves silicon dioxide (SiO2), frosting and structurally shattering tempered glass sashes and blistering standard E-glass fiberglass (FRP) chambers."
   - "Never manifold strong acid digestion hoods with ammonia (forms solid NH4Cl salt clogs in VAV valves) or cyanide-bearing analysis hoods (generates instantly lethal HCN gas)."
   - "Perchloric wash-down exhaust ducts require continuous transport velocity of 10–12.7 m/s (2,000–2,500 FPM), zero horizontal pooling pockets, and CAV dedicated operation."
-  - "Always validate co-present organic solvents against polycarbonate sashes and thermoplastic liners using ChemResistDB before finalizing hood material bills."
+  - "Always validate co-present organic solvents against polycarbonate sashes and thermoplastic liners across 20°C / 60°C / 80°C chemical resistance curves before finalizing hood material bills."
 standardsCited:
   - "NFPA 45 (2024 Edition) Chapter 7 — Perchloric Acid Hoods"
   - "ANSI/ASSP Z9.5-2022"
@@ -44,6 +45,8 @@ Whenever perchloric acid is heated above ambient room temperature (common in tra
 | **5. Zero Organic Materials** | **No organic sealants, rubber gaskets, mastics, oil-lubricated internal fan bearings, or flexible connectors** in the wetted airstream (use PTFE/inorganic seals only). | Organic elastomers and greases sensitize perchlorate deposits to spontaneous ignition. |
 | **6. Control & Velocity** | Dedicated **CAV** operation (`0.50 m/s` / `100 FPM` face velocity), duct transport velocity **`10–12.7 m/s` (`2,000–2,500 FPM`)**, permanent label: **`FOR PERCHLORIC ACID OPERATIONS`**. | VAV turndown risks droplet dropout inside wet ducts and adds mechanical crevices inside the airstream. |
 
+In **XICHENG EP LTD**'s (`xicheng-lab.com`) dedicated perchloric wash-down fabrication workflow, every rear-baffle plenum, sloped wash-down sump, and seamless welded riser undergoes **20–30 kV high-voltage spark testing** and **24-hour full hydrostatic leak testing** (witnessed via live video FAT) before dispatch from our China bases or Bac Giang, Vietnam branch.
+
 ## Redline 2: Hydrofluoric Acid (HF) Glass-Etching & FRP Destruction Rules
 
 Hydrofluoric acid (`HF`)—ubiquitous in semiconductor wafer etching, ICP-MS silicate digestion, and solar/glass R&D—aggressively attacks **silicon dioxide (`SiO2`)** via `SiO2 + 4HF -> SiF4(g) + 2H2O`.
@@ -57,9 +60,11 @@ Hydrofluoric acid (`HF`)—ubiquitous in semiconductor wafer etching, ICP-MS sil
 | Component | Prohibited Material in HF Duty | Verified HF-Safe Specification | Engineering Caveat |
 | :--- | :--- | :--- | :--- |
 | **Vertical Sash Glazing** | Tempered / Laminated Silicate Glass | **Clear Polycarbonate (PC)** or **Clear Rigid PVC / Acrylic** (`6–8 mm`) | Verify organic solvent exposure: acetone/ketones/aromatics stress-crack PC—use clear PVC or segregated solvent hood. |
-| **Interior Chamber & Baffles** | Epoxy Steel, Standard E-Glass FRP, Phenolic with silica filler | **8–10 mm Seamless Extrusion-Welded Virgin PP-H** or **Solid PVDF** | Max continuous service: `PP <= 60°C`, `PP-H <= 75–80°C`, `PVDF <= 110–120°C` (verify exact ratings in [ChemResistDB](https://github.com/OpenAbatement/chemresist-db)). |
+| **Interior Chamber & Baffles** | Epoxy Steel, Standard E-Glass FRP, Phenolic with silica filler | **8–10 mm Seamless Extrusion-Welded Virgin PP-H** or **Solid PVDF** | Max continuous service: `PP <= 60°C`, `PP-H <= 75–80°C`, `PVDF <= 110–120°C` (verify exact derating curves in our [Thermoplastic Fabrication Standards Hub](https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/standards/)). |
 | **Work Surface & Sump** | Epoxy resin with silica aggregate, ceramic tile | **Welded Virgin PP-H** with raised marine spill lip & integral polypropylene cup sink | Zero exposed metallic screws; use all-plastic welded drainage traps. |
 | **Exhaust Ductwork & Valves** | Galvanized steel, uncoated aluminum Venturi | **Injection-molded (`<450 mm`) / Welded Virgin PP-H or UL94 V-0 PPs** + PP/PVDF-coated Venturi | Keep indoor ductwork negative (`fan at roof`); verify UL94 V-0 / FM 4910 fire rating for NFPA 45 buildings. |
+
+**XICHENG EP LTD** fabricates metal-free HF digestion fume hoods and semiconductor wet-bench enclosures (`1,000–2,400 mm`, `MOQ 1 Set`, `15–30 working days`) using 100% virgin PP-H or solid PVDF panels extruded and CNC-welded per **DVS 2205 / DVS 2207**, paired with batch material test reports (`4` verified MTRs + `CE ×4` + `ISO 9001/14001`).
 
 > **Critical EHS Requirement (OSHA 29 CFR 1910.1450)**: Every HF work area must maintain unexpired **2.5% Calcium Gluconate topical gel** at the hood, unobstructed ANSI Z358.1 eyewash/safety shower access, HDPE (never glass) waste carboys, and a strict no-working-alone rule.
 

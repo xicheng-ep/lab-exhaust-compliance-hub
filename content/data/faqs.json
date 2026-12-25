@@ -145,6 +145,38 @@
       "directAnswer": "NFPA 45 explicitly prohibits fire dampers inside chemical fume hood exhaust ducts because a damper closing during a hood fire traps toxic smoke and explosive vapors inside the laboratory and destroys negative-pressure containment.",
       "detail": "Instead of fire dampers, fire separation across floor slabs and fire-rated walls is achieved using continuous fire-rated shafts/enclosures, non-combustible or FM 4910 / UL94 V-0 approved flame-retardant ducting where allowed by the local AHJ, and exterior/rooftop-mounted exhaust fans keeping all indoor ducts negative.",
       "standardsCited": ["NFPA-45", "ANSI-Z9.5"]
+    },
+    {
+      "id": "faq-19",
+      "category": "XICHENG EP OEM & Sourcing",
+      "question": "Who is XICHENG EP LTD and how do plastic-xc.com, xicheng-lab.com, air-emissions.com, and pickling-tank.com relate?",
+      "directAnswer": "XICHENG EP LTD (Shenzhen Xicheng Environmental Technology Co., Ltd. / 深圳市熙诚环保科技有限公司, founded 2009) is one direct OEM thermoplastic equipment manufacturer operating flagship main site plastic-xc.com (full 20-category / ~90-SKU catalog) alongside three specialized engineering vertical portals: xicheng-lab.com (lab fume hoods & VAV exhaust), air-emissions.com (wet scrubbers & VOC abatement), and pickling-tank.com (DVS 2205 chemical/pickling tanks).",
+      "detail": "All four portals are operated by the same engineering and manufacturing group headquartered for R&D and international sales in Guangming District, Shenzhen, 518000, China (office HQ, not a factory; contact xicheng023@outlook.com / +86 189 2745 6906). Laboratories sourcing both indoor PP fume hoods and rooftop wet scrubbers or neutralizing tanks can consolidate drawings, FAT, and 40HQ container loading under one factory contract via plastic-xc.com/contact-us/ or xicheng-lab.com/contact-us/.",
+      "standardsCited": ["ASHRAE-110", "EN-14175", "SEFA-1"]
+    },
+    {
+      "id": "faq-20",
+      "category": "XICHENG EP OEM & Sourcing",
+      "question": "What laboratory fume hoods, exhaust ducts, blowers, and rooftop abatement equipment does XICHENG EP LTD manufacture?",
+      "directAnswer": "XICHENG EP LTD manufactures 1,000–2,400 mm benchtop and walk-in virgin PP-H, UL94 V-0 PPs, and PVDF laboratory fume hoods, HF polycarbonate-sash digestion hoods, NFPA 45 perchloric wash-down units, injection-molded (<450 mm) and CNC-welded (up to DN3000) PP/PPs ducts and dampers, ISO 1940 G6.3 PP/FRP centrifugal blowers (500–120,000 m³/h), plus companion rooftop wet scrubbers (50–215,000 m³/h) and activated carbon VOC adsorbers (1,000–80,000 m³/h).",
+      "detail": "Across its full 20-category (~90-SKU) catalog on plastic-xc.com, XICHENG EP LTD supplies seamless DVS 2207 welded fume hood chambers (8–10 mm virgin sheet), PP/PVC motorized and manual volume dampers, scrubber packing media, chemical pumps, thermoplastic extrusion welders/rods, and DVS 2205 acid neutralization tanks—allowing laboratory EPC contractors to source an airtight corrosion-resistant exhaust train from sash collar to rooftop discharge stack from one manufacturer.",
+      "standardsCited": ["SEFA-1", "NFPA-45", "EN-14175"]
+    },
+    {
+      "id": "faq-21",
+      "category": "XICHENG EP OEM & Sourcing",
+      "question": "Where does XICHENG EP LTD manufacture, and how do its China bases and Vietnam branches support ASEAN and global lab delivery?",
+      "directAnswer": "XICHENG EP LTD manufactures across 4 major China production bases (Shaoguan, Kunshan, Hai'an, Mingguang), 30+ China subsidiary factories across 20+ provinces, and 2 Vietnam overseas branches (Northern Vietnam production base in Bac Giang Noi Hoang Industrial Complex est. 2023 and Southern Vietnam service branch in Ho Chi Minh City), delivering in 15–30 working days with MOQ 1 Set and a 1-Year Mechanical warranty.",
+      "detail": "With 2,600+ industrial exhaust and 500+ laboratory ventilation systems delivered across 60+ countries (including Vietnam, India, Saudi Arabia, UAE, Malaysia, Indonesia, Thailand, Philippines, EU, and US), the Bac Giang and Ho Chi Minh City branches provide rapid ASEAN assembly, QCVN 19:2024 compliance support, spare parts, and site commissioning alongside Shenzhen Guangming engineering coordination (24-hour drawing response SLA).",
+      "standardsCited": ["ASHRAE-110", "ANSI-Z9.5", "ISO-14644-NP"]
+    },
+    {
+      "id": "faq-22",
+      "category": "XICHENG EP OEM & Sourcing",
+      "question": "What certifications and Factory Acceptance Testing (FAT) does XICHENG EP LTD provide compared to European or US fume hood brands?",
+      "directAnswer": "XICHENG EP LTD holds 11 live verified certifications—CE (4 certificates), ISO 9001, ISO 14001, 4 Material Test Reports, plus RoHS, UL94 V-0 flame-retardant PPs, DVS 2205/2207 welding, and ISO 1940 G6.3 blower balancing—and conducts 5-point live video Factory Acceptance Testing (FAT) before export dispatch in 15–30 working days (versus 14–24 week typical Western brand lead times).",
+      "detail": "Every export fume hood and acid-digestion enclosure undergoes incoming virgin-sheet micrometer verification (8–10 mm), 20–30 kV high-voltage spark testing on welded wet sumps/plenums, <=22 N sash counterweight balance testing, 9-point face-velocity uniformity verification, and 24-hour full hydrostatic leak testing on wash-down troughs and companion scrubbers, witnessed live on video prior to ISPM-15 export crating.",
+      "standardsCited": ["ASHRAE-110", "EN-14175", "SEFA-1"]
     }
   ]
 }

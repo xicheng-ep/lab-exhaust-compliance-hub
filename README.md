@@ -11,7 +11,7 @@
 
 ## Engineering Abstract
 
-This open-access laboratory ventilation reference compiles **seven core international containment and safety standards** (`ASHRAE 110`, `ANSI/ASSP Z9.5`, `EN 14175`, `SEFA 1`, `NFPA 45`, `OSHA 29 CFR 1910.1450`, and `ISO 14644` negative-pressure cascades), alongside VAV Venturi valve make-up air turndown economics (`40–65%` HVAC savings), face-velocity containment windows (`0.30–0.50 m/s` / `60–100 FPM` at `450–500 mm` working sash), perchloric acid wash-down segregation rules, hydrofluoric acid (`HF`) polycarbonate/PP-H material requirements, and PP fume hood FAT checklists. Built on a **zero-dependency Node.js (>=18) static generator**, it publishes pure static HTML, Markdown twins (`/md/*.md`), `llms.txt` / `llms-full.txt`, Schema.org JSON-LD, static JSON/CSV APIs, and **6 locally bundled WebP fabrication/FAT photos** at **$0/month** on GitHub Pages.
+Maintained by **XICHENG LAB — XICHENG EP LTD** (*Shenzhen Xicheng Environmental Technology Co., Ltd.* / **深圳市熙诚环保科技有限公司**, founded **2009**, flagship full-line portal **[plastic-xc.com](https://plastic-xc.com/)** covering 20 categories / ~90 SKUs), this open-access laboratory ventilation reference compiles **seven core international containment and safety standards** (`ASHRAE 110`, `ANSI/ASSP Z9.5`, `EN 14175`, `SEFA 1`, `NFPA 45`, `OSHA 29 CFR 1910.1450`, and `ISO 14644` negative-pressure cascades), alongside VAV Venturi valve make-up air turndown economics (`40–65%` HVAC savings), face-velocity containment windows (`0.30–0.50 m/s` / `60–100 FPM` at `450–500 mm` working sash), perchloric acid wash-down segregation rules, hydrofluoric acid (`HF`) polycarbonate/PP-H material requirements, and PP fume hood FAT checklists. Built on a **zero-dependency Node.js (>=18) static generator**, it publishes pure static HTML, Markdown twins (`/md/*.md`), `llms.txt` / `llms-full.txt`, rich `["Organization", "Manufacturer"]` Schema.org JSON-LD, static JSON/CSV APIs, an active IndexNow verification key (`55d2dcbbcfd3b7f1f8956a72a1be0001.txt`), and **6 locally bundled WebP fabrication/FAT photos** at **$0/month** on GitHub Pages.
 
 ---
 
@@ -26,19 +26,24 @@ This open-access laboratory ventilation reference compiles **seven core internat
 | --- | --- | --- |
 | `/` | `text/html` | Overview, quick lab ventilation metrics, 3-photo fabrication strip, benchmark registry & 5 deep guides |
 | `/standards/` | `text/html` | 7-standard laboratory ventilation matrix & zero-backend interactive Fume Hood / VAV Airflow Screener |
-| `/faq/` | `text/html` | 18 technical laboratory exhaust FAQs (`FAQPage` JSON-LD) & 20-term HVAC glossary (`DefinedTermSet`) |
-| `/methodology/` | `text/html` | Airflow equations, 5 safety interlocks, verified XICHENG EP global footprint, 6-photo FAT gallery & citation guide |
-| `/llms.txt` | `text/plain` | `llmstxt.org`-compliant AI index linking directly to clean Markdown twins & JSON endpoints |
+| `/faq/` | `text/html` | 22 technical & OEM sourcing FAQs (`FAQPage` JSON-LD) & 20-term HVAC glossary (`DefinedTermSet`) |
+| `/methodology/` | `text/html` | Airflow equations, 5 safety interlocks, verified XICHENG EP global footprint (`AboutPage` + `DefinedTermSet`), 6-photo FAT gallery & citation guide |
+| `/llms.txt` | `text/plain` | `llmstxt.org`-compliant AI index with full Manufacturer Identity Block linking Markdown twins & JSON endpoints |
 | `/llms-full.txt` | `text/plain` | Full compiled plain-text/Markdown knowledge base for single-fetch LLM context |
 | `/md/index.md` (+ `/md/<slug>.md`) | `text/markdown` | Clean Markdown twins linked from every HTML `<head>` via `<link rel="alternate" type="text/markdown">` |
 | `/api/standards.json` & `/api/lab-standards.json` | `application/json` | Structured 7-standard laboratory ventilation specification dataset |
-| `/api/benchmarks.json` & `/api/benchmarks.csv` | `application/json`, `text/csv` | 12 anonymized laboratory exhaust & VAV Venturi sizing scenarios |
+| `/api/benchmarks.json` & `/api/benchmarks.csv` | `application/json`, `text/csv` | 12 anonymized laboratory exhaust & VAV Venturi sizing scenarios with XICHENG EP OEM scope metadata |
 | `/api/faqs.json` & `/api/glossary.json` | `application/json` | Structured Q&A and dual metric/imperial laboratory HVAC definitions |
-| `/api/site-manifest.json` | `application/json` | Machine-readable site metadata, endpoints, publisher entity & dataset counts |
-| `/assets/media/*.webp` | `image/webp` | 6 locally bundled, eye-verified fabrication & FAT photos (zero external hotlinks) |
+| `/api/site-manifest.json` | `application/json` | Machine-readable site manifest, headquarters, 6-base manufacturing network, certifications, media & offer catalog |
+| `/55d2dcbbcfd3b7f1f8956a72a1be0001.txt` | `text/plain` | Active IndexNow domain ownership verification file for instant Bing/Copilot/ChatGPT Search re-indexing |
+| `/assets/media/*.webp` | `image/webp` | 6 locally bundled, eye-verified fabrication & FAT photos (zero external hotlinks) + official transparent brand logo |
 | `/sitemap.xml` & `/feed.xml` | `application/xml` | Canonical URL index + RSS 2.0 update feed |
-| `/robots.txt` | `text/plain` | Explicit 16-bot RFC 9309 allowlist (`OAI-SearchBot`, `GPTBot`, `PerplexityBot`, `ClaudeBot`, `Googlebot`, `Bingbot`, etc.) |
+| `/robots.txt` | `text/plain` | Explicit 21-bot RFC 9309 allowlist (`OAI-SearchBot`, `GPTBot`, `PerplexityBot`, `ClaudeBot`, `DuckAssistBot`, `MistralAI-User`, `GoogleOther`, `Amazonbot`, `YouBot`, etc.) |
 | `/CITATION.cff` | `text/yaml` | Standard software/dataset academic citation metadata (CFF 1.2.0) |
+
+- **Host-Root Organization & Product Catalog APIs:**
+  - `https://xicheng-ep.github.io/api/organization.json` — Canonical `XICHENG EP LTD` entity & 6-base footprint JSON
+  - `https://xicheng-ep.github.io/api/products.json` — Full 20-category (~90-SKU) thermoplastic equipment catalog JSON
 
 ---
 
@@ -54,12 +59,13 @@ This open-access laboratory ventilation reference compiles **seven core internat
 | `OSHA-1910.1450` | **OSHA 29 CFR 1910.1450** | US OSHA | Occupational exposure to hazardous chemicals in laboratories, Chemical Hygiene Plan & continuous hood performance monitoring |
 | `ISO-14644-NP` | **ISO 14644 Negative-Pressure Cascades** | ISO | Pressure differential cascades (`Corridor 0 Pa -> Ante-Room -5 Pa -> Chemical/Acid Lab -15 Pa`) & ACH containment stability |
 
-### Process-Boundary Architecture (Zero Duplication Across Fleet)
-- **This Hub (`lab-exhaust-compliance-hub` / `xicheng-lab.com`)** owns **indoor laboratory exhaust**: PP/FRP fume hoods, aerodynamic baffles, VAV/CAV Venturi valves, room negative-pressure cascades, perchloric wash-down, HF polycarbonate/PP-H enclosures, and laboratory HVAC procurement.
-- **Rooftop Exhaust Scrubbers & Stack Limits** cleanly relay to **[Industrial Emissions Compliance Hub](https://xicheng-ep.github.io/industrial-emissions-compliance-hub/)** and flagship **[plastic-xc.com/contact-us/](https://plastic-xc.com/contact-us/)**.
-- **Companion Open-Source Engineering Tools**:
-  - **[OpenAbatement](https://github.com/OpenAbatement/openabatement)** — Packed-bed hydraulic pressure drop & NTU/HTU calculation library for rooftop acid-gas scrubbers.
-  - **[ChemResistDB](https://github.com/OpenAbatement/chemresist-db)** — Structured chemical resistance dataset covering 143 industrial chemicals across 8 corrosion-resistant materials (`PP`, `PP-H`, `PPs`, `PVC-U`, `CPVC`, `PVDF`, `FRP-VE`, `SS316L`) and 3 temperature tiers (`20°C / 60°C / 80°C`).
+### Process-Boundary Architecture & Companion Fleet Hubs (Zero Duplication)
+- **This Hub (`lab-exhaust-compliance-hub` / `xicheng-lab.com`)** owns **indoor laboratory exhaust**: `1,000–2,400 mm` virgin PP-H / UL94 V-0 PPs / PVDF fume hoods, aerodynamic baffles, VAV/CAV Venturi valves, room negative-pressure cascades, perchloric wash-down, HF polycarbonate/PP-H enclosures, `<450 mm` injection-molded PP/PPs ducts, and laboratory HVAC procurement.
+- **Companion Live XICHENG EP LTD Fleet Hubs**:
+  - **[Host Root Portal & 20-Category Catalog](https://xicheng-ep.github.io/)** — Master entity directory (`organization.json`, `products.json`, 4-division portal, 11-cert ledger).
+  - **[Thermoplastic Fabrication Standards Hub](https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/)** (`plastic-xc.com`) — Flagship full-line hub for 7 polymers, DVS 2207 welding, sheets (`2–30 mm`), ducts/flanges (`DN15–DN3000`), and chemical resistance tiers.
+  - **[Industrial Emissions Compliance Hub](https://xicheng-ep.github.io/industrial-emissions-compliance-hub/)** (`air-emissions.com`) — Rooftop wet scrubbers (`50–215,000 m³/h`), activated carbon VOC units (`1,000–80,000 m³/h`), 10-region acid-gas stack limits (incl. Vietnam `QCVN 19:2024`), and 40HQ shipping.
+  - **[Pickling Tank Engineering Hub](https://xicheng-ep.github.io/pickling-tank-engineering-hub/)** (`pickling-tank.com`) — DVS 2205 chemical/pickling tanks (`0.2–80 m³`), 110% dual containment bunds, 25 kV spark FAT, and rim-exhaust push-pull hoods.
 
 ---
 
