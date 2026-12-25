@@ -2699,20 +2699,21 @@ blockquote.callout-info,
     font-size: 0.95rem;
   }
 
-  .hero-btn-primary {
+  .editorial-hero .btn.hero-btn-primary {
     background: var(--brand-primary);
     border-color: var(--brand-primary);
     color: #FFFFFF;
   }
 
-  .hero-btn-outline {
-    background: var(--bg-canvas);
-    border-color: var(--border-std);
-    color: var(--ink-primary);
+  .editorial-hero .btn.hero-btn-outline,
+  .editorial-hero .btn.hero-btn-outline:visited {
+    background: #FFFFFF;
+    border-color: #111827;
+    color: #111827;
   }
 
-  .hero-btn-outline:hover {
-    background: var(--bg-stone);
+  .editorial-hero .btn.hero-btn-outline:hover {
+    background: #F4F6F8;
     border-color: var(--brand-primary);
     color: var(--brand-primary);
   }
