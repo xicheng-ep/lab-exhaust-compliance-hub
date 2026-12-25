@@ -55,7 +55,7 @@
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --radius-xs: 2px;
-  --container-max: 1280px;
+  --container-max: 1440px;
   --header-h: 68px;
   --section-py: clamp(2.5rem, 4vw, 3.75rem);
 }
@@ -241,7 +241,7 @@ hr {
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: clamp(1rem, 2.5vw, 2rem);
+  padding-inline: clamp(1.25rem, 3vw, 2.75rem);
 }
 
 /* ---------- Buttons & Text Actions ---------- */
@@ -646,14 +646,14 @@ body.page-standards .btn.header-cta-desktop {
   margin-bottom: 1.5rem;
 }
 
-/* ---------- Home Full-Bleed Architectural Hero (Swiss / Nederman Pattern) ---------- */
+/* ---------- Home Full-Bleed Borderless Industrial Hero (Munters / Labconco Pattern) ---------- */
 .editorial-hero {
   position: relative;
   overflow: hidden;
-  min-block-size: clamp(480px, 60vh, 620px);
+  min-block-size: clamp(500px, 62vh, 640px);
   display: flex;
   align-items: center;
-  background: #e8eef4;
+  background: #0f1c2e;
   border-bottom: 1px solid var(--border-std);
   padding: 0;
 }
@@ -664,42 +664,69 @@ body.page-standards .btn.header-cta-desktop {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 65% 40%;
+  object-position: center 45%;
   z-index: 0;
   display: block;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(11, 22, 38, 0.84) 0%,
+    rgba(11, 22, 38, 0.62) 38%,
+    rgba(11, 22, 38, 0.16) 72%,
+    rgba(11, 22, 38, 0.04) 100%
+  );
+  pointer-events: none;
 }
 
 .hero-inner {
   position: relative;
   z-index: 2;
   width: 100%;
-  padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
+  padding-block: clamp(2.75rem, 5vw, 4.25rem);
 }
 
-.hero-panel {
-  max-width: 560px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.96);
-  border-left: 3px solid var(--brand-primary);
-  border-radius: var(--radius-xs);
-  padding: clamp(1.6rem, 2.5vw, 2.25rem);
-  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.12);
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
 }
 
-.hero-panel h1 {
-  font-size: clamp(1.85rem, 2.6vw, 2.5rem);
+.hero-copy .section-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.785rem;
   font-weight: 600;
-  color: var(--ink-primary);
-  margin-bottom: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 0.65rem;
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.15rem, 3.1vw, 3.15rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  text-wrap: balance;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.22);
+  margin-bottom: 1rem;
 }
 
 .hero-abstract {
-  margin-bottom: 1.35rem;
-  color: var(--ink-secondary);
-  font-size: 0.9375rem;
-  line-height: 1.58;
+  margin-bottom: 1.5rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.02rem;
+  line-height: 1.56;
+  max-width: 54ch;
 }
 
 .hero-abstract p:last-child {
@@ -715,20 +742,32 @@ body.page-standards .btn.header-cta-desktop {
   min-width: 0;
 }
 
-.hero-caption-plaque {
-  position: absolute;
-  right: clamp(1rem, 2.5vw, 2rem);
-  bottom: 1rem;
-  z-index: 2;
-  margin: 0;
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--ink-secondary);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  line-height: 1.35;
-  padding: 0.35rem 0.7rem;
-  border: 1px solid rgba(207, 215, 224, 0.92);
+.hero-btn-primary {
+  background: #0066BE;
+  border: 1px solid #0066BE;
+  color: #FFFFFF;
+  font-weight: 500;
   border-radius: var(--radius-xs);
+}
+
+.hero-btn-primary:hover {
+  background: #00529B;
+  border-color: #00529B;
+  color: #FFFFFF;
+}
+
+.hero-btn-outline {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  color: #FFFFFF;
+  font-weight: 500;
+  border-radius: var(--radius-xs);
+}
+
+.hero-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #FFFFFF;
+  color: #FFFFFF;
 }
 
 /* ---------- Home KPI Hairline Band ---------- */
@@ -2533,12 +2572,6 @@ blockquote.callout-info,
   }
 }
 
-@media (max-width: 1023px) {
-  .hero-caption-plaque {
-    display: none;
-  }
-}
-
 @media (max-width: 960px) {
   .screener-workbench,
   .article-layout,
@@ -2628,33 +2661,60 @@ blockquote.callout-info,
     background: var(--bg-canvas);
   }
 
+  .hero-scrim {
+    display: none;
+  }
+
   .hero-bg-img {
     position: static;
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 10;
     object-fit: cover;
-    object-position: 65% 40%;
+    object-position: center 45%;
   }
 
   .hero-inner {
     padding-block: 0;
   }
 
-  .hero-panel {
+  .hero-copy {
     max-width: 100%;
-    background: var(--bg-canvas);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    border: 0;
+    padding: 1.35rem 0 1.65rem;
     border-top: 3px solid var(--brand-primary);
-    border-radius: 0;
-    box-shadow: none;
-    padding: 1.25rem 0 1.5rem;
   }
 
-  .hero-panel h1 {
-    font-size: clamp(1.45rem, 5.5vw, 1.85rem);
+  .hero-copy .section-eyebrow {
+    color: var(--brand-primary);
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(1.6rem, 6vw, 2.05rem);
+    color: var(--ink-primary);
+    text-shadow: none;
+  }
+
+  .hero-abstract {
+    color: var(--ink-secondary);
+    font-size: 0.95rem;
+  }
+
+  .hero-btn-primary {
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: #FFFFFF;
+  }
+
+  .hero-btn-outline {
+    background: var(--bg-canvas);
+    border-color: var(--border-std);
+    color: var(--ink-primary);
+  }
+
+  .hero-btn-outline:hover {
+    background: var(--bg-stone);
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
   }
 
   .kpi-strip {
@@ -2831,6 +2891,8 @@ blockquote.callout-info,
   .breadcrumb-bar,
   .site-footer,
   .no-print,
+  .hero-bg-img,
+  .hero-scrim,
   .calc-tabbar,
   .calc-handoff-bar,
   .table-filter-bar,

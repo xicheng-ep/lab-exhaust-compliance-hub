@@ -9,6 +9,8 @@
   "site": {
     "id": "xicheng-lab",
     "name": "Laboratory Exhaust, Fume Hood & VAV Compliance Reference Hub",
+    "heroTitle": "Laboratory Exhaust & Fume Hood Standards",
+    "heroSubtitle": "ASHRAE 110, EN 14175, SEFA 1 & NFPA 45 face-velocity limits (0.30–0.50 m/s), VAV Venturi airflow sizing, and perchloric/HF safety rules.",
     "shortName": "XICHENG EP",
     "eyebrow": "03 · Laboratory Ventilation Standards",
     "tagline": "Lab Exhaust Standards",

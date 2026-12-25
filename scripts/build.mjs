@@ -1727,7 +1727,8 @@ async function main() {
   const homeMdUrl = urlHelpers.abs('/md/index.md');
   const homeMain = renderTemplate(homeTpl, {
     HERO_EYEBROW: escapeHtml(config.site.eyebrow),
-    HERO_TITLE: escapeHtml(config.site.name),
+    HERO_TITLE: escapeHtml(config.site.heroTitle || config.site.name),
+    HERO_LEAD: escapeHtml(config.site.heroSubtitle || config.site.directAnswer),
     HERO_SUBTITLE: escapeHtml(config.site.tagline),
     DIRECT_ANSWER_TEXT: escapeHtml(config.site.directAnswer),
     BASE_PATH: config.runtime.basePath,
