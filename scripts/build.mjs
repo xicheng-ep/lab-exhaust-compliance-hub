@@ -4,7 +4,7 @@
  *
  * Supports dual GitHub Pages deployment topologies via CLI or config:
  *   node scripts/build.mjs                  (uses config/site.config.json deployMode)
- *   node scripts/build.mjs --mode=ghpages   (https://xicheng02310-wq.github.io/lab-exhaust-compliance-hub, NO CNAME)
+ *   node scripts/build.mjs --mode=ghpages   (https://xicheng-ep.github.io/lab-exhaust-compliance-hub, NO CNAME)
  *   node scripts/build.mjs --mode=cname     (https://guides.xicheng-lab.com, emits dist/CNAME)
  *
  * Emits 10 static HTML pages, 9 Markdown twins (/md/*.md), llms.txt (<10 KB), llms-full.txt,
@@ -59,7 +59,7 @@ async function resolveRuntimeConfig(cliMode) {
     await readFile(path.join(ROOT_DIR, 'config', 'site.config.json'), 'utf8')
   );
   const deployMode = (cliMode || rawConfig.deployMode || 'ghpages').toLowerCase();
-  const org = String(rawConfig.github?.org || 'xicheng02310-wq').trim();
+  const org = String(rawConfig.github?.org || 'xicheng-ep').trim();
   const repo = String(rawConfig.github?.repo || 'lab-exhaust-compliance-hub').trim();
   const branch = String(rawConfig.github?.branch || 'main').trim();
   const repoUrl = `https://github.com/${org}/${repo}`;

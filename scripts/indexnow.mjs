@@ -4,7 +4,7 @@
  *
  * Reads URLs from `dist/sitemap.xml`, derives host and explicit `keyLocation` from
  * `dist/api/site-manifest.json` (`deployment.siteUrl`) with common-prefix fallback so
- * both GitHub Pages subpath (`xicheng02310-wq.github.io/lab-exhaust-compliance-hub/<key>.txt`)
+ * both GitHub Pages subpath (`xicheng-ep.github.io/lab-exhaust-compliance-hub/<key>.txt`)
  * and CNAME (`guides.xicheng-lab.com/<key>.txt`) deployments verify cleanly.
  */
 

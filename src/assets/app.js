@@ -349,7 +349,7 @@
       rooftopScrubberHubUrl:
         publisher.airHubScreenerUrl ||
         (embedded && embedded.rooftopScrubberHubUrl) ||
-        "https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/standards/",
+        "https://xicheng-ep.github.io/industrial-emissions-compliance-hub/standards/",
       screenerDefaults: {
         std: rawDefaults.standard || rawDefaults.std || "ASHRAE-110",
         widthMm: rawDefaults.hoodWidthMm != null ? rawDefaults.hoodWidthMm : rawDefaults.widthMm != null ? rawDefaults.widthMm : 1500,
@@ -1025,7 +1025,7 @@
 
     const rooftopScrubberBase = String(
       siteConfig.rooftopScrubberHubUrl ||
-        "https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/standards/"
+        "https://xicheng-ep.github.io/industrial-emissions-compliance-hub/standards/"
     )
       .split("#")[0]
       .split("?")[0];

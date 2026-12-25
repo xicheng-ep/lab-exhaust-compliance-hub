@@ -3,7 +3,7 @@
 > **Zero-Cost, Zero-Dependency GitHub Pages GEO Static-Site Engine & Open Laboratory Ventilation Engineering Registry**
 
 [![Runtime: Node >=18](https://img.shields.io/badge/Node.js-%3E%3D18%20(Zero%20Deps)-0b5c7a)](#local-development--verification-commands)
-[![Live Hub: xicheng02310-wq.github.io](https://img.shields.io/badge/GitHub%20Pages-lab--exhaust--compliance--hub%20(%240%2Fmo)-0f766e)](#live-site--machine-readable-ai-discovery-endpoints)
+[![Live Hub: xicheng-ep.github.io](https://img.shields.io/badge/GitHub%20Pages-lab--exhaust--compliance--hub%20(%240%2Fmo)-0f766e)](#live-site--machine-readable-ai-discovery-endpoints)
 [![Code License: MIT](https://img.shields.io/badge/Code-MIT-334155)](#license--attribution)
 [![Data License: CC-BY-4.0](https://img.shields.io/badge/Data%20%26%20Docs-CC--BY--4.0-b45309)](#license--attribution)
 
@@ -18,7 +18,7 @@ This open-access laboratory ventilation reference compiles **seven core internat
 ## Live Site & Machine-Readable AI Discovery Endpoints
 
 - **Stage-A Live GitHub Pages URL (`ghpages` mode, $0/month):**
-  `https://xicheng02310-wq.github.io/lab-exhaust-compliance-hub/`
+  `https://xicheng-ep.github.io/lab-exhaust-compliance-hub/`
 - **Optional Stage-B Custom Subdomain (`cname` mode):**
   `https://guides.xicheng-lab.com/`
 
@@ -56,7 +56,7 @@ This open-access laboratory ventilation reference compiles **seven core internat
 
 ### Process-Boundary Architecture (Zero Duplication Across Fleet)
 - **This Hub (`lab-exhaust-compliance-hub` / `xicheng-lab.com`)** owns **indoor laboratory exhaust**: PP/FRP fume hoods, aerodynamic baffles, VAV/CAV Venturi valves, room negative-pressure cascades, perchloric wash-down, HF polycarbonate/PP-H enclosures, and laboratory HVAC procurement.
-- **Rooftop Exhaust Scrubbers & Stack Limits** cleanly relay to **[Industrial Emissions Compliance Hub](https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/)** and flagship **[plastic-xc.com/contact-us/](https://plastic-xc.com/contact-us/)**.
+- **Rooftop Exhaust Scrubbers & Stack Limits** cleanly relay to **[Industrial Emissions Compliance Hub](https://xicheng-ep.github.io/industrial-emissions-compliance-hub/)** and flagship **[plastic-xc.com/contact-us/](https://plastic-xc.com/contact-us/)**.
 - **Companion Open-Source Engineering Tools**:
   - **[OpenAbatement](https://github.com/OpenAbatement/openabatement)** — Packed-bed hydraulic pressure drop & NTU/HTU calculation library for rooftop acid-gas scrubbers.
   - **[ChemResistDB](https://github.com/OpenAbatement/chemresist-db)** — Structured chemical resistance dataset covering 143 industrial chemicals across 8 corrosion-resistant materials (`PP`, `PP-H`, `PPs`, `PVC-U`, `CPVC`, `PVDF`, `FRP-VE`, `SS316L`) and 3 temperature tiers (`20°C / 60°C / 80°C`).
@@ -83,7 +83,7 @@ Requires only **Node.js >= 18** (zero `npm install` needed):
 
 ```bash
 npm run build           # Build using config/site.config.json deployMode (default: ghpages)
-npm run build:ghpages   # Build for https://xicheng02310-wq.github.io/lab-exhaust-compliance-hub/
+npm run build:ghpages   # Build for https://xicheng-ep.github.io/lab-exhaust-compliance-hub/
 npm run build:cname     # Build for https://guides.xicheng-lab.com/ (emits dist/CNAME)
 npm run check           # Run 7-gate GEO, 7-lab-standard, link, schema, redline & media audit
 npm run verify          # Full dual-mode build + 7-gate audit (ghpages AND cname)

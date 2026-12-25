@@ -1,7 +1,7 @@
 {
   "deployMode": "ghpages",
   "github": {
-    "org": "xicheng02310-wq",
+    "org": "xicheng-ep",
     "repo": "lab-exhaust-compliance-hub",
     "branch": "main"
   },
@@ -33,7 +33,7 @@
     "rfqUrl": "https://xicheng-lab.com/contact-us/",
     "flagshipUrl": "https://plastic-xc.com",
     "flagshipRfqUrl": "https://plastic-xc.com/contact-us/",
-    "airHubScreenerUrl": "https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/standards/",
+    "airHubScreenerUrl": "https://xicheng-ep.github.io/industrial-emissions-compliance-hub/standards/",
     "email": "xicheng023@outlook.com",
     "telephone": "+86 189 2745 6906",
     "officeHours": "Mon–Fri, 08:00–17:00 GMT+8",
@@ -218,7 +218,7 @@
       "name": "Industrial Emissions Compliance Hub",
       "role": "Rooftop Scrubber & 10-Region Stack Standards",
       "description": "Companion XICHENG EP static reference hub for rooftop wet scrubber sizing, 10-region acid-gas stack limits (incl. QCVN 19/20, CPCB, EU IED, US EPA), and 40HQ shipping.",
-      "url": "https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/",
+      "url": "https://xicheng-ep.github.io/industrial-emissions-compliance-hub/",
       "scopeNote": "Use this hub for indoor fume hoods, VAV Venturi valves, and room pressure control; relay rooftop exhaust scrubber sizing to the Industrial Emissions Compliance Hub."
     },
     {
