@@ -27,7 +27,7 @@
   <meta name="twitter:image" content="{{OG_IMAGE_URL}}">
 
   <link rel="stylesheet" href="{{BASE_PATH}}/assets/styles.css">
-  <style>:root { --accent-primary: {{ACCENT_COLOR}}; --accent-teal: {{ACCENT_SECONDARY}}; }</style>
+  <style>:root { --accent-primary: {{ACCENT_COLOR}}; --accent-cyan: {{ACCENT_SECONDARY}}; }</style>
   {{JSON_LD_SCRIPTS}}
 </head>
 <body class="{{BODY_CLASS}}" data-deploy-mode="{{DEPLOY_MODE}}">
@@ -50,22 +50,18 @@
       </nav>
 
       <div class="header-actions">
-        <a class="llms-badge" href="{{LLMS_TXT_URL}}" title="Machine-readable AI index (llmstxt.org)">
-          <span class="llms-dot" aria-hidden="true"></span>
-          <span>llms.txt</span>
-          <span class="llms-label-ext">AI Index</span>
-        </a>
+        <a class="btn btn-primary btn-sm header-cta-desktop" href="{{BASE_PATH}}/standards/#geo-compliance-screener">Open Screener</a>
 
         <details class="mobile-nav-details">
-          <summary class="mobile-nav-summary" aria-label="Open navigation menu">Menu</summary>
+          <summary class="mobile-nav-summary" aria-label="Open navigation menu">&#9776; Menu</summary>
           <div class="mobile-nav-panel" role="navigation" aria-label="Mobile navigation">
             <ul class="nav-list">
               {{NAV_LINKS_HTML}}
             </ul>
-            <hr style="margin:0.4rem 0;">
-            <a href="{{LLMS_TXT_URL}}">Machine-Readable llms.txt</a>
-            <a href="{{BASE_PATH}}/llms-full.txt">Full Knowledge Base (llms-full.txt)</a>
-            <a href="{{REPO_URL}}" rel="noopener">GitHub Source Repository</a>
+            <div class="mobile-nav-divider"></div>
+            <a class="mobile-nav-cta" href="{{BASE_PATH}}/standards/#geo-compliance-screener">Open Lab VAV Screener &rarr;</a>
+            <a href="{{LLMS_TXT_URL}}">Machine Index (llms.txt)</a>
+            <a href="{{REPO_URL}}" rel="noopener">GitHub Repository</a>
           </div>
         </details>
       </div>
@@ -84,12 +80,12 @@
         <div>
           <p class="footer-heading">Laboratory Standards Registry &amp; Attribution</p>
           <p class="footer-desc">
-            <strong>{{SITE_NAME}}</strong> — Maintained by <strong>{{PUBLISHER_NAME}}</strong>
+            <strong>{{SITE_NAME}}</strong> &mdash; Maintained by <strong>{{PUBLISHER_NAME}}</strong>
             (a specialized laboratory ventilation division of <strong>{{PARENT_ORG_NAME}}</strong>).
             Published as an open-access engineering reference under
             <a href="{{LICENSE_URL}}" rel="license noopener">{{LICENSE_NAME}}</a>.
           </p>
-          <p class="footer-desc" style="font-size:0.8rem;">
+          <p class="footer-desc footer-note">
             Notice: Fume hood face velocity, VAV Venturi airflow, and room pressure estimates are provided for preliminary
             laboratory HVAC screening only. Always verify final containment via as-installed ASHRAE 110 / EN 14175 testing
             and local EHS / fire authority approval.
@@ -98,7 +94,7 @@
 
         <div>
           <p class="footer-heading">Machine-Readable Endpoints</p>
-          <ul class="footer-list mono" style="font-size:0.8rem;">
+          <ul class="footer-list mono footer-endpoints">
             <li><a href="{{LLMS_TXT_URL}}">llms.txt (AI Index)</a></li>
             <li><a href="{{BASE_PATH}}/llms-full.txt">llms-full.txt (Full Corpus)</a></li>
             <li><a href="{{BASE_PATH}}/api/standards.json">api/standards.json</a></li>
@@ -116,8 +112,8 @@
           <ul class="footer-list">
             {{COMPANION_TOOLS_HTML}}
           </ul>
-          <p style="margin-top:0.75rem;">
-            <a class="mono" style="font-size:0.8rem;" href="{{REPO_URL}}" rel="noopener">View Repository on GitHub &rarr;</a>
+          <p class="footer-repo-link">
+            <a class="mono" href="{{REPO_URL}}" rel="noopener">View Repository on GitHub &rarr;</a>
           </p>
         </div>
 

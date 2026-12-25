@@ -1,21 +1,35 @@
-<header class="page-header">
+<header class="editorial-subhero">
   <div class="container">
     <div class="subhero-row">
       <div class="subhero-main">
-        <span class="section-kicker">Methodology, Standards Basis &amp; Open Data Governance</span>
+        <span class="hero-kicker">Methodology, Standards Basis &amp; Open Data Governance</span>
         <h1>{{PAGE_HEADING}}</h1>
         <div class="doc-meta-strip">
           <span>Maintainer: <strong>{{PUBLISHER_NAME}}</strong></span>
-          <span>Parent Org: <strong>{{PARENT_ORG_NAME}}</strong></span>
           <span>Last Reviewed: <time datetime="{{LAST_UPDATED}}">{{LAST_UPDATED}}</time></span>
           <span>License: <a href="{{LICENSE_URL}}" rel="license noopener">{{LICENSE_NAME}}</a></span>
         </div>
       </div>
 
       <div class="subhero-actions no-print">
-        <a class="btn btn-sm btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Markdown Twin (.md)</a>
-        <a class="btn btn-sm" href="{{BASE_PATH}}/CITATION.cff">CITATION.cff</a>
-        <a class="btn btn-sm" href="{{REPO_URL}}" rel="noopener">GitHub Repo</a>
+        <a class="btn btn-hero-primary btn-sm" href="{{BASE_PATH}}/standards/#geo-compliance-screener">Open VAV Screener</a>
+        <details class="cite-popover">
+          <summary class="btn btn-dark-ghost btn-sm">Cite &amp; Export &#9662;</summary>
+          <div class="cite-popover-panel" role="group" aria-label="Methodology citation and export options">
+            <span class="popover-section-label">Copy Citation</span>
+            <button type="button" class="popover-item" data-copy-citation="apa">Copy APA Citation</button>
+            <button type="button" class="popover-item" data-copy-citation="ieee">Copy IEEE Citation</button>
+            <button type="button" class="popover-item" data-copy-citation="bibtex">Copy BibTeX Entry</button>
+            <button type="button" class="popover-item" data-copy-citation="markdown">Copy Markdown Link</button>
+            <div class="popover-divider"></div>
+            <span class="popover-section-label">Source &amp; Print</span>
+            <a class="popover-item" href="{{BASE_PATH}}/CITATION.cff">CITATION.cff</a>
+            <a class="popover-item" href="{{REPO_URL}}" rel="noopener">GitHub Repository</a>
+            <a class="popover-item" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Plain Markdown (.md)</a>
+            <button type="button" class="popover-item" data-print-page>Print A4 PDF</button>
+          </div>
+        </details>
+        <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
       </div>
     </div>
   </div>
@@ -29,21 +43,6 @@
     </div>
     <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
   </section>
-
-  <div class="doc-utility-bar no-print" aria-label="Document citation and machine-readable links">
-    <div class="citation-toolbar" role="group" aria-label="Copy citation format">
-      <span class="toolbar-label">Cite Methodology:</span>
-      <button type="button" class="btn btn-sm" data-copy-citation="apa">APA</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="ieee">IEEE</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="bibtex">BibTeX</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="markdown">Markdown</button>
-    </div>
-    <div class="md-twin-group">
-      <a class="btn btn-sm btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View as Markdown for AI Agents</a>
-      <button type="button" class="btn btn-sm" data-print-page>Print A4 PDF</button>
-      <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
-    </div>
-  </div>
 </div>
 
 <section class="section" aria-labelledby="sizing-basis-heading">
@@ -51,7 +50,7 @@
     <span class="section-kicker">Deterministic Screening Equations</span>
     <h2 id="sizing-basis-heading" style="margin-top:0;border:0;padding:0;">Fume Hood Airflow, VAV Diversity, Duct Sizing &amp; Safety Interlocks</h2>
 
-    <div class="card-grid-2" style="margin-top:1.25rem;">
+    <div class="card-grid card-grid-2" style="margin-top:1.25rem;">
       <article class="card">
         <div class="card-meta">
           <span class="badge badge-info">AERODYNAMICS</span>
@@ -59,16 +58,16 @@
         </div>
         <h3 class="card-title">Face Velocity &amp; Peak Fume Hood Exhaust</h3>
         <p class="card-excerpt">
-          Per-hood peak exhaust volumetric airflow is computed from effective clear sash aperture width
-          (<code>W<sub>eff</sub> = W<sub>nominal</sub> &minus; 0.22 m</code> for side mullions), working sash stop height
-          (<code>450 / 500 / 600 mm</code>), and design face velocity (<code>V<sub>f</sub> = 0.30–0.60 m/s</code>):
+          Per-hood peak exhaust volumetric airflow is computed conservatively from nominal hood width
+          (<code>W</code>, naturally allowing for airfoil sill bypass margin), working sash stop height
+          (<code>450 / 500 / 600 mm</code>), and design face velocity (<code>V<sub>f</sub> = 0.30&ndash;0.60 m/s</code>):
         </p>
-        <pre><code>Q_hood_m3h = W_eff_m * H_sash_m * Vf_ms * 3600
-Q_hood_cfm = Q_hood_m3h / 1.699
+        <pre><code>Q_hood_m3h = W_m * H_sash_m * Vf_ms * 3600
+Q_hood_cfm = Q_hood_m3h * 0.5886
 Vf_fpm     = Vf_ms * 196.85</code></pre>
         <p style="font-size:0.86rem;margin-bottom:0;">
           High-performance VAV hoods validated under ASHRAE 110 (<code>AM 0.05 / AI 0.10 ppm</code> SF<sub>6</sub>) or
-          EN 14175-3 typically target <code>0.30–0.50 m/s</code> (<code>60–100 FPM</code>) with room cross-drafts held below <code>0.15 m/s</code>.
+          EN 14175-3 typically target <code>0.30&ndash;0.50 m/s</code> (<code>60&ndash;100 FPM</code>) with room cross-drafts held below <code>0.15 m/s</code>.
         </p>
       </article>
 
@@ -81,13 +80,13 @@ Vf_fpm     = Vf_ms * 196.85</code></pre>
         <p class="card-excerpt">
           Unlike constant air volume (CAV) exhaust that runs at 100% peak flow continuously, pressure-independent VAV
           Venturi valves modulate exhaust within <code>&lt;1 s</code> as sashes close, maintaining minimum chamber dilution
-          (typically <code>25–30%</code> of peak per ANSI Z9.5 / NFPA 45):
+          (typically <code>30%</code> of peak per ANSI Z9.5 / NFPA 45):
         </p>
         <pre><code>Q_vav_avg   = N * Q_hood * ((1 - f_idle) + f_idle * r_min)
 MUA_save_%  = (1 - Q_vav_avg / Q_peak_total) * 100</code></pre>
         <p style="font-size:0.86rem;margin-bottom:0;">
           At a typical <code>60%</code> sash-closed idle share, VAV control cuts conditioned make-up air (MUA) heating/cooling loads by
-          <code>~40–60%</code> while preserving safe inward face capture.
+          <code>~40&ndash;60%</code> while preserving safe inward face capture.
         </p>
       </article>
 
@@ -99,12 +98,12 @@ MUA_save_%  = (1 - Q_vav_avg / Q_peak_total) * 100</code></pre>
         <h3 class="card-title">Branch/Main Duct Sizing &amp; Negative-Pressure Offset</h3>
         <p class="card-excerpt">
           Corrosion-resistant PP/PPs/FRP exhaust branches and headers are sized to hold duct transport velocity inside
-          <code>V<sub>duct</sub> = 8–12 m/s</code> (preventing acid condensate dropout while avoiding excessive acoustic noise):
+          <code>V<sub>duct</sub> = 8&ndash;12 m/s</code> (preventing acid condensate dropout while avoiding excessive acoustic noise):
         </p>
         <pre><code>D_duct_mm = 1000 * sqrt((4 * Q_m3s) / (pi * V_duct))
 Q_supply  = Q_exhaust_total - Q_offset  (ΔP = -5 to -15 Pa)</code></pre>
         <p style="font-size:0.86rem;margin-bottom:0;">
-          A volumetric exhaust excess of <code>10–15%</code> (typically <code>150–350 m&sup3;/h</code> per closed door)
+          A volumetric exhaust excess of <code>10&ndash;15%</code> (typically <code>150&ndash;350 m&sup3;/h</code> per closed door)
           sustains a clean-to-dirty containment gradient (<code>0 Pa</code> corridor &rarr; <code>-5 Pa</code> ante-room &rarr; <code>-15 Pa</code> acid lab).
         </p>
       </article>
@@ -162,41 +161,44 @@ Q_supply  = Q_exhaust_total - Q_offset  (ΔP = -5 to -15 Pa)</code></pre>
           and standards-driven for screening. For custom PP/FRP fume hood drawings, VAV Venturi valve schedules, or factory acceptance
           testing protocols, submit your laboratory parameters directly.
         </p>
-        <a class="btn btn-primary" href="{{RFQ_HANDOFF_URL}}" target="_blank" rel="noopener">
-          Submit Lab Engineering Inquiry &rarr;
-        </a>
+        <div class="screener-handoff-actions">
+          <a class="btn btn-primary" href="{{RFQ_HANDOFF_URL}}" target="_blank" rel="noopener">
+            Submit Lab Engineering Inquiry &rarr;
+          </a>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="manufacturing-footprint" class="section" aria-labelledby="footprint-heading">
+<section id="manufacturing-footprint" class="section cinema-band" aria-labelledby="footprint-heading">
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="section-kicker">Verified Publisher Provenance &amp; Factory Evidence</span>
+        <span class="section-kicker section-kicker-light">Verified Publisher Provenance &amp; Factory Evidence</span>
         <h2 id="footprint-heading">Verified Global Manufacturing Footprint &amp; Factory Evidence</h2>
       </div>
-      <span class="badge badge-ok">Direct OEM &middot; Audited Scope</span>
+      <span class="cinema-pill">Direct OEM &middot; Audited Scope</span>
     </div>
-    <p class="section-lead">
+    <p class="section-lead section-lead-light">
       Factual corporate and production provenance distinguishing the Shenzhen Guangming R&amp;D and international sales headquarters
       from 4 major China production bases, 30+ domestic subsidiary factories, 2 Vietnam overseas branches (Bac Giang &amp; Ho Chi Minh City),
       11 verified certifications, and in-house fabrication QA inspection records.
     </p>
 
-    <div class="footprint-slot">
+    <div class="footprint-slot footprint-dark">
       {{MANUFACTURING_FOOTPRINT_HTML}}
     </div>
 
-    <div id="factory-evidence-gallery" class="media-gallery-block">
+    <div id="factory-evidence-gallery" class="media-gallery-block media-gallery-block-dark">
       <div class="section-header" style="margin-bottom:1rem;">
         <div>
-          <span class="section-kicker">Local Static WebP Evidence (Zero External Hotlinks)</span>
-          <h3 style="margin:0;">In-House Thermoplastic Fabrication, Extrusion Welding &amp; QA Gallery</h3>
+          <span class="section-kicker section-kicker-light">In-House Workshop &amp; FAT Documentation</span>
+          <h3 style="margin:0;color:#f8fafc;">Thermoplastic Fabrication, Extrusion Welding &amp; QA Gallery</h3>
         </div>
-        <span class="badge badge-neutral">6 Verified Workshop &amp; FAT Photos</span>
+        <span class="cinema-pill">6 Verified Workshop &amp; FAT Photos</span>
       </div>
+      <p class="swipe-reel-hint" aria-hidden="true">&larr; Swipe gallery to inspect all 6 workshop &amp; FAT photos &rarr;</p>
       <div class="media-gallery-slot media-gallery-full">
         {{VERIFIED_MEDIA_GALLERY_HTML}}
       </div>
@@ -212,7 +214,7 @@ Q_supply  = Q_exhaust_total - Q_offset  (ΔP = -5 to -15 Pa)</code></pre>
         <h2 id="meth-companion-heading">Companion Open-Source Engineering Tools</h2>
       </div>
     </div>
-    <div class="card-grid-2">
+    <div class="card-grid card-grid-3">
       {{COMPANION_TOOLS_CARDS_HTML}}
     </div>
   </div>
@@ -220,16 +222,25 @@ Q_supply  = Q_exhaust_total - Q_offset  (ΔP = -5 to -15 Pa)</code></pre>
 
 <section class="section" aria-labelledby="meth-api-heading">
   <div class="container">
-    <div class="section-header">
-      <div>
-        <span class="section-kicker">Open Data Interfaces</span>
-        <h2 id="meth-api-heading">Machine-Readable API &amp; AI Crawler Endpoints</h2>
+    <details class="machine-drawer">
+      <summary class="machine-drawer-summary" id="meth-api-heading">
+        <span class="machine-drawer-title">
+          <span class="section-kicker" style="margin-bottom:0;">Open Data Interfaces</span>
+          <strong>Machine-Readable Lab API &amp; AI Crawler Endpoints (13 Static Files)</strong>
+        </span>
+        <span class="machine-drawer-caret" aria-hidden="true">Expand &#9662;</span>
+      </summary>
+      <div class="machine-drawer-body">
+        <div class="machine-drawer-actions">
+          <a class="btn btn-sm btn-teal" href="{{BASE_PATH}}/llms.txt">Open llms.txt</a>
+          <a class="btn btn-sm" href="{{BASE_PATH}}/llms-full.txt">Open llms-full.txt</a>
+        </div>
+        <p class="table-swipe-hint" aria-hidden="true">&larr; Swipe horizontally to inspect endpoint paths &amp; formats &rarr;</p>
+        <div class="spec-table-wrap" tabindex="0" role="region" aria-label="Machine-readable static laboratory compliance data endpoints">
+          {{API_ENDPOINTS_TABLE_HTML}}
+        </div>
       </div>
-      <a class="btn btn-sm btn-teal" href="{{BASE_PATH}}/llms.txt">Open llms.txt</a>
-    </div>
-    <div class="spec-table-wrap" tabindex="0" role="region" aria-label="Machine-readable static laboratory compliance data endpoints">
-      {{API_ENDPOINTS_TABLE_HTML}}
-    </div>
+    </details>
   </div>
 </section>
 

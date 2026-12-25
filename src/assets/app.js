@@ -1383,13 +1383,15 @@
             </div>
 
             <div class="screener-field">
-              <label for="ls-vel">Target Face Velocity (m/s) <span id="ls-vel-fpm" class="mono" style="font-weight: 600; color: var(--accent, #0f4c81);"></span></label>
+              <label for="ls-vel">Target Face Velocity (m/s) <span id="ls-vel-fpm" class="mono" style="font-weight: 600; color: var(--accent-primary, #0b5d8a);"></span></label>
               <input id="ls-vel" name="vel" type="number" min="0.15" max="0.90" step="0.01" inputmode="decimal" required>
+              <span id="ls-vel-clamp-note" class="screener-clamp-note" role="alert" aria-live="polite" hidden></span>
             </div>
 
             <div class="screener-field">
               <label for="ls-hoods">Number of Hoods (1–20)</label>
               <input id="ls-hoods" name="hoods" type="number" min="1" max="20" step="1" inputmode="numeric" required>
+              <span id="ls-hoods-clamp-note" class="screener-clamp-note" role="alert" aria-live="polite" hidden></span>
             </div>
 
             <div class="screener-field screener-field-full">
@@ -1408,11 +1410,12 @@
                 <input id="ls-idle-range" type="range" min="0" max="80" step="5" value="60" aria-label="Sash-closed idle percentage slider">
                 <input id="ls-idle" name="idle" type="number" min="0" max="80" step="5" inputmode="numeric" required>
               </div>
+              <span id="ls-idle-clamp-note" class="screener-clamp-note" role="alert" aria-live="polite" hidden></span>
             </div>
           </div>
 
-          <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
-            <span class="screener-hint">Recommended window: 0.30–0.50 m/s (60–100 FPM) · Duct: 8–12 m/s</span>
+          <div class="screener-form-footer">
+            <span class="screener-hint">Safe band: 0.30–0.50 m/s (60–100 FPM) · Duct: 8–12 m/s</span>
             <button type="button" class="btn btn-sm" id="ls-reset-btn">Reset Defaults</button>
           </div>
         </form>
@@ -1421,13 +1424,22 @@
           <div class="screener-kpi-grid" id="ls-kpi-grid"></div>
           <div id="ls-spec-summary" class="callout callout-info" style="margin-top: 0; margin-bottom: 1rem;"></div>
           <div class="screener-alerts" id="ls-alerts"></div>
-          <div class="screener-exports" id="ls-exports" role="group" aria-label="Export laboratory exhaust screening results">
-            <button type="button" class="btn btn-sm" data-gs-export="markdown">Copy Markdown Brief</button>
-            <button type="button" class="btn btn-sm" data-gs-export="csv">Download CSV</button>
-            <button type="button" class="btn btn-sm" data-gs-export="json">Download JSON</button>
-            <button type="button" class="btn btn-teal btn-sm" data-gs-export="hash">Copy Shareable #hash URL</button>
+          <div class="screener-handoff" id="ls-handoff-shell">
+            <div class="screener-handoff-copy" id="ls-handoff-copy"></div>
+            <div class="screener-handoff-actions">
+              <a class="btn btn-primary" id="ls-primary-cta" href="#" target="_blank" rel="noopener">Request Lab Hood &amp; VAV Review &rarr;</a>
+              <details class="export-dropdown" id="ls-exports">
+                <summary class="btn btn-secondary">Export &amp; Share &#9662;</summary>
+                <div class="export-dropdown-menu" role="group" aria-label="Export laboratory exhaust screening results">
+                  <button type="button" class="popover-item" data-gs-export="markdown">Copy Markdown Brief</button>
+                  <button type="button" class="popover-item" data-gs-export="csv">Download CSV Spec</button>
+                  <button type="button" class="popover-item" data-gs-export="json">Download JSON Spec</button>
+                  <button type="button" class="popover-item" data-gs-export="hash">Copy Shareable #hash URL</button>
+                </div>
+              </details>
+            </div>
+            <div class="screener-relay-row" id="ls-handoff"></div>
           </div>
-          <div class="screener-handoff" id="ls-handoff"></div>
         </div>
       </div>
     `;
@@ -1605,37 +1617,43 @@
       }
     }
 
+    const handoffCopy = mountEl.querySelector("#ls-handoff-copy");
+    const primaryCta = mountEl.querySelector("#ls-primary-cta");
+    const domainLabel = String(siteConfig.publisher.divisionDomain || "xicheng-lab.com").replace(
+      /^https?:\/\//i,
+      ""
+    );
+
+    if (handoffCopy) {
+      handoffCopy.innerHTML = `
+        <p>
+          <strong>Need PP fume hood drawings, VAV Venturi schedules, or rooftop acid scrubber integration?</strong>
+          Clean <code>#hash</code> handoff to <code>${escapeHtml(domainLabel)}</code> with these parameters prefilled (zero cookies, zero query pollution).
+        </p>
+      `;
+    }
+
+    if (primaryCta) {
+      primaryCta.setAttribute("href", rfqHandoffUrl);
+    }
+
     if (handoffBox) {
-      const domainLabel = String(siteConfig.publisher.divisionDomain || "xicheng-lab.com").replace(
-        /^https?:\/\//i,
-        ""
-      );
       const compactFullLink =
         mode === "compact"
-          ? `<a class="btn btn-sm" href="${escapeHtml(
+          ? `<a class="relay-link" href="${escapeHtml(
               `${siteConfig.basePath}/standards/#${stateHash}`
-            )}">Open Full 7-Standard Matrix →</a>`
+            )}">Open Full 7-Standard Matrix &rarr;</a>`
           : "";
 
       handoffBox.innerHTML = `
-        <p>
-          <strong>Need PP fume hood drawings, VAV Venturi schedules, or rooftop acid scrubber integration?</strong>
-          Clean <code>#hash</code> handoff to <code>${escapeHtml(
-            domainLabel
-          )}</code> for indoor laboratory fume hoods &amp; VAV packages (zero cookies, zero <code>?query</code> pollution), or relay the rooftop exhaust load to our scrubber compliance hub &amp; flagship engineering team.
-        </p>
-        <div class="screener-handoff-actions">
-          ${compactFullLink}
-          <a class="btn btn-primary" href="${escapeHtml(
-            rfqHandoffUrl
-          )}" target="_blank" rel="noopener">Request Lab Hood &amp; VAV Review →</a>
-          <a class="btn btn-sm" href="${escapeHtml(
-            rooftopScrubberUrl
-          )}" target="_blank" rel="noopener">Rooftop Scrubber Sizing Relay →</a>
-          <a class="btn btn-sm" href="${escapeHtml(
-            flagshipRfqUrl
-          )}" target="_blank" rel="noopener">Flagship Full-Line (plastic-xc.com) →</a>
-        </div>
+        <span class="relay-label">Process Boundary Relays:</span>
+        ${compactFullLink}
+        <a class="relay-link" href="${escapeHtml(
+          rooftopScrubberUrl
+        )}" target="_blank" rel="noopener">Rooftop Scrubber Sizing Hub &rarr;</a>
+        <a class="relay-link" href="${escapeHtml(
+          flagshipRfqUrl
+        )}" target="_blank" rel="noopener">Flagship Full-Line (plastic-xc.com) &rarr;</a>
       `;
     }
   }
@@ -1656,14 +1674,87 @@
     const widthEl = mountEl.querySelector("#ls-width");
     const sashEl = mountEl.querySelector("#ls-sash");
     const velEl = mountEl.querySelector("#ls-vel");
+    const velClampNote = mountEl.querySelector("#ls-vel-clamp-note");
     const hoodsEl = mountEl.querySelector("#ls-hoods");
+    const hoodsClampNote = mountEl.querySelector("#ls-hoods-clamp-note");
     const dutyEl = mountEl.querySelector("#ls-duty");
     const modeEl = mountEl.querySelector("#ls-mode");
     const idleRangeEl = mountEl.querySelector("#ls-idle-range");
     const idleNumEl = mountEl.querySelector("#ls-idle");
+    const idleClampNote = mountEl.querySelector("#ls-idle-clamp-note");
     const resetBtn = mountEl.querySelector("#ls-reset-btn");
 
     let currentResult = null;
+
+    function setClampNotice(inputEl, noteEl, msg) {
+      if (!noteEl) return;
+      if (msg) {
+        noteEl.textContent = msg;
+        noteEl.hidden = false;
+        if (inputEl) {
+          inputEl.classList.add("is-clamped");
+          inputEl.setAttribute("aria-invalid", "true");
+        }
+      } else {
+        noteEl.textContent = "";
+        noteEl.hidden = true;
+        if (inputEl) {
+          inputEl.classList.remove("is-clamped");
+          inputEl.removeAttribute("aria-invalid");
+        }
+      }
+    }
+
+    function clearAllClampNotices() {
+      setClampNotice(velEl, velClampNote, "");
+      setClampNotice(hoodsEl, hoodsClampNote, "");
+      setClampNotice(idleNumEl, idleClampNote, "");
+    }
+
+    function evaluateClampNotice(inputEl, noteEl, min, max, unit, decimals, syncInput) {
+      if (!inputEl) return;
+      const rawStr = String(inputEl.value == null ? "" : inputEl.value).trim();
+      if (rawStr === "") {
+        if (syncInput) {
+          const fallbackVal = decimals > 0 ? Number(min).toFixed(decimals) : String(min);
+          inputEl.value = fallbackVal;
+          setClampNotice(inputEl, noteEl, `Reset empty input to ${fallbackVal} ${unit} min screening limit`);
+        }
+        return;
+      }
+      const rawNum = Number(rawStr);
+      if (!Number.isFinite(rawNum)) {
+        if (syncInput) {
+          const fallbackVal = decimals > 0 ? Number(min).toFixed(decimals) : String(min);
+          inputEl.value = fallbackVal;
+          setClampNotice(inputEl, noteEl, `Reset invalid input to ${fallbackVal} ${unit}`);
+        }
+        return;
+      }
+      if (rawNum > max) {
+        const clampedStr = decimals > 0 ? max.toFixed(decimals) : String(max);
+        const msg = `Clamped to ${clampedStr} ${unit} max screening limit (entered ${rawStr})`;
+        if (syncInput) inputEl.value = clampedStr;
+        setClampNotice(inputEl, noteEl, msg);
+        announceStatus(msg);
+      } else if (rawNum < min) {
+        const clampedStr = decimals > 0 ? min.toFixed(decimals) : String(min);
+        const msg = `Clamped to ${clampedStr} ${unit} min screening limit (entered ${rawStr})`;
+        if (syncInput) inputEl.value = clampedStr;
+        setClampNotice(inputEl, noteEl, msg);
+        announceStatus(msg);
+      } else {
+        if (syncInput && decimals > 0) {
+          inputEl.value = rawNum.toFixed(decimals);
+        } else if (syncInput) {
+          inputEl.value = String(Math.round(rawNum));
+        }
+        // Only clear notice on live typing or valid value commit (not when already synced from out-of-range)
+        if (!syncInput) {
+          setClampNotice(inputEl, noteEl, "");
+        }
+      }
+    }
 
     function applyStateToInputs(state) {
       if (stdEl) stdEl.value = state.std;
@@ -1707,6 +1798,7 @@
       siteConfig.screenerDefaults
     );
     applyStateToInputs(initialState);
+    clearAllClampNotices();
     recompute();
 
     if (initialHash && typeof container.scrollIntoView === "function") {
@@ -1717,14 +1809,48 @@
       }
     }
 
-    // Keep idle range slider and numeric box synchronized
+    // Inline clamping feedback & change/blur value synchronization
+    if (velEl) {
+      velEl.addEventListener("input", () =>
+        evaluateClampNotice(velEl, velClampNote, 0.15, 0.9, "m/s", 2, false)
+      );
+      const syncVel = () => {
+        evaluateClampNotice(velEl, velClampNote, 0.15, 0.9, "m/s", 2, true);
+        recompute();
+      };
+      velEl.addEventListener("change", syncVel);
+      velEl.addEventListener("blur", syncVel);
+    }
+
+    if (hoodsEl) {
+      hoodsEl.addEventListener("input", () =>
+        evaluateClampNotice(hoodsEl, hoodsClampNote, 1, 20, "hoods", 0, false)
+      );
+      const syncHoods = () => {
+        evaluateClampNotice(hoodsEl, hoodsClampNote, 1, 20, "hoods", 0, true);
+        recompute();
+      };
+      hoodsEl.addEventListener("change", syncHoods);
+      hoodsEl.addEventListener("blur", syncHoods);
+    }
+
+    // Keep idle range slider and numeric box synchronized + clamped
     if (idleRangeEl && idleNumEl) {
       idleRangeEl.addEventListener("input", () => {
         idleNumEl.value = idleRangeEl.value;
+        setClampNotice(idleNumEl, idleClampNote, "");
       });
       idleNumEl.addEventListener("input", () => {
+        evaluateClampNotice(idleNumEl, idleClampNote, 0, 80, "%", 0, false);
         idleRangeEl.value = String(clampNumber(idleNumEl.value, 0, 80, 60));
       });
+      const syncIdle = () => {
+        evaluateClampNotice(idleNumEl, idleClampNote, 0, 80, "%", 0, true);
+        idleRangeEl.value = String(clampNumber(idleNumEl.value, 0, 80, 60));
+        recompute();
+      };
+      idleNumEl.addEventListener("change", syncIdle);
+      idleNumEl.addEventListener("blur", syncIdle);
     }
 
     const form = mountEl.querySelector("#geo-lab-screener-form");
@@ -1733,6 +1859,9 @@
       form.addEventListener("change", recompute);
       form.addEventListener("submit", (evt) => {
         evt.preventDefault();
+        if (velEl) evaluateClampNotice(velEl, velClampNote, 0.15, 0.9, "m/s", 2, true);
+        if (hoodsEl) evaluateClampNotice(hoodsEl, hoodsClampNote, 1, 20, "hoods", 0, true);
+        if (idleNumEl) evaluateClampNotice(idleNumEl, idleClampNote, 0, 80, "%", 0, true);
         recompute();
       });
     }
@@ -1745,6 +1874,7 @@
           siteConfig.screenerDefaults
         );
         applyStateToInputs(defaultState);
+        clearAllClampNotices();
         recompute();
         announceStatus("Laboratory exhaust screener inputs reset to defaults.");
       });
@@ -1755,6 +1885,7 @@
       if (!parsed) return;
       const nextState = sanitizeScreenerState(parsed, dataset, siteConfig.screenerDefaults);
       applyStateToInputs(nextState);
+      clearAllClampNotices();
       recompute();
       announceStatus("Laboratory exhaust parameters restored from URL hash.");
     });
@@ -2198,7 +2329,7 @@
   }
 
   // =========================================================================
-  // 5. Optional Print Helper ([data-print-page])
+  // 5. Print Helper ([data-print-page]) & Click-Outside Popover Dismissal
   // =========================================================================
 
   function initPrintButtons() {
@@ -2210,6 +2341,29 @@
         } catch {
           // Ignore print errors
         }
+      });
+    });
+  }
+
+  function initPopoverDismiss() {
+    if (typeof document.addEventListener !== "function") return;
+    document.addEventListener("click", (evt) => {
+      const popovers = document.querySelectorAll(
+        "details.cite-popover[open], details.export-dropdown[open], details.mobile-nav-details[open]"
+      );
+      popovers.forEach((d) => {
+        if (evt.target && typeof d.contains === "function" && !d.contains(evt.target)) {
+          d.open = false;
+        }
+      });
+    });
+    document.addEventListener("keydown", (evt) => {
+      if (evt.key !== "Escape") return;
+      const popovers = document.querySelectorAll(
+        "details.cite-popover[open], details.export-dropdown[open], details.mobile-nav-details[open]"
+      );
+      popovers.forEach((d) => {
+        d.open = false;
       });
     });
   }
@@ -2241,6 +2395,12 @@
 
     try {
       initPrintButtons();
+    } catch {
+      // Fail silently
+    }
+
+    try {
+      initPopoverDismiss();
     } catch {
       // Fail silently
     }

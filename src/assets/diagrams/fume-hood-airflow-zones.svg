@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" role="img" aria-labelledby="fume-hood-title fume-hood-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" role="img" aria-labelledby="fume-hood-title fume-hood-desc">
   <title id="fume-hood-title">PP/FRP Laboratory Fume Hood Aerodynamic Airflow Cross-Section &amp; VAV Venturi Control Schematic</title>
-  <desc id="fume-hood-desc">Technical engineering cross-section of a corrosion-resistant PP or FRP laboratory chemical fume hood showing the aerodynamic airfoil sill with under-sill bypass slot, 450 to 500 mm design working sash opening with sash position sensor, 0.30 to 0.50 m/s (60 to 100 FPM) laminar face velocity plane, chemical-resistant work chamber with 3-slot rear baffle for light and heavy vapor capture, tapered top exhaust collar, fast-response pressure-independent VAV Venturi valve, and mandatory safety interlocks for perchloric acid, HF digestion, face velocity limits, and flammable solvents.</desc>
+  <desc id="fume-hood-desc">Technical engineering cross-section of a corrosion-resistant PP or FRP laboratory chemical fume hood showing the aerodynamic airfoil sill with under-sill bypass slot, 450 to 500 mm design working sash opening with sash position sensor, 0.30 to 0.50 m/s (60 to 100 FPM) laminar face velocity plane, chemical-resistant work chamber with 3-slot rear baffle for light and heavy vapor capture, tapered top exhaust collar, fast-response pressure-independent VAV Venturi valve routing exhaust to a rooftop scrubber, and mandatory safety interlocks for perchloric acid, HF digestion, face velocity limits, and flammable solvents.</desc>
 
   <defs>
     <marker id="arrow-intake" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0b5d7a"/>
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0b5d8a"/>
     </marker>
     <marker id="arrow-exhaust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#0f766e"/>
@@ -13,193 +13,193 @@
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#b45309"/>
     </marker>
     <marker id="arrow-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#4d6276"/>
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
     </marker>
     <pattern id="wall-hatch" width="10" height="10" patternUnits="userSpaceOnUse">
-      <path d="M0 10 L10 0 M-2 2 L2 -2 M8 12 L12 8" stroke="#93acc0" stroke-width="0.9" opacity="0.5"/>
+      <path d="M0 10 L10 0 M-2 2 L2 -2 M8 12 L12 8" stroke="#94a3b8" stroke-width="0.9" opacity="0.5"/>
     </pattern>
   </defs>
 
   <!-- Canvas & Technical Border -->
-  <rect x="0" y="0" width="960" height="580" fill="#ffffff"/>
-  <rect x="10" y="10" width="940" height="560" fill="none" stroke="#c8d8e4" stroke-width="1.5"/>
+  <rect x="0" y="0" width="1120" height="660" fill="#ffffff"/>
+  <rect x="12" y="12" width="1096" height="636" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
 
   <!-- Header Title Block -->
-  <rect x="10" y="10" width="940" height="44" fill="#edf3f7" stroke="#c8d8e4" stroke-width="1"/>
-  <text x="26" y="37" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0c1d2c">FIG 1. PP/FRP LABORATORY FUME HOOD — AERODYNAMIC AIRFLOW ZONES &amp; VAV VENTURI VALVE</text>
-  <text x="934" y="37" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#4d6276">ASHRAE 110 / EN 14175 | Vf = 0.30–0.50 m/s</text>
+  <rect x="12" y="12" width="1096" height="48" fill="#0b1628"/>
+  <text x="28" y="41" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#f8fafc">FIG 1. PP/FRP FUME HOOD — AERODYNAMIC AIRFLOW ZONES &amp; VAV VENTURI VALVE</text>
+  <text x="1092" y="41" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#67e8f9">ASHRAE 110 / EN 14175 · Vf = 0.30–0.50 m/s</text>
+
+  <!-- Top Rooftop Exhaust Callout Pill (Clear of Left Column & Venturi Valve) -->
+  <rect x="358" y="72" width="320" height="30" rx="3" fill="#ecfeff" stroke="#0b5d8a" stroke-width="1.4"/>
+  <text x="518" y="92" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0b5d8a">EXHAUST TO ROOFTOP SCRUBBER (VAV VALVE)</text>
 
   <!-- Zone 6: Fast-Response VAV Venturi Valve & Exhaust Riser -->
-  <rect x="444" y="64" width="52" height="22" fill="#ebf7f6" stroke="#0c1d2c" stroke-width="2"/>
+  <line x1="518" y1="124" x2="518" y2="106" stroke="#0f766e" stroke-width="2.6" marker-end="url(#arrow-exhaust)"/>
+  <rect x="492" y="122" width="52" height="16" fill="#ebf7f6" stroke="#0b1628" stroke-width="2"/>
   <!-- Venturi Hourglass Body -->
-  <path d="M 444 86 L 456 106 L 456 126 L 444 146 L 496 146 L 484 126 L 484 106 L 496 86 Z" fill="#ebf7f6" stroke="#0c1d2c" stroke-width="2"/>
+  <path d="M 492 138 L 504 156 L 504 176 L 492 194 L 544 194 L 532 176 L 532 156 L 544 138 Z" fill="#ebf7f6" stroke="#0b1628" stroke-width="2"/>
   <!-- Venturi Spring-Cone Mechanism -->
-  <polygon points="470,97 460,122 480,122" fill="#0b5d7a" opacity="0.88"/>
-  <line x1="470" y1="122" x2="470" y2="140" stroke="#0b5d7a" stroke-width="2" stroke-dasharray="3,2"/>
-  <!-- Exhaust Flow Arrow Out Top -->
-  <line x1="470" y1="84" x2="470" y2="56" stroke="#0f766e" stroke-width="2.4" marker-end="url(#arrow-exhaust)"/>
-  <!-- Actuator Box -->
-  <rect x="504" y="102" width="48" height="26" rx="2" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
-  <text x="528" y="114" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#78350f">VAV</text>
-  <text x="528" y="124" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.5" fill="#78350f">&lt;1s ACT</text>
-  <line x1="484" y1="115" x2="504" y2="115" stroke="#b45309" stroke-width="1.8"/>
+  <polygon points="518,148 508,172 528,172" fill="#0b5d8a" opacity="0.9"/>
+  <line x1="518" y1="172" x2="518" y2="189" stroke="#0b5d8a" stroke-width="2" stroke-dasharray="3,2"/>
+
+  <!-- VAV Actuator Box -->
+  <rect x="558" y="146" width="110" height="40" rx="3" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+  <text x="613" y="164" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#78350f">VAV &lt;1 s</text>
+  <text x="613" y="180" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#92400e">ACTUATOR</text>
+  <line x1="533" y1="166" x2="558" y2="166" stroke="#b45309" stroke-width="1.8"/>
 
   <!-- Zone 5: Tapered Exhaust Collar & Plenum -->
-  <path d="M 426 176 L 444 146 L 496 146 L 514 176 Z" fill="#edf7fa" stroke="#0c1d2c" stroke-width="2"/>
-  <line x1="470" y1="172" x2="470" y2="152" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-exhaust)"/>
+  <path d="M 472 226 L 492 194 L 544 194 L 564 226 Z" fill="#ecfeff" stroke="#0b1628" stroke-width="2"/>
+  <line x1="518" y1="220" x2="518" y2="201" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrow-exhaust)"/>
 
   <!-- Main Fume Hood Upper Structure (Double-Wall PP-H / FRP Housing) -->
-  <rect x="272" y="176" width="286" height="252" fill="#fafcfd" stroke="#0c1d2c" stroke-width="2.2"/>
+  <rect x="356" y="226" width="310" height="264" fill="#f8fafc" stroke="#0b1628" stroke-width="2.2"/>
   <!-- Top Sash Housing / Bypass Header -->
-  <rect x="272" y="176" width="44" height="72" fill="url(#wall-hatch)" stroke="#0c1d2c" stroke-width="1.8"/>
-  <rect x="316" y="176" width="242" height="32" fill="#edf3f7" stroke="#0c1d2c" stroke-width="1.5"/>
-  <text x="437" y="196" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#293e52">UPPER EXHAUST PLENUM / BYPASS</text>
+  <rect x="356" y="226" width="48" height="78" fill="url(#wall-hatch)" stroke="#0b1628" stroke-width="1.8"/>
+  <rect x="404" y="226" width="262" height="36" fill="#e2e8f0" stroke="#0b1628" stroke-width="1.5"/>
+  <text x="535" y="249" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">UPPER EXHAUST PLENUM / BYPASS</text>
 
-  <!-- Sash Position Sensor (SP-101) & Control Signal Line to VAV Actuator -->
-  <circle cx="294" cy="212" r="13" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
-  <text x="294" y="215" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#b45309">SP</text>
-  <polyline points="294,199 294,115 440,115" fill="none" stroke="#b45309" stroke-width="1.4" stroke-dasharray="4,3"/>
-  <text x="364" y="109" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#b45309">SASH POSITION SIGNAL</text>
+  <!-- Sash Position Sensor (SP) & Control Signal Line to Venturi Valve -->
+  <circle cx="380" cy="264" r="15" fill="#ffffff" stroke="#b45309" stroke-width="1.8"/>
+  <text x="380" y="269" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#b45309">SP</text>
+  <polyline points="380,249 380,166 490,166" fill="none" stroke="#b45309" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-signal)"/>
+  <text x="434" y="158" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#b45309">SASH SIGNAL</text>
 
   <!-- Vertical Rising Sash (Stopped at 450-500 mm Working Height) -->
-  <rect x="288" y="248" width="12" height="66" fill="#d8eff7" stroke="#0b5d7a" stroke-width="2"/>
-  <!-- Sash Handle -->
-  <rect x="280" y="308" width="24" height="8" rx="2" fill="#0b5d7a"/>
+  <rect x="372" y="304" width="14" height="68" fill="#cffafe" stroke="#0b5d8a" stroke-width="2"/>
+  <rect x="364" y="366" width="28" height="8" rx="2" fill="#0b5d8a"/>
 
   <!-- Working Sash Opening Zone (450-500 mm) -->
-  <rect x="288" y="316" width="12" height="92" fill="#edf7fa" fill-opacity="0.65" stroke="#0b5d7a" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <rect x="372" y="374" width="14" height="94" fill="#ecfeff" fill-opacity="0.7" stroke="#0b5d8a" stroke-width="1.4" stroke-dasharray="4,2"/>
 
   <!-- Dimension Arrow: 450-500 mm Working Sash Height -->
-  <line x1="256" y1="318" x2="256" y2="406" stroke="#4d6276" stroke-width="1.4" marker-start="url(#arrow-dim)" marker-end="url(#arrow-dim)"/>
-  <line x1="250" y1="316" x2="286" y2="316" stroke="#4d6276" stroke-width="1"/>
-  <line x1="250" y1="408" x2="286" y2="408" stroke="#4d6276" stroke-width="1"/>
-  <rect x="196" y="346" width="54" height="30" rx="2" fill="#ffffff" stroke="#c8d8e4"/>
-  <text x="223" y="359" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0c1d2c">450–500</text>
-  <text x="223" y="371" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" fill="#4d6276">mm SASH</text>
+  <line x1="340" y1="376" x2="340" y2="466" stroke="#475569" stroke-width="1.5" marker-start="url(#arrow-dim)" marker-end="url(#arrow-dim)"/>
+  <line x1="332" y1="374" x2="370" y2="374" stroke="#475569" stroke-width="1.2"/>
+  <line x1="332" y1="468" x2="370" y2="468" stroke="#475569" stroke-width="1.2"/>
+  <rect x="242" y="408" width="90" height="44" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="287" y="427" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0b1628">450–500</text>
+  <text x="287" y="444" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#475569">mm SASH</text>
 
   <!-- Zone 1: Aerodynamic Airfoil Sill + Under-Sill Flush Bypass -->
-  <path d="M 272 408 L 306 408 Q 318 408 318 416 L 272 416 Z" fill="#0b5d7a" stroke="#0c1d2c" stroke-width="1.5"/>
-  <!-- Under-sill sweep air arrow -->
-  <path d="M 244 422 L 326 422 Q 344 422 356 410" fill="none" stroke="#0b5d7a" stroke-width="1.6" marker-end="url(#arrow-intake)"/>
+  <path d="M 356 468 L 392 468 Q 406 468 406 478 L 356 478 Z" fill="#0b5d8a" stroke="#0b1628" stroke-width="1.5"/>
+  <path d="M 326 484 L 414 484 Q 434 484 446 470" fill="none" stroke="#0b5d8a" stroke-width="1.8" marker-end="url(#arrow-intake)"/>
 
-  <!-- Work Deck (Epoxy / Virgin PP-H Spill Lip Worktop) -->
-  <rect x="272" y="428" width="286" height="14" fill="#cbd8e2" stroke="#0c1d2c" stroke-width="2"/>
+  <!-- Work Deck (Virgin PP-H / Epoxy Spill Lip Worktop) -->
+  <rect x="356" y="490" width="310" height="16" fill="#cbd5e1" stroke="#0b1628" stroke-width="2"/>
+
   <!-- Base Cabinet (PP Chemical Storage Base) -->
-  <rect x="278" y="442" width="274" height="106" fill="#f6f9fb" stroke="#0c1d2c" stroke-width="2"/>
-  <line x1="415" y1="442" x2="415" y2="548" stroke="#93acc0" stroke-width="1.5"/>
-  <text x="415" y="492" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#293e52">PP-H ACID / SOLVENT BASE CABINET</text>
-  <text x="415" y="509" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#4d6276">Spill Bund + Dedicated Cabinet Vent Tap</text>
+  <rect x="362" y="506" width="298" height="124" fill="#f1f5f9" stroke="#0b1628" stroke-width="2"/>
+  <line x1="511" y1="506" x2="511" y2="630" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="511" y="562" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0f172a">PP-H ACID / SOLVENT BASE</text>
+  <text x="511" y="584" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#475569">Spill Bund + Dedicated Vent Tap</text>
 
   <!-- Internal Work Chamber & Chemical Flask Illustration -->
-  <rect x="300" y="208" width="186" height="220" fill="#ffffff" stroke="none"/>
-  <!-- Flask / Process Apparatus on Work Deck -->
-  <path d="M 384 374 L 392 374 L 392 388 L 408 418 L 368 418 L 384 388 Z" fill="#edf7fa" stroke="#0b5d7a" stroke-width="1.6"/>
-  <line x1="376" y1="406" x2="400" y2="406" stroke="#0f766e" stroke-width="1.5"/>
-  <!-- Rising Vapor Plume Lines -->
-  <path d="M 388 368 Q 396 350 420 342" fill="none" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="3,2" marker-end="url(#arrow-exhaust)"/>
-  <path d="M 388 368 Q 408 320 446 292" fill="none" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="3,2" marker-end="url(#arrow-exhaust)"/>
+  <rect x="386" y="262" width="204" height="228" fill="#ffffff" stroke="none"/>
+  <path d="M 474 432 L 484 432 L 484 448 L 502 480 L 456 480 L 474 448 Z" fill="#ecfeff" stroke="#0b5d8a" stroke-width="1.8"/>
+  <line x1="466" y1="466" x2="492" y2="466" stroke="#0f766e" stroke-width="1.6"/>
+  <path d="M 479 426 Q 488 406 516 396" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#arrow-exhaust)"/>
+  <path d="M 479 426 Q 502 374 544 344" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#arrow-exhaust)"/>
 
   <!-- Zone 3: Laminar Face Velocity Intake Arrows (0.30-0.50 m/s) -->
-  <line x1="210" y1="334" x2="346" y2="334" stroke="#0b5d7a" stroke-width="2.2" marker-end="url(#arrow-intake)"/>
-  <line x1="210" y1="364" x2="346" y2="364" stroke="#0b5d7a" stroke-width="2.2" marker-end="url(#arrow-intake)"/>
-  <line x1="210" y1="394" x2="346" y2="394" stroke="#0b5d7a" stroke-width="2.2" marker-end="url(#arrow-intake)"/>
+  <line x1="344" y1="392" x2="434" y2="392" stroke="#0b5d8a" stroke-width="2.4" marker-end="url(#arrow-intake)"/>
+  <line x1="344" y1="422" x2="434" y2="422" stroke="#0b5d8a" stroke-width="2.4" marker-end="url(#arrow-intake)"/>
+  <line x1="344" y1="452" x2="434" y2="452" stroke="#0b5d8a" stroke-width="2.4" marker-end="url(#arrow-intake)"/>
 
   <!-- Zone 4: 3-Slot Rear Baffle & Rear Exhaust Plenum -->
-  <rect x="492" y="208" width="66" height="220" fill="#ebf7f6" stroke="none"/>
-  <!-- Rear Baffle Panels leaving Upper, Middle, and Lower Slots -->
-  <rect x="486" y="230" width="8" height="70" fill="#293e52"/>
-  <rect x="486" y="318" width="8" height="72" fill="#293e52"/>
-  <!-- Slot Flow Arrows (Upper light vapors, Middle work zone, Lower heavy acid fumes) -->
-  <path d="M 458 220 L 516 220 Q 528 220 528 202" fill="none" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrow-exhaust)"/>
-  <path d="M 458 309 L 516 309 Q 528 309 528 278" fill="none" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrow-exhaust)"/>
-  <path d="M 458 408 L 516 408 Q 528 408 528 356" fill="none" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrow-exhaust)"/>
-  <line x1="528" y1="342" x2="528" y2="232" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-exhaust)"/>
-  <path d="M 528 204 Q 526 184 484 182" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-exhaust)"/>
+  <rect x="596" y="262" width="70" height="228" fill="#ebf7f6" stroke="none"/>
+  <rect x="588" y="284" width="10" height="72" fill="#1e293b"/>
+  <rect x="588" y="376" width="10" height="76" fill="#1e293b"/>
+  <path d="M 556 274 L 620 274 Q 634 274 634 256" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-exhaust)"/>
+  <path d="M 556 366 L 620 366 Q 634 366 634 332" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-exhaust)"/>
+  <path d="M 556 468 L 620 468 Q 634 468 634 416" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-exhaust)"/>
+  <line x1="634" y1="402" x2="634" y2="286" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrow-exhaust)"/>
+  <path d="M 634 258 Q 630 236 584 234" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrow-exhaust)"/>
 
   <!-- Chamber Label Pill -->
-  <rect x="330" y="236" width="136" height="32" rx="2" fill="#ffffff" fill-opacity="0.94" stroke="#c8d8e4"/>
-  <text x="398" y="250" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0c1d2c">PP-H / PVDF LINER</text>
-  <text x="398" y="262" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" fill="#4d6276">3-Slot Rear Baffle Capture</text>
+  <rect x="410" y="286" width="166" height="44" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1"/>
+  <text x="493" y="305" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0b1628">PP-H / PVDF LINER</text>
+  <text x="493" y="322" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#475569">3-Slot Rear Baffle</text>
 
-  <!-- Left Side Technical Zone Callouts -->
+  <!-- Left Side Technical Zone Callouts (Strictly confined to x=24..312 — Zero Collision) -->
   <g font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
     <!-- Zone 6 -->
-    <text x="26" y="84" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f766e">ZONE 6 — VAV VENTURI VALVE</text>
-    <text x="26" y="100" font-size="11" fill="#293e52">Pressure-independent cone valve (&lt;1 s response)</text>
-    <text x="26" y="114" font-size="11" fill="#293e52">Modulates exhaust on sash height (40–65% MUA savings)</text>
-    <line x1="256" y1="90" x2="442" y2="90" stroke="#93acc0" stroke-width="1" stroke-dasharray="3,2"/>
+    <rect x="24" y="76" width="292" height="84" rx="3" fill="#f0fdfa" stroke="#99f6e4"/>
+    <text x="36" y="98" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0f766e">ZONE 6 — VAV VENTURI VALVE</text>
+    <text x="36" y="119" font-size="12.5" fill="#1e293b">Pressure-independent cone (&lt;1 s)</text>
+    <text x="36" y="139" font-size="12.5" fill="#1e293b">Modulates flow (40–65% MUA saved)</text>
+    <line x1="316" y1="138" x2="490" y2="138" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
 
     <!-- Zone 5 -->
-    <text x="26" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0c1d2c">ZONE 5 — TOP EXHAUST COLLAR</text>
-    <text x="26" y="166" font-size="11" fill="#293e52">Tapered PP/FRP collar; branch velocity 8–12 m/s</text>
-    <text x="26" y="180" font-size="11" fill="#293e52">Low static loss (~60–110 Pa) minimizes fan noise</text>
-    <line x1="256" y1="158" x2="430" y2="158" stroke="#93acc0" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="26" y="192" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0b1628">ZONE 5 — TOP EXHAUST COLLAR</text>
+    <text x="26" y="212" font-size="12.5" fill="#334155">Tapered PP collar · 8–12 m/s duct</text>
+    <text x="26" y="231" font-size="12.5" fill="#334155">Low loss (60–110 Pa) cuts fan noise</text>
+    <line x1="312" y1="208" x2="478" y2="208" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
 
     <!-- Zone 2 -->
-    <text x="26" y="228" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0b5d7a">ZONE 2 — WORKING SASH STOP</text>
-    <text x="26" y="244" font-size="11" fill="#293e52">Mechanical stop at 450–500 mm (18–20 in)</text>
-    <text x="26" y="258" font-size="11" fill="#293e52">Sash sensor drives VAV valve &amp; audible alarm</text>
-    <line x1="256" y1="244" x2="286" y2="270" stroke="#93acc0" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="26" y="274" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0b5d8a">ZONE 2 — WORKING SASH STOP</text>
+    <text x="26" y="294" font-size="12.5" fill="#334155">Mechanical stop: 450–500 mm</text>
+    <text x="26" y="313" font-size="12.5" fill="#334155">Sash sensor drives VAV &amp; alarm</text>
+    <line x1="300" y1="296" x2="366" y2="322" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
 
     <!-- Zone 3 -->
-    <text x="26" y="294" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0b5d7a">ZONE 3 — LAMINAR FACE VELOCITY</text>
-    <text x="26" y="310" font-size="11" fill="#293e52">Target 0.30–0.50 m/s (60–100 FPM)</text>
-    <text x="26" y="324" font-size="11" fill="#293e52">ASHRAE 110 AM 0.05 / AI 0.10 ppm SF₆</text>
+    <text x="26" y="354" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0b5d8a">ZONE 3 — LAMINAR FACE PLANE</text>
+    <text x="26" y="374" font-size="12.5" fill="#334155">Target 0.30–0.50 m/s (60–100 FPM)</text>
+    <text x="26" y="393" font-size="12.5" fill="#334155">ASHRAE 110 AM 0.05 / AI 0.10 ppm</text>
 
     <!-- Zone 1 -->
-    <rect x="24" y="446" width="234" height="102" rx="3" fill="#edf7fa" stroke="#0b5d7a" stroke-width="1.4"/>
-    <text x="36" y="466" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0b5d7a">ZONE 1 — AIRFOIL SILL &amp; BYPASS</text>
-    <text x="36" y="484" font-size="10.5" fill="#0c1d2c">Contoured front airfoil eliminates</text>
-    <text x="36" y="499" font-size="10.5" fill="#0c1d2c">turbulent eddies at bench edge.</text>
-    <text x="36" y="516" font-size="10.5" font-weight="600" fill="#0b5d7a">Under-sill slot maintains laminar</text>
-    <text x="36" y="531" font-size="10.5" font-weight="600" fill="#0b5d7a">flush even when sash is closed.</text>
-    <line x1="258" y1="454" x2="278" y2="418" stroke="#0b5d7a" stroke-width="1.2" stroke-dasharray="3,2"/>
+    <rect x="24" y="492" width="296" height="138" rx="3" fill="#ecfeff" stroke="#0b5d8a" stroke-width="1.5"/>
+    <text x="38" y="516" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0b5d8a">ZONE 1 — AIRFOIL SILL &amp; BYPASS</text>
+    <text x="38" y="540" font-size="12.5" fill="#0f172a">Contoured front airfoil eliminates</text>
+    <text x="38" y="560" font-size="12.5" fill="#0f172a">turbulent eddies at bench edge.</text>
+    <text x="38" y="586" font-size="12.5" font-weight="600" fill="#0b5d8a">Under-sill slot sustains laminar</text>
+    <text x="38" y="606" font-size="12.5" font-weight="600" fill="#0b5d8a">flush even when sash is closed.</text>
+    <line x1="320" y1="510" x2="358" y2="478" stroke="#0b5d8a" stroke-width="1.4" stroke-dasharray="3,2"/>
   </g>
 
-  <!-- Right Side: Mandatory Laboratory Safety & Material Interlocks -->
-  <rect x="598" y="70" width="336" height="482" rx="3" fill="#f6f9fb" stroke="#c8d8e4" stroke-width="1.2"/>
-  <rect x="598" y="70" width="336" height="32" fill="#0c1d2c"/>
-  <text x="612" y="91" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">MANDATORY LAB SAFETY &amp; MATERIAL GATES</text>
+  <!-- Right Side: Mandatory Laboratory Safety & Material Interlocks (x=696..1096, w=400) -->
+  <rect x="696" y="74" width="400" height="558" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <rect x="696" y="74" width="400" height="36" fill="#0b1628"/>
+  <text x="712" y="97" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#f8fafc">MANDATORY LAB SAFETY &amp; MATERIAL GATES</text>
 
   <!-- Gate 1: Perchloric Acid -->
-  <rect x="612" y="114" width="308" height="84" rx="2" fill="#fef2f2" stroke="#f5bcbc"/>
-  <rect x="612" y="114" width="4" height="84" fill="#b91c1c"/>
-  <text x="626" y="133" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#b91c1c">1. PERCHLORIC ACID → DEDICATED WASH-DOWN</text>
-  <text x="626" y="150" font-family="system-ui, sans-serif" font-size="10.8" fill="#7f1d1d">Shock-sensitive perchlorate crystals form in ducts.</text>
-  <text x="626" y="165" font-family="system-ui, sans-serif" font-size="10.8" fill="#7f1d1d">Mandate dedicated water-wash hood/duct/fan, zero</text>
-  <text x="626" y="180" font-family="system-ui, sans-serif" font-size="10.8" fill="#7f1d1d">organic sealants; NEVER manifold with other hoods.</text>
+  <rect x="710" y="122" width="372" height="100" rx="3" fill="#fef2f2" stroke="#fca5a5"/>
+  <rect x="710" y="122" width="5" height="100" fill="#b91c1c"/>
+  <text x="726" y="144" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#b91c1c">1. PERCHLORIC ACID → DEDICATED WASH-DOWN</text>
+  <text x="726" y="166" font-family="system-ui, sans-serif" font-size="12.5" fill="#7f1d1d">Shock-sensitive perchlorate crystals form in ducts.</text>
+  <text x="726" y="185" font-family="system-ui, sans-serif" font-size="12.5" fill="#7f1d1d">Mandate dedicated wash-down hood/duct/fan, zero</text>
+  <text x="726" y="204" font-family="system-ui, sans-serif" font-size="12.5" fill="#7f1d1d">organic sealants; NEVER manifold with other hoods.</text>
 
   <!-- Gate 2: HF Digestion -->
-  <rect x="612" y="208" width="308" height="82" rx="2" fill="#fef2f2" stroke="#f5bcbc"/>
-  <rect x="612" y="208" width="4" height="82" fill="#b91c1c"/>
-  <text x="626" y="227" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#b91c1c">2. HF DIGESTION → BAN GLASS SASH &amp; FRP</text>
-  <text x="626" y="244" font-family="system-ui, sans-serif" font-size="10.8" fill="#7f1d1d">Hydrofluoric acid rapidly etches tempered glass</text>
-  <text x="626" y="259" font-family="system-ui, sans-serif" font-size="10.8" fill="#7f1d1d">sashes and fiberglass FRP. Specify polycarbonate/</text>
-  <text x="626" y="274" font-family="system-ui, sans-serif" font-size="10.8" fill="#7f1d1d">acrylic sash with Virgin PP-H or PVDF liner.</text>
+  <rect x="710" y="232" width="372" height="98" rx="3" fill="#fef2f2" stroke="#fca5a5"/>
+  <rect x="710" y="232" width="5" height="98" fill="#b91c1c"/>
+  <text x="726" y="254" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#b91c1c">2. HF DIGESTION → BAN GLASS SASH &amp; FRP</text>
+  <text x="726" y="276" font-family="system-ui, sans-serif" font-size="12.5" fill="#7f1d1d">Hydrofluoric acid rapidly etches tempered glass</text>
+  <text x="726" y="295" font-family="system-ui, sans-serif" font-size="12.5" fill="#7f1d1d">sashes and fiberglass FRP. Specify polycarbonate/</text>
+  <text x="726" y="314" font-family="system-ui, sans-serif" font-size="12.5" fill="#7f1d1d">acrylic sash with Virgin PP-H or PVDF liner.</text>
 
   <!-- Gate 3: Face Velocity Limits -->
-  <rect x="612" y="300" width="308" height="80" rx="2" fill="#fffbeb" stroke="#f3d28c"/>
-  <rect x="612" y="300" width="4" height="80" fill="#b45309"/>
-  <text x="626" y="319" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#b45309">3. VELOCITY BAND: 0.30–0.60 m/s HARD LIMITS</text>
-  <text x="626" y="336" font-family="system-ui, sans-serif" font-size="10.8" fill="#78350f">&lt;0.30 m/s (&lt;60 FPM): Cross-draft breach risk.</text>
-  <text x="626" y="351" font-family="system-ui, sans-serif" font-size="10.8" fill="#78350f">&gt;0.60 m/s (&gt;120 FPM): Operator chest wake</text>
-  <text x="626" y="366" font-family="system-ui, sans-serif" font-size="10.8" fill="#78350f">turbulence rollback + severe HVAC energy waste.</text>
+  <rect x="710" y="340" width="372" height="96" rx="3" fill="#fffbeb" stroke="#fcd34d"/>
+  <rect x="710" y="340" width="5" height="96" fill="#b45309"/>
+  <text x="726" y="362" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#92400e">3. VELOCITY BAND: 0.30–0.60 m/s LIMITS</text>
+  <text x="726" y="384" font-family="system-ui, sans-serif" font-size="12.5" fill="#78350f">&lt;0.30 m/s (&lt;60 FPM): Cross-draft breach risk.</text>
+  <text x="726" y="403" font-family="system-ui, sans-serif" font-size="12.5" fill="#78350f">&gt;0.60 m/s (&gt;120 FPM): Operator chest wake</text>
+  <text x="726" y="422" font-family="system-ui, sans-serif" font-size="12.5" fill="#78350f">turbulence rollback + severe HVAC MUA waste.</text>
 
   <!-- Gate 4: Flammable Solvents -->
-  <rect x="612" y="390" width="308" height="68" rx="2" fill="#edf7fa" stroke="#a8d4e3"/>
-  <rect x="612" y="390" width="4" height="68" fill="#0b5d7a"/>
-  <text x="626" y="409" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0b5d7a">4. FLAMMABLE SOLVENTS (NFPA 45)</text>
-  <text x="626" y="426" font-family="system-ui, sans-serif" font-size="10.8" fill="#0c1d2c">Specify Class I Div 1/2 electrical, spark-resistant</text>
-  <text x="626" y="441" font-family="system-ui, sans-serif" font-size="10.8" fill="#0c1d2c">blower, and grounded PPs-el static-dissipative duct.</text>
+  <rect x="710" y="446" width="372" height="78" rx="3" fill="#ecfeff" stroke="#67e8f9"/>
+  <rect x="710" y="446" width="5" height="78" fill="#0b5d8a"/>
+  <text x="726" y="468" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0b5d8a">4. FLAMMABLE SOLVENTS (NFPA 45 / ATEX)</text>
+  <text x="726" y="490" font-family="system-ui, sans-serif" font-size="12.5" fill="#0f172a">Class I Div 1/2 electrical, spark-resistant blower,</text>
+  <text x="726" y="509" font-family="system-ui, sans-serif" font-size="12.5" fill="#0f172a">and grounded PPs-el static-dissipative ductwork.</text>
 
-  <!-- Compact Stream Legend -->
-  <rect x="612" y="468" width="308" height="72" rx="2" fill="#ffffff" stroke="#c8d8e4"/>
-  <line x1="624" y1="488" x2="656" y2="488" stroke="#0b5d7a" stroke-width="2.2" marker-end="url(#arrow-intake)"/>
-  <text x="666" y="492" font-family="system-ui, sans-serif" font-size="10.5" fill="#293e52">Room Air Intake (Laminar Face Plane)</text>
+  <!-- Stream Legend -->
+  <rect x="710" y="534" width="372" height="86" rx="3" fill="#ffffff" stroke="#cbd5e1"/>
+  <line x1="726" y1="556" x2="762" y2="556" stroke="#0b5d8a" stroke-width="2.4" marker-end="url(#arrow-intake)"/>
+  <text x="774" y="561" font-family="system-ui, sans-serif" font-size="12.5" fill="#1e293b">Room Air Intake (Laminar Face Plane)</text>
 
-  <line x1="624" y1="510" x2="656" y2="510" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrow-exhaust)"/>
-  <text x="666" y="514" font-family="system-ui, sans-serif" font-size="10.5" fill="#293e52">Captured Vapor Stream via 3-Slot Baffle</text>
+  <line x1="726" y1="581" x2="762" y2="581" stroke="#0f766e" stroke-width="2.4" marker-end="url(#arrow-exhaust)"/>
+  <text x="774" y="586" font-family="system-ui, sans-serif" font-size="12.5" fill="#1e293b">Captured Vapor Stream via 3-Slot Baffle</text>
 
-  <line x1="624" y1="530" x2="656" y2="530" stroke="#b45309" stroke-width="1.6" stroke-dasharray="4,2"/>
-  <text x="666" y="534" font-family="system-ui, sans-serif" font-size="10.5" fill="#293e52">Sash Position Feedback → VAV Actuator</text>
+  <line x1="726" y1="606" x2="762" y2="606" stroke="#b45309" stroke-width="1.8" stroke-dasharray="4,2"/>
+  <text x="774" y="611" font-family="system-ui, sans-serif" font-size="12.5" fill="#1e293b">Sash Position Feedback → VAV Actuator</text>
 </svg>

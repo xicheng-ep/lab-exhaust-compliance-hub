@@ -1,67 +1,45 @@
-<section class="registry-hero" aria-labelledby="home-hero-title">
+<section class="cinema-hero" aria-labelledby="home-hero-title">
   <div class="container">
-    <div class="hero-grid">
-      <div>
-        <span class="section-kicker">{{HERO_EYEBROW}}</span>
+    <div class="hero-split-grid">
+      <div class="hero-split-copy">
+        <span class="hero-kicker">{{HERO_EYEBROW}}</span>
         <h1 id="home-hero-title">{{HERO_TITLE}}</h1>
-        <p class="section-lead">{{HERO_SUBTITLE}}</p>
 
-        <section class="geo-answer-box" aria-label="Direct laboratory ventilation engineering summary">
-          <div class="geo-answer-label">
-            <span>Direct Laboratory Engineering Summary</span>
-            <span class="badge badge-info">ASHRAE 110 &middot; EN 14175 Ready</span>
-          </div>
-          <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
-        </section>
+        <div class="hero-glass-summary" aria-label="Direct laboratory ventilation engineering summary">
+          <p>{{DIRECT_ANSWER_TEXT}}</p>
+        </div>
 
         <div class="hero-cta-row">
-          <a class="btn btn-primary" href="{{BASE_PATH}}/standards/#geo-compliance-screener">Open Lab Exhaust &amp; VAV Screener</a>
-          <a class="btn" href="#engineering-guides">Browse Lab Engineering Guides</a>
-          <a class="btn btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View as Markdown (.md)</a>
+          <a class="btn btn-hero-primary" href="{{BASE_PATH}}/standards/#geo-compliance-screener">Open VAV Screener &rarr;</a>
+          <a class="btn btn-dark-ghost" href="{{BASE_PATH}}/standards/">Browse Lab Standards</a>
         </div>
       </div>
 
-      <aside class="hero-metrics" aria-label="Laboratory standards registry quantitative coverage">
-        <div class="stats-summary-slot">
-          {{STATS_SUMMARY_HTML}}
-        </div>
-
-        <div class="callout callout-warn" style="margin-top:1rem;margin-bottom:0;">
-          <span class="callout-title">Core Laboratory Airflow &amp; Safety Gates</span>
-          <ul style="margin:0;padding-left:1.15rem;font-size:0.86rem;">
-            <li><strong>Face Velocity:</strong> Maintain <code>0.30–0.50 m/s</code> (<code>60–100 FPM</code>) at <code>450–500 mm</code> working sash stop; <code>&lt;0.30 m/s</code> risks cross-draft escape and <code>&gt;0.60 m/s</code> triggers operator eddy rollback.</li>
-            <li><strong>Perchloric &amp; HF:</strong> Perchloric acid requires a dedicated wash-down hood/duct/fan (never manifolded); HF bans glass sashes and fiberglass FRP (use polycarbonate sash + PP-H/PVDF liner).</li>
-            <li><strong>Room Cascade:</strong> Maintain <code>0 Pa</code> corridor &rarr; <code>-5 Pa</code> ante-room &rarr; <code>-15 Pa</code> chemical lab with <code>&lt;1 s</code> VAV Venturi volumetric tracking offset.</li>
-          </ul>
-        </div>
-      </aside>
+      <figure class="hero-proof-card">
+        <img src="{{BASE_PATH}}/assets/media/scrubber-sight-glass-qa-assembly.webp" alt="Precision bolting and gasket quality inspection of corrosion-resistant polypropylene laboratory exhaust enclosure and inspection port at XICHENG EP manufacturing facility" width="1920" height="1440" decoding="async">
+        <div class="cinema-scrim" aria-hidden="true"></div>
+        <span class="cinema-tag">ASHRAE 110 &middot; EN 14175</span>
+        <figcaption class="cinema-overlay">
+          <strong class="cinema-title">Corrosion-Resistant PP-H / PVDF Lab Exhaust Enclosures</strong>
+          <p class="cinema-desc">0.30&ndash;0.50 m/s laminar containment &middot; 450&ndash;500 mm sash stop &middot; DVS 2207 welded QA</p>
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<div class="container" style="padding-top:1.25rem;">
-  <div class="doc-utility-bar no-print" aria-label="Document citation and machine-readable controls">
-    <div class="citation-toolbar" role="group" aria-label="Copy citation format">
-      <span class="toolbar-label">Cite Registry:</span>
-      <button type="button" class="btn btn-sm" data-copy-citation="apa">APA</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="ieee">IEEE</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="bibtex">BibTeX</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="markdown">Markdown</button>
-    </div>
-    <div class="md-twin-group">
-      <a class="btn btn-sm btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View as Markdown for AI Agents</a>
-      <button type="button" class="btn btn-sm" data-print-page>Print A4 PDF</button>
-      <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
-    </div>
+<section class="hero-kpi-band" aria-label="Laboratory standards registry quantitative coverage">
+  <div class="container">
+    {{STATS_SUMMARY_HTML}}
   </div>
-</div>
+</section>
 
 <section class="section" aria-labelledby="home-screener-heading">
   <div class="container">
     <section id="geo-compliance-screener" class="screener-section" data-screener-mode="compact" aria-labelledby="home-screener-heading">
       <div class="screener-topbar">
         <div>
-          <span class="section-kicker">Interactive Zero-Backend Tool</span>
+          <span class="section-kicker">Interactive Laboratory HVAC Tool</span>
           <h2 id="home-screener-heading">ASHRAE 110 / EN 14175 Fume Hood &amp; VAV Airflow Quick Screener</h2>
         </div>
         <a class="btn btn-sm btn-primary" href="{{BASE_PATH}}/standards/#geo-compliance-screener">Open Full Workbench &rarr;</a>
@@ -71,7 +49,7 @@
 
       <div class="screener-fallback-wrap" data-screener-fallback>
         <div class="section-header" style="margin-bottom:0.75rem;">
-          <h3 style="margin:0;">Seven-Standard Laboratory Ventilation Reference Matrix (Static HTML Fallback)</h3>
+          <h3 style="margin:0;">Seven-Standard Laboratory Ventilation Reference Matrix</h3>
           <a class="mono" style="font-size:0.8rem;" href="{{BASE_PATH}}/standards/">Full 7-Standard Limits &amp; Authority Sources &rarr;</a>
         </div>
         <p class="table-swipe-hint" aria-hidden="true">&larr; Swipe horizontally to inspect face velocity, containment &amp; ACH criteria &rarr;</p>
@@ -87,12 +65,12 @@
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="section-kicker">Technical Reference Articles</span>
+        <span class="section-kicker">Technical Reference Library</span>
         <h2 id="guides-heading">Laboratory Exhaust, VAV &amp; Fume Hood Engineering Guides</h2>
       </div>
-      <a class="btn btn-sm" href="{{BASE_PATH}}/faq/">Lab FAQ &amp; Glossary &rarr;</a>
+      <a class="btn btn-sm" href="{{BASE_PATH}}/faq/">Browse All 18 FAQs &rarr;</a>
     </div>
-    <div class="card-grid">
+    <div class="card-grid card-grid-3">
       {{ARTICLES_GRID_HTML}}
     </div>
   </div>
@@ -111,7 +89,7 @@
     <div class="table-filter-bar no-print">
       <label for="filter-home-benchmarks" class="sr-only">Filter laboratory exhaust benchmark scenarios</label>
       <input id="filter-home-benchmarks" type="search" class="table-search-input" data-table-filter="benchmarks-table" placeholder="Filter by facility (pharma, semiconductor, university), ASHRAE 110, EN 14175, VAV, HF..." autocomplete="off">
-      <span class="mono" style="font-size:0.785rem;color:var(--ink-muted);" data-table-count="benchmarks-table">Laboratory Scenarios</span>
+      <span class="mono" style="font-size:0.785rem;color:var(--ink-muted);" data-table-count="benchmarks-table">12 Laboratory Scenarios</span>
     </div>
 
     <p class="table-swipe-hint" aria-hidden="true">&larr; Swipe horizontally to inspect hood width, VAV savings, room Pa &amp; liner material &rarr;</p>
@@ -125,64 +103,64 @@
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="section-kicker">Machine-Readable Semantic SVGs</span>
+        <span class="section-kicker">Engineering Airflow Diagrams</span>
         <h2 id="schematics-heading">Fume Hood Aerodynamics &amp; Negative-Pressure Cascade Schematics</h2>
       </div>
       <a class="btn btn-sm" href="{{BASE_PATH}}/methodology/">Airflow &amp; VAV Methodology &rarr;</a>
     </div>
 
-    <div class="card-grid-2">
-      <figure class="figure-diagram">
+    <div class="diagram-stack">
+      <figure class="figure-diagram figure-editorial">
         <div class="figure-header">
           <span>FIG 1. PP/FRP Fume Hood Airflow Zones &amp; VAV Venturi Valve</span>
           <a href="{{DIAGRAM_HOOD_URL}}">Open Full SVG &rarr;</a>
         </div>
         <div class="figure-canvas">
-          <img src="{{DIAGRAM_HOOD_URL}}" alt="Cross-section schematic of a PP/FRP laboratory fume hood showing aerodynamic airfoil sill, 450 to 500 mm working sash stop, 0.30 to 0.50 m/s laminar face velocity plane, 3-slot rear baffle, top exhaust collar, fast-response VAV Venturi valve, and perchloric acid/HF/flammable solvent safety interlocks" loading="lazy" width="960" height="580">
+          <img src="{{DIAGRAM_HOOD_URL}}" alt="Cross-section schematic of a PP/FRP laboratory fume hood showing aerodynamic airfoil sill, 450 to 500 mm working sash stop, 0.30 to 0.50 m/s laminar face velocity plane, 3-slot rear baffle, top exhaust collar, fast-response VAV Venturi valve, and perchloric acid/HF/flammable solvent safety interlocks" width="1120" height="660" decoding="async">
         </div>
         <figcaption class="figure-caption">
-          Six functional fume hood airflow zones combining contoured airfoil sweep, <code>450–500 mm</code> working sash stop,
-          <code>0.30–0.50 m/s</code> laminar capture, 3-slot rear baffle extraction, and <code>&lt;1 s</code> VAV Venturi modulation.
+          Six functional fume hood airflow zones combining contoured airfoil sweep, <code>450&ndash;500 mm</code> working sash stop,
+          <code>0.30&ndash;0.50 m/s</code> laminar capture, 3-slot rear baffle extraction, and <code>&lt;1 s</code> VAV Venturi modulation.
         </figcaption>
       </figure>
 
-      <figure class="figure-diagram">
+      <figure class="figure-diagram figure-editorial">
         <div class="figure-header">
           <span>FIG 2. Laboratory Negative-Pressure Cascade (0 &rarr; -5 &rarr; -15 Pa)</span>
           <a href="{{DIAGRAM_CASCADE_URL}}">Open Full SVG &rarr;</a>
         </div>
         <div class="figure-canvas">
-          <img src="{{DIAGRAM_CASCADE_URL}}" alt="Three-zone laboratory negative-pressure containment cascade stepping from 0 Pa public corridor to -5 Pa buffer ante-room and -15 Pa acid wet laboratory with supply and exhaust VAV Venturi volumetric offset tracking and rooftop scrubber interface boundary" loading="lazy" width="960" height="540">
+          <img src="{{DIAGRAM_CASCADE_URL}}" alt="Three-zone laboratory negative-pressure containment cascade stepping from 0 Pa public corridor to -5 Pa buffer ante-room and -15 Pa acid wet laboratory with supply and exhaust VAV Venturi volumetric offset tracking and rooftop scrubber interface boundary" width="1120" height="620" decoding="async">
         </div>
         <figcaption class="figure-caption">
           Directional inward containment cascade (<code>0 Pa &rarr; -5 Pa &rarr; -15 Pa</code>) driven by volumetric tracking offset
-          (<code>Q_exhaust &minus; Q_supply = Q_offset</code>), explicitly demarcating indoor laboratory ventilation from rooftop wet scrubber abatement.
+          (<code>Q_exhaust &minus; Q_supply = Q_offset</code>), clearly separating indoor laboratory ventilation from rooftop wet scrubber abatement.
         </figcaption>
       </figure>
     </div>
   </div>
 </section>
 
-<section id="manufacturing-evidence" class="section" aria-labelledby="home-provenance-heading">
+<section id="manufacturing-evidence" class="section cinema-band" aria-labelledby="home-provenance-heading">
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="section-kicker">Verified Publisher Provenance</span>
-        <h2 id="home-provenance-heading">Direct OEM Thermoplastic Fabrication &amp; QA Evidence</h2>
+        <span class="section-kicker section-kicker-light">Verified Publisher Provenance</span>
+        <h2 id="home-provenance-heading">Direct OEM Thermoplastic Fabrication &amp; Factory QA Evidence</h2>
       </div>
-      <a class="btn btn-sm" href="{{BASE_PATH}}/methodology/#manufacturing-footprint">Full Footprint &amp; 6-Photo Gallery &rarr;</a>
+      <a class="btn btn-dark-ghost btn-sm" href="{{BASE_PATH}}/methodology/#manufacturing-footprint">Full Footprint &amp; 6-Photo Gallery &rarr;</a>
     </div>
-    <p class="section-lead">
+    <p class="section-lead section-lead-light">
       Laboratory ventilation benchmarks in this registry are backed by direct in-house PP-H / PVDF sheet fabrication,
       DVS 2207 extrusion welding, aerodynamic assembly QA, and factory testing across 4 major China production bases,
       30+ domestic subsidiary factories, and 2 Vietnam overseas branches (Bac Giang &amp; Ho Chi Minh City).
     </p>
 
-    <div class="media-gallery-slot media-gallery-preview">
+    <div class="media-gallery-slot">
       {{HOME_MEDIA_PREVIEW_HTML}}
     </div>
 
-    <div class="footprint-slot footprint-compact">
+    <div class="footprint-slot footprint-compact footprint-dark">
       {{MANUFACTURING_FOOTPRINT_HTML}}
     </div>
   </div>
@@ -196,7 +174,7 @@
         <h2 id="companion-heading">Companion Calculation &amp; Chemical Resistance Libraries</h2>
       </div>
     </div>
-    <div class="card-grid-2">
+    <div class="card-grid card-grid-3">
       {{COMPANION_TOOLS_CARDS_HTML}}
     </div>
   </div>
@@ -204,15 +182,29 @@
 
 <section id="machine-readable-api" class="section" aria-labelledby="api-heading">
   <div class="container">
-    <div class="section-header">
-      <div>
-        <span class="section-kicker">Static Agent &amp; RAG Endpoints</span>
-        <h2 id="api-heading">Machine-Readable Lab Data Files &amp; Markdown Twins</h2>
+    <details class="machine-drawer">
+      <summary class="machine-drawer-summary" id="api-heading">
+        <span class="machine-drawer-title">
+          <span class="section-kicker" style="margin-bottom:0;">Open Data &amp; Crawler Index</span>
+          <strong>Machine-Readable Lab Datasets, JSON APIs &amp; Markdown Exports (13 Endpoints)</strong>
+        </span>
+        <span class="machine-drawer-caret" aria-hidden="true">Expand &#9662;</span>
+      </summary>
+      <div class="machine-drawer-body">
+        <div class="machine-drawer-actions">
+          <a class="btn btn-sm btn-teal" href="{{BASE_PATH}}/llms.txt">Open llms.txt</a>
+          <a class="btn btn-sm" href="{{BASE_PATH}}/llms-full.txt">Open llms-full.txt</a>
+          <a class="btn btn-sm" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Page Markdown (.md)</a>
+          <button type="button" class="btn btn-sm" data-copy-citation="apa">Copy APA Citation</button>
+          <button type="button" class="btn btn-sm" data-copy-citation="bibtex">Copy BibTeX</button>
+          <button type="button" class="btn btn-sm" data-print-page>Print A4 PDF</button>
+          <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
+        </div>
+        <p class="table-swipe-hint" aria-hidden="true">&larr; Swipe horizontally to inspect endpoint paths &amp; formats &rarr;</p>
+        <div class="spec-table-wrap" tabindex="0" role="region" aria-label="Static machine-readable laboratory compliance API endpoints">
+          {{API_ENDPOINTS_TABLE_HTML}}
+        </div>
       </div>
-      <a class="btn btn-sm btn-teal" href="{{BASE_PATH}}/llms-full.txt">Read llms-full.txt</a>
-    </div>
-    <div class="spec-table-wrap" tabindex="0" role="region" aria-label="Static machine-readable laboratory compliance API endpoints">
-      {{API_ENDPOINTS_TABLE_HTML}}
-    </div>
+    </details>
   </div>
 </section>

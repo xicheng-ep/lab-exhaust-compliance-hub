@@ -604,28 +604,28 @@ function buildCompanionToolsListHtml(config) {
 }
 
 function buildCompanionToolsCardsHtml(config) {
-  return `<div class="cards-grid">${(config.companionTools || [])
+  return (config.companionTools || [])
     .map(
-      (t) => `<article class="card">
-  <div class="card-meta"><span class="badge badge-neutral">${escapeHtml(t.role)}</span></div>
-  <h3><a href="${escapeHtml(t.url)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.name)}</a></h3>
-  <p>${escapeHtml(t.description)}</p>
-  <p class="muted small">${escapeHtml(t.scopeNote || '')}</p>
+      (t) => `<article class="card card-is-linked tool-card">
+  <div class="card-meta"><span class="badge badge-info">${escapeHtml(t.role)}</span></div>
+  <h3 class="card-title"><a class="card-stretched-link" href="${escapeHtml(t.url)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.name)}</a></h3>
+  <p class="card-excerpt">${escapeHtml(t.description)}</p>
+  ${t.scopeNote ? `<p class="tool-scope-note">${escapeHtml(t.scopeNote)}</p>` : ''}
 </article>`
     )
-    .join('\n')}</div>`;
+    .join('\n');
 }
 
 function buildStatsSummaryHtml(content) {
   const cards = [
-    { value: `${content.standardsData.standards.length}`, label: 'Core Lab Standards (ASHRAE / EN / SEFA / NFPA)' },
+    { value: `${content.standardsData.standards.length}`, label: 'Core Lab Standards (ASHRAE · EN · SEFA · NFPA)' },
     { value: '0.30–0.50 m/s', label: 'Target Face Velocity (60–100 FPM @ 450–500 mm)' },
     { value: `${content.benchmarksData.benchmarks.length}`, label: 'Verified Lab Exhaust & VAV Benchmarks' },
-    { value: `${content.faqsData.faqs.length}`, label: 'Technical FAQs + 20 HVAC Glossary Terms' },
+    { value: `${content.faqsData.faqs.length} + 20`, label: 'Technical FAQs & Lab HVAC Glossary Terms' },
   ];
-  return `<div class="stats-grid">${cards
+  return `<div class="kpi-strip">${cards
     .map(
-      (c) => `<div class="stat-card"><strong class="stat-value">${escapeHtml(c.value)}</strong><span class="stat-label">${escapeHtml(c.label)}</span></div>`
+      (c) => `<div class="kpi-cell"><span class="kpi-value">${escapeHtml(c.value)}</span><span class="kpi-label">${escapeHtml(c.label)}</span></div>`
     )
     .join('')}</div>`;
 }
@@ -664,29 +664,29 @@ ${rows || '<tr><td colspan="7">No standard records loaded.</td></tr>'}
 }
 
 function buildStandardsDetailCardsHtml(standardsData) {
-  return `<div class="cards-grid">${standardsData.standards
+  return standardsData.standards
     .map((s) => {
       const srcLink = s.sourceUrl
         ? `<a href="${escapeHtml(s.sourceUrl)}" rel="noopener noreferrer" target="_blank">${escapeHtml(s.sourceTitle || s.code)}</a>`
         : escapeHtml(s.sourceTitle || s.code);
-      return `<article class="card" id="std-${escapeHtml(slugify(s.code))}">
-  <div class="card-meta"><span class="badge">${escapeHtml(s.code)}</span> <span class="badge badge-neutral">${escapeHtml(s.regionScope)}</span></div>
-  <h3>${escapeHtml(s.name)}</h3>
-  <p>${escapeHtml(s.scope)}</p>
+      return `<article class="card standard-card" id="std-${escapeHtml(slugify(s.code))}">
+  <div class="card-meta"><span class="badge badge-info">${escapeHtml(s.code)}</span> <span class="badge badge-neutral">${escapeHtml(s.regionScope)}</span></div>
+  <h3 class="card-title">${escapeHtml(s.name)}</h3>
+  <p class="card-excerpt">${escapeHtml(s.scope)}</p>
   <dl class="geo-meta-dl">
-    <dt>Issuing Body</dt><dd>${escapeHtml(s.issuingBody)}</dd>
-    <dt>Face Velocity</dt><dd>${escapeHtml(s.faceVelocityMs)} (${escapeHtml(s.faceVelocityFpm)})</dd>
-    <dt>Design Sash</dt><dd>${escapeHtml(s.sashOpeningMm)}</dd>
-    <dt>Containment Test</dt><dd>${escapeHtml(s.containmentMetric)}</dd>
-    <dt>Exhaust / ACH</dt><dd>${escapeHtml(s.minExhaustAch)}</dd>
-    <dt>Noise &amp; Static Pressure</dt><dd>${escapeHtml(s.noisePressureNote)}</dd>
-    <dt>Special Hazards</dt><dd>${escapeHtml(s.specialHazardRules)}</dd>
-    <dt>Official Reference</dt><dd>${srcLink}</dd>
+    <div><dt>Issuing Body</dt><dd>${escapeHtml(s.issuingBody)}</dd></div>
+    <div><dt>Face Velocity</dt><dd>${escapeHtml(s.faceVelocityMs)} · ${escapeHtml(s.faceVelocityFpm)}</dd></div>
+    <div><dt>Design Sash</dt><dd>${escapeHtml(s.sashOpeningMm)}</dd></div>
+    <div><dt>Containment Test</dt><dd>${escapeHtml(s.containmentMetric)}</dd></div>
+    <div><dt>Exhaust / ACH</dt><dd>${escapeHtml(s.minExhaustAch)}</dd></div>
+    <div><dt>Noise &amp; Static Pressure</dt><dd>${escapeHtml(s.noisePressureNote)}</dd></div>
+    <div><dt>Special Hazards</dt><dd>${escapeHtml(s.specialHazardRules)}</dd></div>
+    <div><dt>Official Reference</dt><dd>${srcLink}</dd></div>
   </dl>
-  ${s.permitCaveat ? `<p class="muted small"><strong>Engineering Caveat:</strong> ${escapeHtml(s.permitCaveat)}</p>` : ''}
+  ${s.permitCaveat ? `<p class="standard-permit-note"><strong>Engineering Caveat:</strong> ${escapeHtml(s.permitCaveat)}</p>` : ''}
 </article>`;
     })
-    .join('\n')}</div>`;
+    .join('\n');
 }
 
 function buildBenchmarksTableHtml(benchmarksData) {
@@ -748,19 +748,28 @@ ${rows || '<tr><td colspan="11">No benchmark scenarios loaded.</td></tr>'}
 }
 
 function buildArticlesGridHtml(articles, urlHelpers) {
-  return `<div class="cards-grid">${articles
-    .map(
-      (a) => `<article class="article-card card">
-  <div class="card-meta"><span class="badge">${escapeHtml(a.category)}</span> <span class="muted small">${escapeHtml(a.readingTime)}</span></div>
-  <h3><a href="${escapeHtml(urlHelpers.rel(`/articles/${a.slug}/`))}">${escapeHtml(a.title)}</a></h3>
-  <p>${escapeHtml(a.directAnswer || a.description)}</p>
+  const articleCards = articles.map(
+    (a) => `<article class="article-card card card-is-linked">
+  <div class="card-meta"><span class="badge badge-info">${escapeHtml(a.category)}</span> <span class="muted small">${escapeHtml(a.readingTime)}</span></div>
+  <h3 class="card-title"><a class="card-stretched-link" href="${escapeHtml(urlHelpers.rel(`/articles/${a.slug}/`))}">${escapeHtml(a.title)}</a></h3>
+  <p class="card-excerpt">${escapeHtml(a.directAnswer || a.description)}</p>
   <div class="card-footer">
-    <a class="text-link" href="${escapeHtml(urlHelpers.rel(`/articles/${a.slug}/`))}">Read Engineering Guide →</a>
-    <a class="muted small" href="${escapeHtml(urlHelpers.rel(`/md/${a.slug}.md`))}">Markdown</a>
+    <span class="card-cta-label">Read Engineering Guide &rarr;</span>
   </div>
 </article>`
-    )
-    .join('\n')}</div>`;
+  );
+
+  // 6th symmetrical companion card completing the 3x2 full-width desktop grid
+  const companionCard = `<article class="article-card card card-is-linked card-companion-accent">
+  <div class="card-meta"><span class="badge badge-ok">Q&amp;A &amp; GLOSSARY</span> <span class="muted small">18 FAQs &middot; 20 Terms</span></div>
+  <h3 class="card-title"><a class="card-stretched-link" href="${escapeHtml(urlHelpers.rel('/faq/'))}">Technical FAQ &amp; Lab HVAC Glossary</a></h3>
+  <p class="card-excerpt">Direct-answer engineering lookup covering ASHRAE 110 SF6 containment, VAV Venturi valve payback, perchloric acid wash-down rules, HF polycarbonate sashes, and 20 standardized laboratory ventilation definitions.</p>
+  <div class="card-footer">
+    <span class="card-cta-label">Technical FAQ &amp; Lab HVAC Glossary &rarr;</span>
+  </div>
+</article>`;
+
+  return [...articleCards, companionCard].join('\n');
 }
 
 function buildFaqCategoriesHtml(faqsData) {
@@ -874,21 +883,23 @@ function buildManufacturingFootprintHtml(config) {
 function buildMediaGalleryHtml(config, urlHelpers, { previewOnly = false } = {}) {
   const allMedia = Array.isArray(config.verifiedMedia) ? config.verifiedMedia : [];
   const items = previewOnly ? allMedia.filter((m) => m.featuredOnHome).slice(0, 3) : allMedia;
-  const gridClass = previewOnly ? 'media-gallery-grid media-gallery-preview' : 'media-gallery-grid';
+  const gridClass = previewOnly
+    ? 'media-gallery-grid cinema-grid cinema-grid-3'
+    : 'media-gallery-grid cinema-grid cinema-grid-6 cinema-swipe-mobile';
+  const imgLoading = previewOnly ? '' : ' loading="lazy"';
 
   return `<div class="${gridClass}">${items
     .map(
-      (m) => `<figure class="media-card" id="${escapeHtml(m.id)}">
-  <div class="media-thumb">
-    <img src="${escapeHtml(urlHelpers.rel(`/assets/media/${m.filename}`))}" alt="${escapeHtml(m.alt)}" width="${escapeHtml(m.width)}" height="${escapeHtml(m.height)}" loading="lazy" decoding="async">
+      (m, idx) => `<figure class="cinema-card" id="${escapeHtml(m.id)}">
+  <div class="cinema-thumb">
+    <img src="${escapeHtml(urlHelpers.rel(`/assets/media/${m.filename}`))}" alt="${escapeHtml(m.alt)}" width="${escapeHtml(m.width)}" height="${escapeHtml(m.height)}"${imgLoading} decoding="async">
+    <div class="cinema-scrim" aria-hidden="true"></div>
+    <span class="cinema-tag">0${idx + 1} &middot; ${escapeHtml(m.categoryLabel || m.category)}</span>
+    <figcaption class="cinema-overlay">
+      <strong class="cinema-title">${escapeHtml(m.title)}</strong>
+      <p class="cinema-desc">${escapeHtml(m.caption)}</p>
+    </figcaption>
   </div>
-  <figcaption class="media-caption">
-    <div class="media-caption-head">
-      <span class="badge badge-neutral">${escapeHtml(m.categoryLabel || m.category)}</span>
-      <strong class="media-title">${escapeHtml(m.title)}</strong>
-    </div>
-    <p class="media-desc">${escapeHtml(m.caption)}</p>
-  </figcaption>
 </figure>`
     )
     .join('\n')}</div>`;
@@ -1628,8 +1639,8 @@ async function main() {
       SITE_NAME: escapeHtml(config.site.name),
       SITE_SHORT_NAME: escapeHtml(config.site.shortName),
       SITE_TAGLINE: escapeHtml(config.site.tagline),
-      ACCENT_COLOR: config.site.theme?.accentColor || '#0b5c7a',
-      ACCENT_SECONDARY: config.site.theme?.accentSecondary || '#b45309',
+      ACCENT_COLOR: config.site.theme?.accentColor || '#0b5d8a',
+      ACCENT_SECONDARY: config.site.theme?.accentSecondary || '#06b6d4',
       OG_TYPE: page.ogType || 'website',
       OG_IMAGE_URL: urlHelpers.abs(config.seo?.ogImage || '/assets/media/manufacturing-base-aerial.webp'),
       JSON_LD_SCRIPTS: `<script type="application/ld+json">\n${safeJsonScript({ '@context': 'https://schema.org', '@graph': page.graph })}\n</script>`,
@@ -1808,9 +1819,7 @@ async function main() {
       : '';
 
     const takeawaysHtml = article.keyTakeaways.length
-      ? `<div class="callout-info"><h3>Key Engineering Takeaways</h3><ul>${article.keyTakeaways
-          .map((k) => `<li>${escapeHtml(k)}</li>`)
-          .join('')}</ul></div>`
+      ? `<ul>${article.keyTakeaways.map((k) => `<li>${escapeHtml(k)}</li>`).join('')}</ul>`
       : '';
 
     const badgesHtml = article.standardsCited
@@ -1818,16 +1827,17 @@ async function main() {
       .join(' ');
 
     const relatedDiagramHtml = article.relatedDiagram
-      ? `<figure class="article-diagram"><img src="${escapeHtml(urlHelpers.rel(article.relatedDiagram))}" alt="${escapeHtml(article.relatedDiagramCaption || article.title)}" loading="lazy" decoding="async"><figcaption>${escapeHtml(article.relatedDiagramCaption || article.title)}</figcaption></figure>`
+      ? `<figure class="figure-diagram figure-editorial"><div class="figure-header"><span>Engineering Schematic</span><a href="${escapeHtml(urlHelpers.rel(article.relatedDiagram))}">Open Full SVG &rarr;</a></div><div class="figure-canvas"><img src="${escapeHtml(urlHelpers.rel(article.relatedDiagram))}" alt="${escapeHtml(article.relatedDiagramCaption || article.title)}" width="1120" height="640" decoding="async"></div><figcaption class="figure-caption">${escapeHtml(article.relatedDiagramCaption || article.title)}</figcaption></figure>`
       : '';
 
-    const relatedArticlesHtml = `<div class="cards-grid">${content.articles
+    const relatedArticlesHtml = `<div class="card-grid card-grid-3">${content.articles
       .filter((other) => other.slug !== article.slug)
       .slice(0, 3)
       .map(
-        (other) => `<article class="card">
-  <span class="badge badge-neutral">${escapeHtml(other.category)}</span>
-  <h4><a href="${escapeHtml(urlHelpers.rel(`/articles/${other.slug}/`))}">${escapeHtml(other.title)}</a></h4>
+        (other) => `<article class="article-card card card-is-linked">
+  <div class="card-meta"><span class="badge badge-info">${escapeHtml(other.category)}</span><span class="muted small">${escapeHtml(other.readingTime)}</span></div>
+  <h3 class="card-title"><a class="card-stretched-link" href="${escapeHtml(urlHelpers.rel(`/articles/${other.slug}/`))}">${escapeHtml(other.title)}</a></h3>
+  <div class="card-footer"><span class="card-cta-label">Read Guide &rarr;</span></div>
 </article>`
       )
       .join('')}</div>`;
