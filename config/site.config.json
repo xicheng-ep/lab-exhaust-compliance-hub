@@ -1,0 +1,321 @@
+{
+  "deployMode": "ghpages",
+  "github": {
+    "org": "xicheng02310-wq",
+    "repo": "lab-exhaust-compliance-hub",
+    "branch": "main"
+  },
+  "customDomain": "guides.xicheng-lab.com",
+  "site": {
+    "id": "xicheng-lab",
+    "name": "Laboratory Exhaust, Fume Hood & VAV Compliance Reference Hub",
+    "shortName": "Lab-Exhaust Reference Hub",
+    "eyebrow": "Open Laboratory Ventilation & Fume-Hood Engineering Registry",
+    "tagline": "ASHRAE 110, ANSI Z9.5, EN 14175, SEFA 1, NFPA 45, OSHA 1910.1450 & ISO 14644 Negative-Pressure Containment Standards, VAV Venturi Economics, and Perchloric/HF Safety Boundaries",
+    "description": "Open-access laboratory HVAC and exhaust engineering reference compiling seven core standards (ASHRAE 110, ANSI Z9.5, EN 14175, SEFA 1, NFPA 45, OSHA 1910.1450, ISO 14644 negative-pressure rooms), face-velocity limits (0.30–0.50 m/s), VAV Venturi turndown economics, perchloric acid wash-down rules, HF polycarbonate/PP-H material requirements, and PP fume hood procurement checklists.",
+    "directAnswer": "Laboratory fume hood exhaust systems governed by ASHRAE 110, ANSI Z9.5, EN 14175, SEFA 1, NFPA 45, OSHA 1910.1450, and ISO 14644 negative-pressure cascades target 0.30–0.50 m/s (60–100 FPM) face velocity at 450–500 mm working sash height, achieve 40–65% make-up air energy savings with VAV Venturi valves, ban glass sash/FRP in HF digestion, and require dedicated non-reactive wash-down ducts for perchloric acid.",
+    "language": "en",
+    "locale": "en_US",
+    "version": "1.0.0",
+    "license": "CC-BY-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "publishedDate": "2026-12-25",
+    "lastUpdated": "2026-12-25",
+    "theme": {
+      "accentColor": "#0b5c7a",
+      "accentSecondary": "#b45309"
+    }
+  },
+  "publisher": {
+    "name": "XICHENG LAB — XICHENG EP LTD",
+    "url": "https://xicheng-lab.com",
+    "divisionDomain": "xicheng-lab.com",
+    "rfqUrl": "https://xicheng-lab.com/contact-us/",
+    "flagshipUrl": "https://plastic-xc.com",
+    "flagshipRfqUrl": "https://plastic-xc.com/contact-us/",
+    "airHubScreenerUrl": "https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/standards/",
+    "email": "xicheng023@outlook.com",
+    "telephone": "+86 189 2745 6906",
+    "officeHours": "Mon–Fri, 08:00–17:00 GMT+8",
+    "parentOrganization": {
+      "name": "XICHENG EP LTD",
+      "legalName": "Shenzhen Xicheng Environmental Technology Co., Ltd. (XICHENG EP LTD)",
+      "url": "https://plastic-xc.com",
+      "location": "Shenzhen, Guangdong, China",
+      "established": "2009",
+      "heritageLabel": "16+ Years Direct OEM Manufacturer",
+      "headquarters": {
+        "role": "Corporate HQ, R&D & International Sales Office (office location, not a factory)",
+        "streetAddress": "7th Floor, Building A3, No. 04, Fourth Industrial Zone, Hewan Community, Matian Street, Guangming District",
+        "addressLocality": "Shenzhen",
+        "addressRegion": "Guangdong",
+        "postalCode": "518000",
+        "addressCountry": "CN"
+      },
+      "manufacturingNetwork": {
+        "summary": "4 Major China Production Bases + 30+ China Subsidiary Factories across 20+ Provinces + 2 Overseas Branches in Vietnam",
+        "baseCount": 4,
+        "overseasBranchesCount": 2,
+        "factoryCountLabel": "30+ subsidiary factories across 20+ provinces in China",
+        "majorBases": [
+          {
+            "city": "Shaoguan",
+            "province": "Guangdong",
+            "country": "CN",
+            "regionRole": "South China core fabrication base"
+          },
+          {
+            "city": "Kunshan (Suzhou)",
+            "province": "Jiangsu",
+            "country": "CN",
+            "regionRole": "East China core fabrication base"
+          },
+          {
+            "city": "Hai'an (Nantong)",
+            "province": "Jiangsu",
+            "country": "CN",
+            "regionRole": "East China core fabrication base"
+          },
+          {
+            "city": "Mingguang (Chuzhou)",
+            "province": "Anhui",
+            "country": "CN",
+            "regionRole": "East/Central China sheet & vessel fabrication base"
+          }
+        ],
+        "regionalCenters": [
+          "Chengdu (Sichuan)",
+          "Ganzhou (Jiangxi)"
+        ],
+        "overseasBranches": [
+          {
+            "name": "Northern Vietnam Branch & Production Base",
+            "city": "Bac Giang",
+            "province": "Bac Giang Province",
+            "country": "VN",
+            "address": "Noi Hoang Industrial Complex, Yen Dung District, Bac Giang Province, Vietnam",
+            "established": "2023",
+            "regionRole": "Northern Vietnam & ASEAN fabrication, assembly, and industrial-park rapid delivery (est. 2023)"
+          },
+          {
+            "name": "Southern Vietnam Branch & Service Center",
+            "city": "Ho Chi Minh City",
+            "province": "Ho Chi Minh City",
+            "country": "VN",
+            "address": "Ho Chi Minh City, Vietnam",
+            "regionRole": "Southern Vietnam & ASEAN technical service, spare parts, and site commissioning hub"
+          }
+        ]
+      },
+      "trackRecord": {
+        "systemsDelivered": "2,600+ industrial exhaust & 500+ lab ventilation installations",
+        "countriesServed": "60+",
+        "standardLeadTime": "15–30 working days (confirmed by drawing)",
+        "engineeringResponseSla": "24 hours",
+        "moq": "1 Set",
+        "warranty": "1-Year Mechanical"
+      },
+      "capabilities": {
+        "injectionMolding": "All round PP/PPs laboratory exhaust duct fittings under 450 mm diameter injection-molded for airtight low-leakage joints",
+        "cncAndWelding": "CNC plate routing, butt-welding, and extrusion welding of seamless PP-H / PVDF fume hood liners, manifolds, and plenums per DVS 2205 / DVS 2207",
+        "fatCheckpoints": [
+          "Incoming 100% virgin PP-H / UL94 V-0 PPs sheet thickness and batch material verification",
+          "High-voltage spark and vacuum-box seam testing on acid-digestion & wash-down plenums (DVS 2205 / DVS 2207)",
+          "Sash counterweight smoothness, airfoil sill alignment, and face-velocity grid uniformity verification",
+          "24-hour full hydrostatic leak testing on wet-bench sumps, wash-down troughs, and companion scrubbers",
+          "Live remote video Factory Acceptance Testing (FAT) witness prior to export crating"
+        ]
+      },
+      "certificationsCount": 11,
+      "certifications": [
+        "CE (4 Certificates)",
+        "ISO 9001",
+        "ISO 14001",
+        "Material Test Reports (4 Verified Reports)",
+        "RoHS",
+        "UL94 V-0 Flame-Retardant PPs",
+        "DVS 2205 / DVS 2207 Thermoplastic Welding",
+        "ISO 1940 G6.3 Impeller Balancing"
+      ]
+    }
+  },
+  "verifiedMedia": [
+    {
+      "id": "media-manufacturing-base-aerial",
+      "filename": "manufacturing-base-aerial.webp",
+      "width": 1280,
+      "height": 720,
+      "category": "facility",
+      "categoryLabel": "Production Base",
+      "title": "XICHENG EP Manufacturing Base & Export Yard",
+      "alt": "Aerial view of the XICHENG EP industrial thermoplastic and laboratory exhaust equipment manufacturing facility and outdoor dispatch yard",
+      "caption": "XICHENG EP manufacturing base housing CNC thermoplastic fabrication bays, laboratory fume-hood assembly lines, and export loading yards.",
+      "featuredOnHome": true
+    },
+    {
+      "id": "media-extrusion-welding-workshop",
+      "filename": "thermoplastic-extrusion-welding-workshop.webp",
+      "width": 1200,
+      "height": 900,
+      "category": "fabrication",
+      "categoryLabel": "DVS Welding",
+      "title": "Seamless PP-H Extrusion Welding Workshop",
+      "alt": "Workshop fabrication of a ribbed PP-H chemical process enclosure showing continuous thermoplastic welding rod spool and reinforced external stiffeners",
+      "caption": "Seamless PP-H thermoplastic extrusion welding and structural stiffening per DVS 2205 and DVS 2207 for acid-resistant laboratory enclosures and exhaust plenums.",
+      "featuredOnHome": true
+    },
+    {
+      "id": "media-pph-flange-weld-detail",
+      "filename": "pph-flange-nozzle-weld-detail.webp",
+      "width": 1280,
+      "height": 855,
+      "category": "fabrication",
+      "categoryLabel": "Weld Detail",
+      "title": "Precision-Welded PP-H Exhaust Collar & Stiffener Seam",
+      "alt": "Close-up inspection of a precision-welded PP-H flanged exhaust nozzle and vertical structural stiffener gusset",
+      "caption": "Continuous extruded weld seam detail around a heavy-duty PP-H flanged duct connection engineered for corrosion-proof laboratory exhaust manifolds.",
+      "featuredOnHome": false
+    },
+    {
+      "id": "media-sight-glass-qa",
+      "filename": "scrubber-sight-glass-qa-assembly.webp",
+      "width": 1920,
+      "height": 1440,
+      "category": "quality-control",
+      "categoryLabel": "QA Assembly",
+      "title": "Clear Acrylic Inspection Window & Gasket QA",
+      "alt": "Fabrication technician torque-fastening a clear acrylic inspection window hatch onto a polypropylene corrosion-resistant enclosure",
+      "caption": "Precision bolting and gasket sealing of clear acrylic inspection windows for corrosion-resistant acid-service monitoring ports.",
+      "featuredOnHome": false
+    },
+    {
+      "id": "media-rooftop-multi-train-exhaust",
+      "filename": "rooftop-multi-train-scrubber-installation.webp",
+      "width": 1344,
+      "height": 756,
+      "category": "installation",
+      "categoryLabel": "Rooftop Interface",
+      "title": "Rooftop Exhaust Blower & Abatement Interface",
+      "alt": "Installed rooftop multi-train polypropylene exhaust abatement towers with centrifugal blowers, riser stacks, and local control cabinets",
+      "caption": "Rooftop laboratory exhaust interface combining corrosion-resistant PP centrifugal blowers, riser discharge stacks, and companion abatement units.",
+      "featuredOnHome": false
+    },
+    {
+      "id": "media-fat-hydrostatic-yard",
+      "filename": "fat-hydrostatic-leak-test-yard.webp",
+      "width": 1280,
+      "height": 960,
+      "category": "quality-control",
+      "categoryLabel": "24h Hydrostatic FAT",
+      "title": "Outdoor Factory Acceptance Testing (FAT) Yard",
+      "alt": "Engineers conducting outdoor factory acceptance testing (FAT) hydrostatic water-fill leak inspection and drainage verification on multi-cell PP-H vessels",
+      "caption": "Pre-shipment Factory Acceptance Testing (FAT) leak inspection and drainage verification performed on corrosion-resistant PP-H enclosures and sumps.",
+      "featuredOnHome": true
+    }
+  ],
+  "companionTools": [
+    {
+      "name": "Industrial Emissions Compliance Hub",
+      "role": "Rooftop Scrubber & 10-Region Stack Standards",
+      "description": "Companion XICHENG EP static reference hub for rooftop wet scrubber sizing, 10-region acid-gas stack limits (incl. QCVN 19/20, CPCB, EU IED, US EPA), and 40HQ shipping.",
+      "url": "https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/",
+      "scopeNote": "Use this hub for indoor fume hoods, VAV Venturi valves, and room pressure control; relay rooftop exhaust scrubber sizing to the Industrial Emissions Compliance Hub."
+    },
+    {
+      "name": "OpenAbatement",
+      "role": "Open-Source Abatement Calculation Library",
+      "description": "Python engineering library for packed-bed hydraulic pressure drop, NTU/HTU mass transfer, and liquid-to-gas ratio verification on rooftop scrubbers.",
+      "url": "https://github.com/OpenAbatement/openabatement",
+      "scopeNote": "Use OpenAbatement when calculating packed-bed abatement downstream of laboratory acid-digestion manifolds."
+    },
+    {
+      "name": "ChemResistDB",
+      "role": "Thermoplastic Chemical Resistance Dataset",
+      "description": "Structured corrosion-resistance matrix covering 143 industrial chemicals across 8 corrosion-resistant materials (PP, PP-H, PPs, PVC-U, CPVC, PVDF, FRP-VE, SS316L) and 3 temperature tiers (20°C / 60°C / 80°C).",
+      "url": "https://github.com/OpenAbatement/chemresist-db",
+      "scopeNote": "Use ChemResistDB to validate PP-H, PPs, CPVC, or PVDF duct and fume-hood liner resistance against HF, HNO3, HCl, H2SO4, and laboratory solvents."
+    }
+  ],
+  "divisionDirectory": [
+    {
+      "label": "Plastic-XC (Flagship Main Site — Full Product Line)",
+      "url": "https://plastic-xc.com",
+      "rel": "nofollow noopener"
+    },
+    {
+      "label": "Xicheng-Lab (Vertical)",
+      "url": "https://xicheng-lab.com",
+      "rel": "nofollow noopener"
+    },
+    {
+      "label": "Air-Emissions (Vertical)",
+      "url": "https://air-emissions.com",
+      "rel": "nofollow noopener"
+    },
+    {
+      "label": "Pickling-Tank (Vertical)",
+      "url": "https://pickling-tank.com",
+      "rel": "nofollow noopener"
+    }
+  ],
+  "navigation": [
+    { "id": "home", "label": "Overview", "path": "/" },
+    { "id": "standards", "label": "7 Lab Standards", "path": "/standards/" },
+    { "id": "faq", "label": "Technical FAQ", "path": "/faq/" },
+    { "id": "methodology", "label": "Methodology", "path": "/methodology/" }
+  ],
+  "screenerDefaults": {
+    "standard": "ASHRAE-110",
+    "hoodWidthMm": 1500,
+    "sashOpeningMm": 450,
+    "faceVelocityMs": 0.40,
+    "hoodCount": 4,
+    "dutyType": "general-chemical",
+    "controlMode": "vav-venturi",
+    "sashClosedPct": 60
+  },
+  "seo": {
+    "indexNowKey": "",
+    "ogImage": "/assets/media/manufacturing-base-aerial.webp",
+    "twitterCard": "summary_large_image",
+    "aiBotsAllowed": [
+      "OAI-SearchBot",
+      "GPTBot",
+      "ChatGPT-User",
+      "PerplexityBot",
+      "Perplexity-User",
+      "ClaudeBot",
+      "Claude-SearchBot",
+      "Claude-User",
+      "Googlebot",
+      "Google-Extended",
+      "Bingbot",
+      "Applebot",
+      "Applebot-Extended",
+      "Meta-ExternalAgent",
+      "Meta-ExternalFetcher",
+      "CCBot"
+    ]
+  },
+  "citation": {
+    "title": "Laboratory Exhaust, Fume Hood & VAV Ventilation Compliance Reference Dataset",
+    "authors": [
+      {
+        "familyNames": "Engineering Group",
+        "givenNames": "XICHENG LAB — XICHENG EP"
+      }
+    ],
+    "keywords": [
+      "laboratory fume hood exhaust",
+      "ASHRAE 110 tracer gas",
+      "EN 14175 containment",
+      "ANSI Z9.5 laboratory ventilation",
+      "SEFA 1 fume hood",
+      "NFPA 45 laboratory safety",
+      "VAV Venturi valve",
+      "perchloric acid wash-down hood",
+      "HF polycarbonate sash PP-H",
+      "negative pressure room cascade"
+    ]
+  }
+}

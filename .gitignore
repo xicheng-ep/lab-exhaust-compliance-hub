@@ -1,0 +1,25 @@
+# Build output (generated automatically by GitHub Actions on push)
+dist/
+
+# Dependencies (none required at runtime, kept for safety)
+node_modules/
+
+# Environment & local secrets
+.env
+.env.local
+.env.*.local
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+tmp/
+.cache/

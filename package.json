@@ -1,0 +1,36 @@
+{
+  "name": "lab-exhaust-compliance-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-cost, zero-dependency GitHub Pages GEO static-site generator for laboratory fume hood exhaust, VAV Venturi valve, and negative-pressure room compliance standards (XICHENG LAB — XICHENG EP LTD).",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:ghpages": "node scripts/build.mjs --mode=ghpages",
+    "build:cname": "node scripts/build.mjs --mode=cname",
+    "check": "node scripts/geo-self-check.mjs",
+    "check:ghpages": "node scripts/geo-self-check.mjs --mode=ghpages",
+    "check:cname": "node scripts/geo-self-check.mjs --mode=cname",
+    "indexnow": "node scripts/indexnow.mjs",
+    "indexnow:dry": "node scripts/indexnow.mjs --dry-run",
+    "verify": "node scripts/build.mjs --mode=ghpages && node scripts/geo-self-check.mjs --mode=ghpages && node scripts/build.mjs --mode=cname && node scripts/geo-self-check.mjs --mode=cname"
+  },
+  "keywords": [
+    "laboratory-ventilation",
+    "fume-hood",
+    "ashrae-110",
+    "en-14175",
+    "sefa-1",
+    "nfpa-45",
+    "vav-venturi-valve",
+    "negative-pressure-lab",
+    "llms-txt",
+    "github-pages",
+    "geo"
+  ],
+  "license": "MIT",
+  "dependencies": {}
+}

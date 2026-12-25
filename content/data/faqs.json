@@ -1,0 +1,150 @@
+{
+  "datasetVersion": "1.0.0",
+  "lastVerified": "2026-12-25",
+  "faqs": [
+    {
+      "id": "faq-01",
+      "category": "ASHRAE 110 & EN 14175",
+      "question": "What is the core difference between ASHRAE 110 and EN 14175 fume hood testing?",
+      "directAnswer": "ASHRAE 110 uses a mannequin breathing-zone SF6 tracer test at a 450 mm (18 in) sash opening targeting <=0.05 ppm AM / <=0.10 ppm AI, whereas EN 14175-3 maps SF6 across inner and outer grid planes at a 500 mm sash opening plus a 1.0 m/s moving robustness plate.",
+      "detail": "Both standards confirm actual contaminant capture rather than relying solely on face velocity. ASHRAE 110 (paired with ANSI/ASSP Z9.5 acceptance limits) dominates North American, Middle Eastern, and semiconductor EPC specifications and includes a dynamic sash-movement and walk-by test. EN 14175 is required across Europe and many international pharmaceutical tenders, testing static inner-plane containment, dynamic sash outer-plane leakage, and standardized walk-by plate robustness at 500 mm sash height.",
+      "standardsCited": ["ASHRAE-110", "ANSI-Z9.5", "EN-14175"]
+    },
+    {
+      "id": "faq-02",
+      "category": "ASHRAE 110 & EN 14175",
+      "question": "Why is face velocity above 0.60 m/s (120 FPM) dangerous instead of safer?",
+      "directAnswer": "Face velocities exceeding 0.60 m/s (120 FPM) create strong low-pressure wake eddies directly behind the operator's torso, pulling hazardous vapors backward out of the fume hood into the breathing zone while wasting 20–50% more conditioned make-up air.",
+      "detail": "Aerodynamic visualization and ASHRAE 110 tracer tests repeatedly demonstrate that turbulence rollback increases above 120 FPM, especially when an operator stands close to the sash or moves arms inside the chamber. Modern aerodynamic airfoil sills and 3-slot rear baffles achieve superior <=0.05 ppm containment at 0.30–0.50 m/s (60–100 FPM) without eddy spillback.",
+      "standardsCited": ["ASHRAE-110", "ANSI-Z9.5", "OSHA-1910.1450"]
+    },
+    {
+      "id": "faq-03",
+      "category": "ASHRAE 110 & EN 14175",
+      "question": "What do AM, AI, and AU ratings mean in an ASHRAE 110 certificate?",
+      "directAnswer": "AM (As Manufactured) measures factory test-lab containment (<=0.05 ppm SF6), AI (As Installed) verifies newly commissioned hoods inside the actual building HVAC environment (<=0.10 ppm SF6), and AU (As Used) tests operating hoods with active lab apparatus.",
+      "detail": "A hood that passes AM 0.05 ppm in a draft-free factory test room can still fail AI commissioning if ceiling supply diffusers blow across the sash above 0.15 m/s (30 FPM) or if doorways create pressure spikes. Always specify both factory AM documentation and post-balancing AI commissioning in EPC tender scopes.",
+      "standardsCited": ["ASHRAE-110", "ANSI-Z9.5", "SEFA-1"]
+    },
+    {
+      "id": "faq-04",
+      "category": "ASHRAE 110 & EN 14175",
+      "question": "Can high-performance fume hoods safely operate at 0.30 m/s (60 FPM)?",
+      "directAnswer": "Yes—provided the hood is aerodynamically designed with a flush airfoil sill and multi-slot rear baffle, passes ASHRAE 110 AM <=0.05 ppm at 0.30 m/s (60 FPM), and is installed in a low-draft laboratory with <=0.15 m/s cross-drafts.",
+      "detail": "SEFA 1 and ANSI/ASSP Z9.5 explicitly recognize high-performance low-flow hoods operating between 0.30 and 0.40 m/s (60–80 FPM). However, dropping face velocity to 0.30 m/s on a legacy non-aerodynamic hood or next to a high-traffic corridor doorway risks containment loss; field AI tracer verification is mandatory before locking low-flow setpoints.",
+      "standardsCited": ["ASHRAE-110", "ANSI-Z9.5", "SEFA-1"]
+    },
+    {
+      "id": "faq-05",
+      "category": "VAV Venturi & Energy",
+      "question": "Why are mechanical pressure-independent Venturi valves preferred over butterfly dampers for VAV fume hoods?",
+      "directAnswer": "Venturi valves use an internal calibrated spring-cone mechanism that mechanically compensates for duct static-pressure swings in milliseconds (<1 s response) with 10:1 to 20:1 turndown, whereas butterfly dampers hunt, foul in acid mist, and require long straight duct runs.",
+      "detail": "When multiple VAV fume hoods share an exhaust manifold, opening one sash changes manifold static pressure instantly. A VAV Venturi valve holds volumetric airflow constant within +/-5% across pressure drops of 150–750 Pa without needing upstream straight duct diameters or delicate hot-wire flow sensors that corrode in HCl/HF fumes.",
+      "standardsCited": ["ANSI-Z9.5", "EN-14175"]
+    },
+    {
+      "id": "faq-06",
+      "category": "VAV Venturi & Energy",
+      "question": "How much HVAC energy does VAV Venturi control actually save compared to CAV?",
+      "directAnswer": "In multi-hood laboratories where sashes remain closed 60–75% of the day, VAV Venturi control reduces average conditioned make-up air by 40–60% and cuts central exhaust fan power by 50–70% via cubic fan affinity laws.",
+      "detail": "A single 1,500 mm CAV hood exhausting 1,037 m³/h (610 CFM) continuously consumes $3,000–$7,000/year in conditioned make-up air heating/cooling in extreme climates (such as GCC summer cooling at 45–50°C or cold winter heating). Dropping flow to a 25–30% closed-sash purge minimum while idle delivers rapid 1.5–3 year payback.",
+      "standardsCited": ["ANSI-Z9.5", "SEFA-1"]
+    },
+    {
+      "id": "faq-07",
+      "category": "VAV Venturi & Energy",
+      "question": "What is diversity factor in VAV laboratory exhaust design, and when is it unsafe?",
+      "directAnswer": "Diversity factor (typically 0.60–0.75 for >=10 VAV hoods) sizes central fans and make-up air plants for realistic simultaneous peak sash openings rather than 100% full-open coincidence—but it is strictly prohibited on CAV systems and dedicated perchloric acid hoods.",
+      "detail": "Applying a 0.70 diversity factor to a 20-hood VAV research wing downsizes main risers, chillers, and rooftop scrubbers by 30%, saving major CapEx. However, small teaching labs where an entire class opens all 6–8 hoods simultaneously during a lab period must be designed at 0.90–1.00 diversity to avoid low-flow alarms.",
+      "standardsCited": ["ANSI-Z9.5", "NFPA-45"]
+    },
+    {
+      "id": "faq-08",
+      "category": "VAV Venturi & Energy",
+      "question": "What is the minimum safe closed-sash exhaust flow for a VAV fume hood?",
+      "directAnswer": "ANSI/ASSP Z9.5 and SEFA 1 require maintaining a closed-sash purge flow of roughly 25–30% of peak airflow (equivalent to >=150–375 internal hood-box air changes per hour or >=25 CFM/ft² of internal work surface) so vapors never build up inside the closed chamber.",
+      "detail": "Never shut a chemical fume hood exhaust valve to zero when chemicals remain stored or reacting inside the cabinet. In addition, the room's total exhaust (hood minimums + general room exhaust valve) must always satisfy the minimum room ACH and negative-pressure offset.",
+      "standardsCited": ["ANSI-Z9.5", "SEFA-1"]
+    },
+    {
+      "id": "faq-09",
+      "category": "Perchloric Acid & HF Safety",
+      "question": "Why does NFPA 45 strictly prohibit manifolding a perchloric acid fume hood with other hoods?",
+      "directAnswer": "Heated perchloric acid vapors condense inside shared ductwork and react with organic solvents, wood, rubber gaskets, or metal oxides to form shock-sensitive perchlorate crystals that can detonate violently during routine vibration or maintenance.",
+      "detail": "Under NFPA 45 Chapter 7, any fume hood used for heated perchloric acid must have a 100% dedicated, shortest-path non-reactive exhaust duct and fan running directly outdoors, continuous >=2% (1:50) back-slope drainage, zero organic sealants or flexible connectors, and an integral automated water wash-down spray system covering the baffle plenum, entire duct run, and fan casing.",
+      "standardsCited": ["NFPA-45", "ANSI-Z9.5"]
+    },
+    {
+      "id": "faq-10",
+      "category": "Perchloric Acid & HF Safety",
+      "question": "Why are tempered glass sashes and fiberglass FRP liners banned in Hydrofluoric Acid (HF) fume hoods?",
+      "directAnswer": "Hydrofluoric acid rapidly dissolves silicon dioxide (SiO2) present in standard tempered glass sashes and E-glass FRP resin laminates, causing frosting, structural weakening, laminate blistering, and sudden sash shattering.",
+      "detail": "Fume hoods handling HF digestion or semiconductor wafer etching must specify clear polycarbonate or clear PVC/acrylic sashes (verified against co-present organic solvents) combined with seamless, extrusion-welded Virgin PP-H or PVDF interior chambers, baffles, and thermoplastic ductwork with zero exposed metallic fasteners.",
+      "standardsCited": ["SEFA-1", "OSHA-1910.1450"]
+    },
+    {
+      "id": "faq-11",
+      "category": "Perchloric Acid & HF Safety",
+      "question": "Should acid digestion hoods and ammonia or cyanide fume hoods share an exhaust manifold?",
+      "directAnswer": "No—mixing HCl and NH3 exhaust streams forms solid white ammonium chloride (NH4Cl) salt deposits that clog VAV Venturi valves and ducts, while mixing acids with cyanide-bearing fumes generates instantly lethal hydrogen cyanide (HCN) gas.",
+      "detail": "Laboratory exhaust zoning must segregate strong acid manifolds, alkaline/ammonia manifolds, solvent/flammable manifolds, cyanide streams, and dedicated perchloric acid systems all the way to the rooftop discharge or companion multi-train scrubber.",
+      "standardsCited": ["ANSI-Z9.5", "NFPA-45", "OSHA-1910.1450"]
+    },
+    {
+      "id": "faq-12",
+      "category": "Perchloric Acid & HF Safety",
+      "question": "When does a laboratory fume hood system require a rooftop wet scrubber or activated carbon unit?",
+      "directAnswer": "Indoor fume hoods capture and exhaust fumes safely out of the room, but once combined acid/VOC concentrations or local environmental permits exceed stack emission limits (such as EU IED, US EPA, India CPCB, Saudi NCEC, UAE MOCCAE, or QCVN 19:2024), a dedicated rooftop scrubber or carbon adsorber is required downstream.",
+      "detail": "Physical system boundary: indoor fume hoods, VAV Venturi valves, room pressure controls, and PP/PPs branch ducts handle safe capture and transport up to the rooftop interface. Downstream rooftop packed-bed scrubbers and carbon polishing beds should be sized using our companion Industrial Emissions Compliance Hub.",
+      "standardsCited": ["ANSI-Z9.5", "NFPA-45"]
+    },
+    {
+      "id": "faq-13",
+      "category": "Room Pressure & ACH",
+      "question": "What negative pressure differential (Pa) is required between a chemical laboratory and an adjacent corridor?",
+      "directAnswer": "Standard chemical laboratories maintain -5 Pa to -15 Pa (-0.02 to -0.06 in. w.g.) negative pressure relative to corridors, while multi-zone pathology, acid-cleanroom, and high-containment suites step down from Corridor (0 Pa) -> Ante-Room (-5 Pa) -> Lab (-15 Pa to -25 Pa).",
+      "detail": "Maintaining negative pressure requires volumetric flow offset tracking—supply air is actively controlled below total exhaust (typically 10–15% offset or 150–300 m³/h per doorway crack) via paired supply and exhaust VAV Venturi valves so opening or closing fume hood sashes never flips room pressure positive.",
+      "standardsCited": ["ISO-14644-NP", "ANSI-Z9.5", "OSHA-1910.1450"]
+    },
+    {
+      "id": "faq-14",
+      "category": "Room Pressure & ACH",
+      "question": "How many Air Changes per Hour (ACH) are required in an active chemical laboratory?",
+      "directAnswer": "Occupied general chemical laboratories typically operate at 6–12 ACH (with 4 ACH unoccupied setback permitted after risk assessment under ANSI/ASSP Z9.5), whereas hospital pathology/isolation labs require >=12 ACH and cleanroom wet-bench labs require 15–60+ ACH.",
+      "detail": "In hood-dense chemistry labs, peak fume hood exhaust frequently exceeds the baseline 6–8 ACH requirement, meaning the hoods themselves dictate room airflow while sashes are open, and a supplemental general room exhaust VAV valve opens when sashes close to hold the minimum ACH floor.",
+      "standardsCited": ["ANSI-Z9.5", "OSHA-1910.1450", "ISO-14644-NP"]
+    },
+    {
+      "id": "faq-15",
+      "category": "Room Pressure & ACH",
+      "question": "What exhaust duct transport velocity prevents acid condensation and pooling?",
+      "directAnswer": "Laboratory branch and main exhaust ducts are sized for 8–12 m/s (1,600–2,400 FPM) for standard chemical gases and 10–12.7 m/s (2,000–2,500 FPM) for condensable acid mists and wash-down systems, with rooftop stack discharge >=15 m/s (3,000 FPM).",
+      "detail": "Velocities below 5–8 m/s allow heavy acid mist droplets to drop out and pool inside horizontal headers, accelerating corrosion and static imbalance. Velocities above 15 m/s in indoor branches create excessive noise (>60 dB(A)) and steep fan static pressure penalties.",
+      "standardsCited": ["ANSI-Z9.5", "NFPA-45"]
+    },
+    {
+      "id": "faq-16",
+      "category": "PP Fume Hood Procurement",
+      "question": "When should a laboratory specify a Virgin PP / PPs fume hood instead of epoxy-coated steel?",
+      "directAnswer": "Specify seamless welded 8–10 mm Virgin PP-H or flame-retardant UL94 V-0 PPs fume hoods whenever handling concentrated mineral acids (HCl, HF, H2SO4, HNO3, aqua regia) or humid corrosive vapors, because pinholes in epoxy-painted steel rust rapidly within 6–18 months.",
+      "detail": "Steel fume hoods remain suitable for dry organic solvent work or high radiant heat loads (>70–80°C continuous). For wet acid digestion, trace-metals ICP sample prep (where metal-free interiors prevent iron/chromium sample contamination), and semiconductor wet benches, all-thermoplastic welded PP-H/PPs delivers 10–15+ years of rust-free service.",
+      "standardsCited": ["SEFA-1", "EN-14175", "NFPA-45"]
+    },
+    {
+      "id": "faq-17",
+      "category": "PP Fume Hood Procurement",
+      "question": "What Factory Acceptance Tests (FAT) should buyers require before shipping PP fume hoods?",
+      "directAnswer": "Require five verifiable FAT checks before crating: micrometer sheet-thickness verification (8–10 mm virgin resin), high-voltage spark testing on welded acid sumps/plenums, sash counterweight balance (<=22 N), 9-point face-velocity uniformity check, and 24-hour hydrostatic leak testing on wash-down/wet-bench sumps.",
+      "detail": "All five tests can be witnessed via live video FAT prior to dispatch. Confirming batch material test reports (100% virgin PP-H or UL94 V-0 PPs), injection-molded airtight duct collars (<450 mm), and proper 450/500 mm sash-stop labeling prevents costly on-site rework during AI commissioning.",
+      "standardsCited": ["SEFA-1", "ASHRAE-110", "EN-14175"]
+    },
+    {
+      "id": "faq-18",
+      "category": "PP Fume Hood Procurement",
+      "question": "Why are fire dampers prohibited inside chemical fume hood exhaust ductwork?",
+      "directAnswer": "NFPA 45 explicitly prohibits fire dampers inside chemical fume hood exhaust ducts because a damper closing during a hood fire traps toxic smoke and explosive vapors inside the laboratory and destroys negative-pressure containment.",
+      "detail": "Instead of fire dampers, fire separation across floor slabs and fire-rated walls is achieved using continuous fire-rated shafts/enclosures, non-combustible or FM 4910 / UL94 V-0 approved flame-retardant ducting where allowed by the local AHJ, and exterior/rooftop-mounted exhaust fans keeping all indoor ducts negative.",
+      "standardsCited": ["NFPA-45", "ANSI-Z9.5"]
+    }
+  ]
+}

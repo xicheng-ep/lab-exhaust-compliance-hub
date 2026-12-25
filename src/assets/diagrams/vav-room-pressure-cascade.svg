@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="cascade-title cascade-desc">
+  <title id="cascade-title">Laboratory Negative-Pressure Containment Cascade &amp; VAV Volumetric Tracking Offset Schematic</title>
+  <desc id="cascade-desc">Engineering schematic of a three-zone laboratory negative-pressure containment cascade stepping from Public Corridor at 0 Pa to Buffer Ante-Room at -5 Pa and Chemical/Acid Laboratory at -15 Pa, illustrating supply and exhaust VAV Venturi valve volumetric tracking offset (Q_exhaust minus Q_supply equals Q_offset), differential pressure transmitters, directional transfer airflow across closed doors, and the physical rooftop slab boundary separating indoor lab exhaust systems from rooftop corrosive gas wet scrubbers.</desc>
+
+  <defs>
+    <marker id="arr-supply" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0b5d7a"/>
+    </marker>
+    <marker id="arr-exhaust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arr-transfer" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arr-ctrl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas & Technical Border -->
+  <rect x="0" y="0" width="960" height="540" fill="#ffffff"/>
+  <rect x="10" y="10" width="940" height="520" fill="none" stroke="#c8d8e4" stroke-width="1.5"/>
+
+  <!-- Header Title Block -->
+  <rect x="10" y="10" width="940" height="44" fill="#edf3f7" stroke="#c8d8e4" stroke-width="1"/>
+  <text x="26" y="37" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0c1d2c">FIG 2. LABORATORY NEGATIVE-PRESSURE CASCADE (0 → -5 → -15 Pa) &amp; VAV TRACKING OFFSET</text>
+  <text x="934" y="37" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#4d6276">ANSI Z9.5 / ISO 14644-NP | Q_exh − Q_sup = Q_offset</text>
+
+  <!-- ROOFTOP BOUNDARY BAND (Above Roof Slab) -->
+  <rect x="26" y="66" width="908" height="92" rx="3" fill="#fffbeb" stroke="#f3d28c" stroke-width="1.4"/>
+  <text x="40" y="86" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#b45309">ABOVE ROOF SLAB — OUTDOOR ABATEMENT &amp; MAKE-UP AIR INTERFACE BOUNDARY</text>
+
+  <!-- Supply MUA Unit (Top Left) -->
+  <rect x="44" y="98" width="214" height="46" rx="2" fill="#edf7fa" stroke="#0b5d7a" stroke-width="1.8"/>
+  <text x="151" y="118" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0b5d7a">CONDITIONED MAKE-UP AIR (MUA)</text>
+  <text x="151" y="134" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#293e52">100% Outdoor Filtered Tempered Supply</text>
+
+  <!-- Rooftop Wet Scrubber + Exhaust Stack (Top Right - Explicit Scope Relay) -->
+  <rect x="572" y="96" width="212" height="50" rx="2" fill="#ebf7f6" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="678" y="116" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0f766e">ROOFTOP WET SCRUBBER &amp; FAN</text>
+  <text x="678" y="132" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.8" fill="#293e52">Acid Mist Abatement → Stack Compliance</text>
+
+  <!-- Scope Boundary Note Pill (Top Far Right) -->
+  <rect x="798" y="96" width="124" height="50" rx="2" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+  <text x="860" y="114" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#b45309">PROCESS RELAY</text>
+  <text x="860" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#78350f">Abatement Scope:</text>
+  <text x="860" y="140" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" fill="#78350f">Emissions Hub</text>
+
+  <!-- Physical Roof Slab Demarcation Line -->
+  <line x1="26" y1="168" x2="934" y2="168" stroke="#0c1d2c" stroke-width="2.2" stroke-dasharray="8,4"/>
+  <rect x="332" y="157" width="296" height="22" rx="2" fill="#0c1d2c"/>
+  <text x="480" y="172" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#ffffff">ROOF SLAB BOUNDARY (INDOOR LAB VENTILATION BELOW)</text>
+
+  <!-- Supply Duct & Supply VAV Venturi Valve -->
+  <polyline points="151,144 151,218 516,218 516,274" fill="none" stroke="#0b5d7a" stroke-width="3"/>
+  <line x1="151" y1="184" x2="151" y2="210" stroke="#0b5d7a" stroke-width="3" marker-end="url(#arr-supply)"/>
+  <!-- Supply Branch to Ante-Room -->
+  <line x1="342" y1="218" x2="342" y2="274" stroke="#0b5d7a" stroke-width="2.2" marker-end="url(#arr-supply)"/>
+  <!-- Supply VAV Venturi Valve Symbol -->
+  <path d="M 398 206 L 414 214 L 434 214 L 450 206 L 450 230 L 434 222 L 414 222 L 398 230 Z" fill="#edf7fa" stroke="#0b5d7a" stroke-width="1.8"/>
+  <text x="424" y="200" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0b5d7a">SUPPLY VAV (Q_sup)</text>
+  <line x1="516" y1="242" x2="516" y2="272" stroke="#0b5d7a" stroke-width="2.6" marker-end="url(#arr-supply)"/>
+
+  <!-- Exhaust Duct Header & Exhaust VAV Venturi Valves -->
+  <polyline points="678,274 678,150" fill="none" stroke="#0f766e" stroke-width="3.2" marker-end="url(#arr-exhaust)"/>
+  <polyline points="824,274 824,218 678,218" fill="none" stroke="#0f766e" stroke-width="2.8"/>
+  <!-- Hood Exhaust VAV Venturi Valve -->
+  <path d="M 666 258 L 674 242 L 674 226 L 666 210 L 690 210 L 682 226 L 682 242 L 690 258 Z" fill="#ebf7f6" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="642" y="236" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0f766e">HOOD VAV</text>
+  <!-- General Lab Exhaust VAV Venturi Valve -->
+  <path d="M 730 206 L 746 214 L 766 214 L 782 206 L 782 230 L 766 222 L 746 222 L 730 230 Z" fill="#ebf7f6" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="756" y="200" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0f766e">GEN EXH VAV</text>
+
+  <!-- Digital VAV Tracking Controller (DDC) -->
+  <rect x="524" y="186" width="108" height="44" rx="3" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+  <text x="578" y="204" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#78350f">VAV-DDC TRACKER</text>
+  <text x="578" y="218" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.2" fill="#b45309">Q_sup = Q_exh − ΔQ</text>
+  <!-- Control Signal Dashed Lines -->
+  <line x1="524" y1="212" x2="452" y2="212" stroke="#b45309" stroke-width="1.4" stroke-dasharray="3,2" marker-end="url(#arr-ctrl)"/>
+  <line x1="632" y1="212" x2="664" y2="212" stroke="#b45309" stroke-width="1.4" stroke-dasharray="3,2" marker-end="url(#arr-ctrl)"/>
+
+  <!-- THREE-ZONE PRESSURE CASCADE FLOOR PLAN / SECTION -->
+  <!-- Zone A: Clean / Public Corridor (0 Pa) -->
+  <rect x="36" y="276" width="212" height="174" fill="#f0fdf4" stroke="#0c1d2c" stroke-width="2"/>
+  <rect x="36" y="276" width="212" height="32" fill="#15803d"/>
+  <text x="142" y="296" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">PUBLIC CORRIDOR · 0 Pa</text>
+  <text x="142" y="336" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="700" fill="#14532d">0 Pa</text>
+  <text x="142" y="355" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#14532d">Atmospheric Reference Zone</text>
+  <text x="142" y="378" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#293e52">Cross-draft near doors</text>
+  <text x="142" y="393" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#14532d">kept &lt; 0.15 m/s</text>
+
+  <!-- Zone B: Buffer / Ante-Room (-5 Pa) -->
+  <rect x="266" y="276" width="188" height="174" fill="#edf7fa" stroke="#0c1d2c" stroke-width="2"/>
+  <rect x="266" y="276" width="188" height="32" fill="#0b5d7a"/>
+  <text x="360" y="296" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">ANTE-ROOM · -5 Pa</text>
+  <text x="360" y="336" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="700" fill="#0b5d7a">-5 Pa</text>
+  <text x="360" y="355" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#0c1d2c">Pressure Airlock Buffer</text>
+  <text x="360" y="378" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#293e52">Prevents fume escape</text>
+  <text x="360" y="393" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#293e52">during door openings</text>
+
+  <!-- Zone C: Chemical / Acid Wet Lab (-15 Pa) -->
+  <rect x="472" y="276" width="452" height="174" fill="#ebf7f6" stroke="#0c1d2c" stroke-width="2.2"/>
+  <rect x="472" y="276" width="452" height="32" fill="#0f766e"/>
+  <text x="698" y="296" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">CHEMICAL / ACID WET LAB · -15 Pa NEGATIVE CONTAINMENT (6–12 ACH)</text>
+
+  <!-- Pressure Readout inside Lab -->
+  <rect x="488" y="320" width="128" height="66" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="552" y="346" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="700" fill="#0f766e">-15 Pa</text>
+  <text x="552" y="364" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0c1d2c">OFFSET: 150–350 m³/h</text>
+  <text x="552" y="378" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" fill="#4d6276">(100–200 CFM per door)</text>
+
+  <!-- Fume Hood Unit Block Inside Lab -->
+  <rect x="634" y="318" width="116" height="118" rx="2" fill="#ffffff" stroke="#0c1d2c" stroke-width="1.8"/>
+  <rect x="642" y="328" width="100" height="44" fill="#edf7fa" stroke="#0b5d7a" stroke-width="1.4"/>
+  <text x="692" y="348" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0c1d2c">PP FUME HOOD</text>
+  <text x="692" y="362" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" fill="#0b5d7a">0.30–0.50 m/s</text>
+  <text x="692" y="396" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" fill="#4d6276">Primary Exhaust</text>
+  <text x="692" y="410" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#0f766e">Q_hood (VAV)</text>
+  <line x1="678" y1="318" x2="678" y2="278" stroke="#0f766e" stroke-width="2.4"/>
+
+  <!-- General Lab Exhaust Grille & Ceiling Diffuser -->
+  <rect x="768" y="318" width="140" height="118" rx="2" fill="#ffffff" stroke="#93acc0" stroke-width="1.4"/>
+  <text x="838" y="340" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0c1d2c">GENERAL LAB EXHAUST</text>
+  <text x="838" y="356" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.2" fill="#293e52">Maintains minimum</text>
+  <text x="838" y="371" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0f766e">6–12 ACH occupied</text>
+  <text x="838" y="388" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.2" fill="#293e52">and 4 ACH unoccupied</text>
+  <text x="838" y="405" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.2" fill="#293e52">when hood sashes</text>
+  <text x="838" y="420" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.2" fill="#293e52">close to idle turndown</text>
+  <line x1="824" y1="318" x2="824" y2="278" stroke="#0f766e" stroke-width="2.2"/>
+
+  <!-- Directional Transfer Air Arrows Through Interlocked Doors -->
+  <!-- Corridor -> Ante-Room -->
+  <rect x="242" y="404" width="30" height="36" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+  <line x1="212" y1="422" x2="294" y2="422" stroke="#15803d" stroke-width="2.6" marker-end="url(#arr-transfer)"/>
+  <!-- Ante-Room -> Lab -->
+  <rect x="448" y="404" width="30" height="36" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+  <line x1="418" y1="422" x2="508" y2="422" stroke="#15803d" stroke-width="2.6" marker-end="url(#arr-transfer)"/>
+
+  <!-- Differential Pressure Transmitters (ΔP-101 & ΔP-102) -->
+  <circle cx="257" cy="340" r="15" fill="#ffffff" stroke="#0b5d7a" stroke-width="1.6"/>
+  <text x="257" y="343" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#0b5d7a">ΔP1</text>
+
+  <circle cx="463" cy="340" r="15" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="463" y="343" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#0f766e">ΔP2</text>
+
+  <!-- Bottom Legend & Volumetric Balance Strip -->
+  <rect x="36" y="466" width="888" height="48" rx="3" fill="#f6f9fb" stroke="#c8d8e4" stroke-width="1.2"/>
+  <line x1="52" y1="490" x2="84" y2="490" stroke="#0b5d7a" stroke-width="2.6" marker-end="url(#arr-supply)"/>
+  <text x="92" y="494" font-family="system-ui, sans-serif" font-size="10.8" fill="#293e52">Conditioned MUA Supply</text>
+
+  <line x1="252" y1="490" x2="284" y2="490" stroke="#0f766e" stroke-width="2.6" marker-end="url(#arr-exhaust)"/>
+  <text x="292" y="494" font-family="system-ui, sans-serif" font-size="10.8" fill="#293e52">VAV Lab Exhaust to Roof</text>
+
+  <line x1="452" y1="490" x2="484" y2="490" stroke="#15803d" stroke-width="2.6" marker-end="url(#arr-transfer)"/>
+  <text x="492" y="494" font-family="system-ui, sans-serif" font-size="10.8" fill="#293e52">Inward Transfer Air (Clean → Dirty)</text>
+
+  <text x="910" y="486" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0c1d2c">VOLUMETRIC OFFSET RULE:</text>
+  <text x="910" y="502" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#0f766e">Q_exhaust_total &gt; Q_supply by 10–15%</text>
+</svg>

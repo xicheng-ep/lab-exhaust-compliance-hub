@@ -1,0 +1,166 @@
+{
+  "datasetVersion": "1.0.0",
+  "lastVerified": "2026-12-25",
+  "terms": [
+    {
+      "id": "ashrae-110",
+      "term": "ASHRAE 110",
+      "symbol": "AM / AI / AU",
+      "unit": "ppm SF6",
+      "definition": "ANSI/ASHRAE Standard 110-2016 quantitative method for testing chemical fume hood containment using smoke visualization, face-velocity grid measurements, and mannequin breathing-zone SF6 tracer gas sampling.",
+      "note": "Industry benchmarks under ANSI/ASSP Z9.5: <= 0.05 ppm As-Manufactured (AM) and <= 0.10 ppm As-Installed (AI) at 4.0 L/min SF6 release."
+    },
+    {
+      "id": "en-14175",
+      "term": "EN 14175",
+      "symbol": "EN 14175-2/3/4/6/7",
+      "unit": "ppm SF6 / Cf",
+      "definition": "European CEN standard governing laboratory fume cupboard safety, type testing (inner plane, outer plane, moving-plate robustness at 500 mm sash opening), on-site commissioning, VAV controls, and heavy acid/thermal duty.",
+      "note": "Evaluates containment directly under disturbance rather than mandating a single universal face velocity."
+    },
+    {
+      "id": "sefa-1",
+      "term": "SEFA 1",
+      "symbol": "SEFA 1",
+      "unit": "Recommended Practices",
+      "definition": "Scientific Equipment and Furniture Association consensus standard covering laboratory fume hood structural design, chemical-resistance finishes, sash mechanics, and low-flow performance verification.",
+      "note": "Widely specified in global university, pharmaceutical, and semiconductor laboratory tender packages."
+    },
+    {
+      "id": "nfpa-45",
+      "term": "NFPA 45",
+      "symbol": "NFPA 45 (2024)",
+      "unit": "Fire Code",
+      "definition": "National Fire Protection Association standard for fire protection in laboratories using chemicals, governing flammable limits, non-recirculated negative-pressure ductwork, fire-damper prohibitions, and dedicated perchloric acid wash-down systems.",
+      "note": "Chapter 7 strictly prohibits manifolding heated perchloric acid hoods with other exhaust streams."
+    },
+    {
+      "id": "face-velocity",
+      "term": "Face Velocity",
+      "symbol": "Vf",
+      "unit": "m/s (FPM)",
+      "definition": "Average inward airspeed measured across a uniform grid at the open sash plane of a fume hood (1.0 m/s = 196.85 FPM).",
+      "note": "Optimal operating band is 0.30–0.50 m/s (60–100 FPM); <0.30 m/s risks cross-draft escape and >0.60 m/s (120 FPM) induces operator wake rollback."
+    },
+    {
+      "id": "sf6-tracer-gas",
+      "term": "SF6 Tracer Gas Test (AM / AI / AU)",
+      "symbol": "SF6",
+      "unit": "ppm (4.0 L/min)",
+      "definition": "Sulfur hexafluoride challenge gas released inside the fume hood work zone to quantitatively detect trace fume escape at an operator mannequin breathing zone across As-Manufactured (AM), As-Installed (AI), and As-Used (AU) conditions.",
+      "note": "SF6 is inert and absent from normal room air, enabling parts-per-billion (ppb) leakage detection."
+    },
+    {
+      "id": "vav-venturi-valve",
+      "term": "VAV Venturi Valve",
+      "symbol": "VAV-VV",
+      "unit": "<1 s / 10:1–20:1",
+      "definition": "Fast-acting, mechanically pressure-independent Variable Air Volume airflow control valve using an internal calibrated spring-cone assembly inside a Venturi throat to maintain precise exhaust flow despite manifold pressure swings.",
+      "note": "Immune to acid-mist sensor fouling and requires zero upstream straight duct runs; standard for multi-hood VAV labs."
+    },
+    {
+      "id": "cav-system",
+      "term": "Constant Air Volume (CAV)",
+      "symbol": "CAV",
+      "unit": "1:1 turndown",
+      "definition": "Fixed-volume fume hood exhaust architecture that draws 100% peak airflow continuously regardless of sash height, relying on a mechanical bypass grille to prevent excessive velocity as the sash closes.",
+      "note": "Lower upfront controls cost and mandatory for dedicated perchloric acid hoods, but incurs 40–65% higher conditioned MUA energy costs on multi-hood banks."
+    },
+    {
+      "id": "diversity-factor",
+      "term": "Diversity Factor",
+      "symbol": "DF",
+      "unit": "0.60–1.00",
+      "definition": "Ratio of expected simultaneous peak exhaust demand to the sum of all individual VAV fume hood maximum flows, enabling right-sizing of central risers, chillers, and rooftop abatement plants.",
+      "note": "Typically 0.60–0.75 for >=10 research hoods; must remain 1.00 for CAV banks and teaching labs where all hoods open simultaneously."
+    },
+    {
+      "id": "ach",
+      "term": "Air Changes per Hour (ACH)",
+      "symbol": "ACH",
+      "unit": "h⁻¹",
+      "definition": "Number of times the entire room air volume is completely replaced by conditioned supply and exhaust airflow in one hour: ACH = Q (m³/h) / Room Volume (m³).",
+      "note": "Occupied chemical labs typically target 6–12 ACH; pathology/isolation rooms >=12 ACH; cleanroom wet benches 15–60+ ACH."
+    },
+    {
+      "id": "negative-pressure-offset",
+      "term": "Negative Pressure Offset",
+      "symbol": "ΔP / ΔQ",
+      "unit": "Pa (in. w.g.) / m³/h",
+      "definition": "Controlled excess of room exhaust airflow over room supply airflow that maintains lower static pressure (-5 to -15 Pa) inside chemical laboratories relative to adjacent clean corridors.",
+      "note": "Prevents fugitive acid or solvent odors from escaping into offices and hallways even when laboratory doors open."
+    },
+    {
+      "id": "perchloric-acid-washdown",
+      "term": "Perchloric Acid Wash-Down System",
+      "symbol": "HClO4 Wash-Down",
+      "unit": ">=2% slope",
+      "definition": "Integrated internal water spray-nozzle network spanning behind the fume hood baffle, along the entire dedicated exhaust duct, and inside the exhaust fan housing to dissolve shock-sensitive perchlorate salt deposits.",
+      "note": "Mandatory under NFPA 45 Chapter 7 whenever perchloric acid is heated; ductwork must slope >=1:50 back to drain."
+    },
+    {
+      "id": "airfoil-sill",
+      "term": "Aerodynamic Airfoil Sill",
+      "symbol": "Airfoil",
+      "unit": "mm profile",
+      "definition": "Contoured front entry sill along the bottom edge of a fume hood opening that smooths incoming air over the work surface and sweeps heavy vapors along the deck into the lower baffle slot.",
+      "note": "Prevents dead-zone vortex separation at the worktop lip and enables safe 0.30–0.40 m/s low-flow operation."
+    },
+    {
+      "id": "sash-stop",
+      "term": "Working Sash Stop (450 / 500 mm)",
+      "symbol": "H_sash",
+      "unit": "mm (in)",
+      "definition": "Physical mechanical detent restricting normal fume hood vertical sash opening to 450 mm (18 in, ASHRAE/ANSI/NFPA) or 500 mm (19.7 in, EN 14175) with an audible/visual override alarm for apparatus setup.",
+      "note": "Caps peak exhaust demand, maintains predictable face velocity, and shields the operator's face from splash hazards."
+    },
+    {
+      "id": "polycarbonate-sash-hf",
+      "term": "Polycarbonate / Clear PVC Sash for HF",
+      "symbol": "PC / PVC-C Sash",
+      "unit": "mm glazing",
+      "definition": "Silica-free transparent polymer sash glazing specified in hydrofluoric acid (HF) fume hoods to eliminate glass frosting, etching, and shattering caused by HF reacting with SiO2 in tempered glass.",
+      "note": "Must be paired with seamless welded PP-H or PVDF interior liners; verify compatibility if concentrated organic solvents are co-used."
+    },
+    {
+      "id": "make-up-air",
+      "term": "Conditioned Make-Up Air (MUA)",
+      "symbol": "MUA",
+      "unit": "m³/h (CFM)",
+      "definition": "100% outside air filtered, heated, cooled, and dehumidified by central Air Handling Units to replace air continuously exhausted by laboratory fume hoods.",
+      "note": "MUA thermal conditioning accounts for 60–80% of total HVAC operating expense in once-through chemical laboratories."
+    },
+    {
+      "id": "duct-transport-velocity",
+      "term": "Minimum Duct Transport Velocity",
+      "symbol": "V_duct",
+      "unit": "m/s (FPM)",
+      "definition": "Minimum airflow speed inside exhaust branches and headers required to carry suspended acid droplets and condensable vapors to the rooftop fan without liquid dropout or pooling.",
+      "note": "Target 8–12 m/s (1,600–2,400 FPM) for general chemical headers and 10–12.7 m/s (2,000–2,500 FPM) for wet acid/perchloric ducts."
+    },
+    {
+      "id": "cross-draft-velocity",
+      "term": "Room Cross-Draft Velocity",
+      "symbol": "V_cross",
+      "unit": "m/s (FPM)",
+      "definition": "Ambient room air movement passing laterally across the front of a fume hood caused by supply diffusers, pedestrian traffic, or opening doors.",
+      "note": "Must be kept <=0.15 m/s (<=30 FPM, ideally <=50% of hood face velocity) to avoid stripping vapors out of low-flow hoods."
+    },
+    {
+      "id": "rear-baffle-slots",
+      "term": "3-Slot Rear Exhaust Baffle",
+      "symbol": "Baffle",
+      "unit": "Top / Mid / Bottom",
+      "definition": "Internal vertical partition mounted in front of the rear exhaust plenum with engineered bottom, middle, and top slots to capture heavy dense vapors, work-zone fumes, and buoyant hot gases uniformly.",
+      "note": "Blocking the lower baffle slot with reagent bottles destroys work-surface sweep and causes ASHRAE 110 AU failures."
+    },
+    {
+      "id": "rooftop-scrubber-boundary",
+      "term": "Rooftop Abatement Interface Boundary",
+      "symbol": "Indoor -> Roof",
+      "unit": "System Scope",
+      "definition": "Engineering demarcation where indoor laboratory capture systems (fume hoods, VAV Venturi valves, PP/PPs risers) hand off concentrated exhaust streams to rooftop centrifugal fans, packed-bed wet scrubbers, or carbon adsorbers.",
+      "note": "Use this hub for indoor lab containment and VAV sizing; use the companion Industrial Emissions Compliance Hub for rooftop scrubber sizing."
+    }
+  ]
+}

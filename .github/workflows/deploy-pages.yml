@@ -1,0 +1,105 @@
+name: Deploy Lab Exhaust GEO Hub to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      deploy_mode:
+        description: "Deployment mode override (auto = use config/site.config.json)"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - ghpages
+          - cname
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build & 7-Gate GEO Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build static lab exhaust hub
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          DEPLOY_MODE_INPUT: ${{ inputs.deploy_mode || 'auto' }}
+        run: |
+          set -euo pipefail
+          if [ "$DEPLOY_MODE_INPUT" != "auto" ] && [ -n "$DEPLOY_MODE_INPUT" ]; then
+            node scripts/build.mjs "--mode=${DEPLOY_MODE_INPUT}"
+          else
+            npm run build
+          fi
+
+          if [ -n "${INDEXNOW_KEY:-}" ]; then
+            if printf '%s' "$INDEXNOW_KEY" | grep -Eq '^[a-zA-Z0-9-]{8,128}$'; then
+              if [ ! -f "dist/${INDEXNOW_KEY}.txt" ]; then
+                printf '%s\n' "$INDEXNOW_KEY" > "dist/${INDEXNOW_KEY}.txt"
+              fi
+            fi
+          fi
+
+      - name: Run 7-Gate GEO & Redline Self-Check
+        env:
+          DEPLOY_MODE_INPUT: ${{ inputs.deploy_mode || 'auto' }}
+        run: |
+          set -euo pipefail
+          if [ "$DEPLOY_MODE_INPUT" != "auto" ] && [ -n "$DEPLOY_MODE_INPUT" ]; then
+            node scripts/geo-self-check.mjs "--mode=${DEPLOY_MODE_INPUT}"
+          else
+            npm run check
+          fi
+
+      - name: Preview IndexNow payload (dry-run)
+        run: npm run indexnow:dry
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy static site to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  indexnow:
+    name: Trigger IndexNow Ping (Optional)
+    needs: deploy
+    uses: ./.github/workflows/indexnow-ping.yml
+    with:
+      deploy_mode: ${{ inputs.deploy_mode || 'auto' }}
+      dry_run: false
+      propagation_delay_seconds: 15
+      non_blocking: true
+    secrets:
+      INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}

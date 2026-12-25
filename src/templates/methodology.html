@@ -1,0 +1,248 @@
+<header class="page-header">
+  <div class="container">
+    <div class="subhero-row">
+      <div class="subhero-main">
+        <span class="section-kicker">Methodology, Standards Basis &amp; Open Data Governance</span>
+        <h1>{{PAGE_HEADING}}</h1>
+        <div class="doc-meta-strip">
+          <span>Maintainer: <strong>{{PUBLISHER_NAME}}</strong></span>
+          <span>Parent Org: <strong>{{PARENT_ORG_NAME}}</strong></span>
+          <span>Last Reviewed: <time datetime="{{LAST_UPDATED}}">{{LAST_UPDATED}}</time></span>
+          <span>License: <a href="{{LICENSE_URL}}" rel="license noopener">{{LICENSE_NAME}}</a></span>
+        </div>
+      </div>
+
+      <div class="subhero-actions no-print">
+        <a class="btn btn-sm btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Markdown Twin (.md)</a>
+        <a class="btn btn-sm" href="{{BASE_PATH}}/CITATION.cff">CITATION.cff</a>
+        <a class="btn btn-sm" href="{{REPO_URL}}" rel="noopener">GitHub Repo</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container" style="padding-top:1.25rem;">
+  <section class="geo-answer-box" aria-label="Laboratory ventilation methodology direct summary">
+    <div class="geo-answer-label">
+      <span>Methodology Direct Summary</span>
+      <span class="badge badge-info">Transparent Lab HVAC Basis</span>
+    </div>
+    <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
+  </section>
+
+  <div class="doc-utility-bar no-print" aria-label="Document citation and machine-readable links">
+    <div class="citation-toolbar" role="group" aria-label="Copy citation format">
+      <span class="toolbar-label">Cite Methodology:</span>
+      <button type="button" class="btn btn-sm" data-copy-citation="apa">APA</button>
+      <button type="button" class="btn btn-sm" data-copy-citation="ieee">IEEE</button>
+      <button type="button" class="btn btn-sm" data-copy-citation="bibtex">BibTeX</button>
+      <button type="button" class="btn btn-sm" data-copy-citation="markdown">Markdown</button>
+    </div>
+    <div class="md-twin-group">
+      <a class="btn btn-sm btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View as Markdown for AI Agents</a>
+      <button type="button" class="btn btn-sm" data-print-page>Print A4 PDF</button>
+      <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
+    </div>
+  </div>
+</div>
+
+<section class="section" aria-labelledby="sizing-basis-heading">
+  <div class="container">
+    <span class="section-kicker">Deterministic Screening Equations</span>
+    <h2 id="sizing-basis-heading" style="margin-top:0;border:0;padding:0;">Fume Hood Airflow, VAV Diversity, Duct Sizing &amp; Safety Interlocks</h2>
+
+    <div class="card-grid-2" style="margin-top:1.25rem;">
+      <article class="card">
+        <div class="card-meta">
+          <span class="badge badge-info">AERODYNAMICS</span>
+          <span>ASHRAE 110 / EN 14175 Basis</span>
+        </div>
+        <h3 class="card-title">Face Velocity &amp; Peak Fume Hood Exhaust</h3>
+        <p class="card-excerpt">
+          Per-hood peak exhaust volumetric airflow is computed from effective clear sash aperture width
+          (<code>W<sub>eff</sub> = W<sub>nominal</sub> &minus; 0.22 m</code> for side mullions), working sash stop height
+          (<code>450 / 500 / 600 mm</code>), and design face velocity (<code>V<sub>f</sub> = 0.30–0.60 m/s</code>):
+        </p>
+        <pre><code>Q_hood_m3h = W_eff_m * H_sash_m * Vf_ms * 3600
+Q_hood_cfm = Q_hood_m3h / 1.699
+Vf_fpm     = Vf_ms * 196.85</code></pre>
+        <p style="font-size:0.86rem;margin-bottom:0;">
+          High-performance VAV hoods validated under ASHRAE 110 (<code>AM 0.05 / AI 0.10 ppm</code> SF<sub>6</sub>) or
+          EN 14175-3 typically target <code>0.30–0.50 m/s</code> (<code>60–100 FPM</code>) with room cross-drafts held below <code>0.15 m/s</code>.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-meta">
+          <span class="badge badge-ok">VAV ENERGY</span>
+          <span>Venturi Turndown &amp; MUA Savings</span>
+        </div>
+        <h3 class="card-title">VAV Diversity Factor &amp; Make-Up Air Reduction</h3>
+        <p class="card-excerpt">
+          Unlike constant air volume (CAV) exhaust that runs at 100% peak flow continuously, pressure-independent VAV
+          Venturi valves modulate exhaust within <code>&lt;1 s</code> as sashes close, maintaining minimum chamber dilution
+          (typically <code>25–30%</code> of peak per ANSI Z9.5 / NFPA 45):
+        </p>
+        <pre><code>Q_vav_avg   = N * Q_hood * ((1 - f_idle) + f_idle * r_min)
+MUA_save_%  = (1 - Q_vav_avg / Q_peak_total) * 100</code></pre>
+        <p style="font-size:0.86rem;margin-bottom:0;">
+          At a typical <code>60%</code> sash-closed idle share, VAV control cuts conditioned make-up air (MUA) heating/cooling loads by
+          <code>~40–60%</code> while preserving safe inward face capture.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-meta">
+          <span class="badge badge-warn">DUCT &amp; CASCADE</span>
+          <span>Transport Velocity &amp; Room Offset</span>
+        </div>
+        <h3 class="card-title">Branch/Main Duct Sizing &amp; Negative-Pressure Offset</h3>
+        <p class="card-excerpt">
+          Corrosion-resistant PP/PPs/FRP exhaust branches and headers are sized to hold duct transport velocity inside
+          <code>V<sub>duct</sub> = 8–12 m/s</code> (preventing acid condensate dropout while avoiding excessive acoustic noise):
+        </p>
+        <pre><code>D_duct_mm = 1000 * sqrt((4 * Q_m3s) / (pi * V_duct))
+Q_supply  = Q_exhaust_total - Q_offset  (ΔP = -5 to -15 Pa)</code></pre>
+        <p style="font-size:0.86rem;margin-bottom:0;">
+          A volumetric exhaust excess of <code>10–15%</code> (typically <code>150–350 m&sup3;/h</code> per closed door)
+          sustains a clean-to-dirty containment gradient (<code>0 Pa</code> corridor &rarr; <code>-5 Pa</code> ante-room &rarr; <code>-15 Pa</code> acid lab).
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-meta">
+          <span class="badge badge-danger">SAFETY GATES</span>
+          <span>5 Deterministic Lab Interlocks</span>
+        </div>
+        <h3 class="card-title">Chemical Hazard Rules &amp; Rooftop Boundary</h3>
+        <ul style="margin:0;padding-left:1.2rem;font-size:0.9rem;">
+          <li><strong>Perchloric Acid:</strong> Dedicated water wash-down hood, vertical duct &amp; fan; zero organic sealants; never manifold.</li>
+          <li><strong>HF Digestion:</strong> Bans tempered glass sash &amp; fiberglass FRP; mandates polycarbonate/acrylic sash + PP-H/PVDF liner.</li>
+          <li><strong>Velocity Bounds:</strong> Flags <code>&lt;0.30 m/s</code> cross-draft breach and <code>&gt;0.60 m/s</code> operator-chest eddy rollback.</li>
+          <li><strong>Flammable Solvents:</strong> NFPA 45 Class I Div 1/2 electrical, spark-resistant fan &amp; grounded PPs-el ducting.</li>
+          <li><strong>Rooftop Boundary:</strong> Indoor hoods &amp; VAV controls sit here; rooftop wet scrubbers relay to the <a href="https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/standards/" rel="noopener">Industrial Emissions Hub</a>.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-surface" aria-labelledby="governance-heading">
+  <div class="container">
+    <span class="section-kicker">Attribution, Licensing &amp; Scope Boundaries</span>
+    <h2 id="governance-heading" style="margin-top:0;border:0;padding:0;">Registry Governance &amp; Laboratory Engineering Consultation</h2>
+
+    <div class="card" style="margin-top:1.25rem;">
+      <dl class="geo-meta-dl" style="margin-top:0;padding-top:0;border-top:0;">
+        <div>
+          <dt>Maintaining Division</dt>
+          <dd>{{PUBLISHER_NAME}}</dd>
+        </div>
+        <div>
+          <dt>Parent Organization</dt>
+          <dd>{{PARENT_ORG_NAME}}</dd>
+        </div>
+        <div>
+          <dt>Open Data License</dt>
+          <dd><a href="{{LICENSE_URL}}" rel="license noopener">{{LICENSE_NAME}}</a></dd>
+        </div>
+        <div>
+          <dt>Last Verification Date</dt>
+          <dd><time datetime="{{LAST_UPDATED}}">{{LAST_UPDATED}}</time></dd>
+        </div>
+        <div>
+          <dt>Public Repository</dt>
+          <dd><a href="{{REPO_URL}}" rel="noopener">GitHub Source &amp; Issues</a></dd>
+        </div>
+      </dl>
+
+      <div class="screener-handoff" style="margin-top:1rem;">
+        <p>
+          <strong>Project-Specific Lab Layout &amp; FAT Verification:</strong> This public registry is intentionally non-commercial
+          and standards-driven for screening. For custom PP/FRP fume hood drawings, VAV Venturi valve schedules, or factory acceptance
+          testing protocols, submit your laboratory parameters directly.
+        </p>
+        <a class="btn btn-primary" href="{{RFQ_HANDOFF_URL}}" target="_blank" rel="noopener">
+          Submit Lab Engineering Inquiry &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="manufacturing-footprint" class="section" aria-labelledby="footprint-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Verified Publisher Provenance &amp; Factory Evidence</span>
+        <h2 id="footprint-heading">Verified Global Manufacturing Footprint &amp; Factory Evidence</h2>
+      </div>
+      <span class="badge badge-ok">Direct OEM &middot; Audited Scope</span>
+    </div>
+    <p class="section-lead">
+      Factual corporate and production provenance distinguishing the Shenzhen Guangming R&amp;D and international sales headquarters
+      from 4 major China production bases, 30+ domestic subsidiary factories, 2 Vietnam overseas branches (Bac Giang &amp; Ho Chi Minh City),
+      11 verified certifications, and in-house fabrication QA inspection records.
+    </p>
+
+    <div class="footprint-slot">
+      {{MANUFACTURING_FOOTPRINT_HTML}}
+    </div>
+
+    <div id="factory-evidence-gallery" class="media-gallery-block">
+      <div class="section-header" style="margin-bottom:1rem;">
+        <div>
+          <span class="section-kicker">Local Static WebP Evidence (Zero External Hotlinks)</span>
+          <h3 style="margin:0;">In-House Thermoplastic Fabrication, Extrusion Welding &amp; QA Gallery</h3>
+        </div>
+        <span class="badge badge-neutral">6 Verified Workshop &amp; FAT Photos</span>
+      </div>
+      <div class="media-gallery-slot media-gallery-full">
+        {{VERIFIED_MEDIA_GALLERY_HTML}}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-surface" aria-labelledby="meth-companion-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Ecosystem Separation</span>
+        <h2 id="meth-companion-heading">Companion Open-Source Engineering Tools</h2>
+      </div>
+    </div>
+    <div class="card-grid-2">
+      {{COMPANION_TOOLS_CARDS_HTML}}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="meth-api-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Open Data Interfaces</span>
+        <h2 id="meth-api-heading">Machine-Readable API &amp; AI Crawler Endpoints</h2>
+      </div>
+      <a class="btn btn-sm btn-teal" href="{{BASE_PATH}}/llms.txt">Open llms.txt</a>
+    </div>
+    <div class="spec-table-wrap" tabindex="0" role="region" aria-label="Machine-readable static laboratory compliance data endpoints">
+      {{API_ENDPOINTS_TABLE_HTML}}
+    </div>
+  </div>
+</section>
+
+<section id="methodology-glossary" class="section section-surface" aria-labelledby="meth-glossary-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Reference Terminology</span>
+        <h2 id="meth-glossary-heading">Standard Laboratory HVAC Symbols, Units &amp; Definitions</h2>
+      </div>
+    </div>
+    <div class="glossary-wrap">
+      {{GLOSSARY_DL_HTML}}
+    </div>
+  </div>
+</section>

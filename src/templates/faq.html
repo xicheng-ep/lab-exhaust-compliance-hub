@@ -1,0 +1,85 @@
+<header class="page-header">
+  <div class="container">
+    <div class="subhero-row">
+      <div class="subhero-main">
+        <span class="section-kicker">Laboratory Exhaust Q&amp;A &amp; Terminology Registry</span>
+        <h1>{{PAGE_HEADING}}</h1>
+        <div class="doc-meta-strip">
+          <span>Indexed Answers: <strong>{{FAQ_COUNT}} Entries</strong></span>
+          <span>Format: <strong>Direct-Answer + Cited Standards + HVAC Glossary</strong></span>
+        </div>
+      </div>
+
+      <div class="subhero-actions no-print">
+        <a class="btn btn-sm btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Markdown Twin (.md)</a>
+        <a class="btn btn-sm" href="{{BASE_PATH}}/api/faqs.json">faqs.json</a>
+        <a class="btn btn-sm" href="{{BASE_PATH}}/api/glossary.json">glossary.json</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container" style="padding-top:1.25rem;">
+  <section class="geo-answer-box" aria-label="Direct laboratory FAQ registry summary">
+    <div class="geo-answer-label">
+      <span>Direct Laboratory Engineering Summary</span>
+      <span class="badge badge-info">{{FAQ_COUNT}} Verified Q&amp;As</span>
+    </div>
+    <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
+  </section>
+
+  <div class="doc-utility-bar no-print" aria-label="Document citation and machine-readable links">
+    <div class="citation-toolbar" role="group" aria-label="Copy citation format">
+      <span class="toolbar-label">Cite FAQ:</span>
+      <button type="button" class="btn btn-sm" data-copy-citation="apa">APA</button>
+      <button type="button" class="btn btn-sm" data-copy-citation="ieee">IEEE</button>
+      <button type="button" class="btn btn-sm" data-copy-citation="bibtex">BibTeX</button>
+      <button type="button" class="btn btn-sm" data-copy-citation="markdown">Markdown</button>
+    </div>
+    <div class="md-twin-group">
+      <a class="btn btn-sm btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View as Markdown for AI Agents</a>
+      <button type="button" class="btn btn-sm" data-print-page>Print A4 PDF</button>
+      <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
+    </div>
+  </div>
+</div>
+
+<section class="section" aria-labelledby="faq-registry-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Searchable Laboratory Ventilation Q&amp;A</span>
+        <h2 id="faq-registry-heading">Frequently Asked Fume Hood, VAV &amp; Room Pressure Questions</h2>
+      </div>
+      <span class="mono" style="font-size:0.82rem;color:var(--ink-muted);" data-faq-count>{{FAQ_COUNT}} Technical Q&amp;A Entries</span>
+    </div>
+
+    <div class="faq-controls no-print">
+      <label for="faq-search-input" class="sr-only">Search laboratory exhaust frequently asked questions</label>
+      <input id="faq-search-input" type="search" class="table-search-input" data-faq-search placeholder="Search by standard, hazard, or metric (e.g., ASHRAE 110, EN 14175, VAV Venturi, perchloric, HF, -15 Pa, ACH)..." autocomplete="off">
+      <div class="faq-categories" role="group" aria-label="Filter laboratory questions by category">
+        {{FAQ_CATEGORIES_HTML}}
+      </div>
+    </div>
+
+    <div class="faq-list" id="faq-list">
+      {{FAQ_LIST_HTML}}
+    </div>
+  </div>
+</section>
+
+<section id="glossary" class="section section-surface" aria-labelledby="glossary-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Dual-Unit &amp; Containment Definitions</span>
+        <h2 id="glossary-heading">Laboratory Exhaust &amp; HVAC Engineering Glossary</h2>
+      </div>
+      <a class="btn btn-sm" href="{{BASE_PATH}}/api/glossary.json">glossary.json API</a>
+    </div>
+
+    <div class="glossary-wrap">
+      {{GLOSSARY_DL_HTML}}
+    </div>
+  </div>
+</section>

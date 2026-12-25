@@ -1,0 +1,103 @@
+name: IndexNow Ping (Bing & ChatGPT Search)
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy_mode:
+        description: "Deployment mode (auto = use config/site.config.json)"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - ghpages
+          - cname
+      dry_run:
+        description: "Dry-run only (preview JSON payload without contacting api.indexnow.org)"
+        required: false
+        default: false
+        type: boolean
+      propagation_delay_seconds:
+        description: "Seconds to wait before pinging"
+        required: false
+        default: 0
+        type: number
+  workflow_call:
+    inputs:
+      deploy_mode:
+        required: false
+        default: "auto"
+        type: string
+      dry_run:
+        required: false
+        default: false
+        type: boolean
+      propagation_delay_seconds:
+        required: false
+        default: 15
+        type: number
+      non_blocking:
+        required: false
+        default: true
+        type: boolean
+    secrets:
+      INDEXNOW_KEY:
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  ping-indexnow:
+    name: Submit Sitemap URLs to IndexNow
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build sitemap.xml cleanly
+        env:
+          DEPLOY_MODE_INPUT: ${{ inputs.deploy_mode || 'auto' }}
+        run: |
+          set -euo pipefail
+          if [ "$DEPLOY_MODE_INPUT" != "auto" ] && [ -n "$DEPLOY_MODE_INPUT" ]; then
+            node scripts/build.mjs "--mode=${DEPLOY_MODE_INPUT}"
+          else
+            npm run build
+          fi
+
+      - name: Wait for GitHub Pages CDN propagation
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          DELAY_SECONDS: ${{ inputs.propagation_delay_seconds || 0 }}
+        run: |
+          if [ "$DRY_RUN" != "true" ] && [ -n "${INDEXNOW_KEY:-}" ] && [ "${DELAY_SECONDS:-0}" -gt 0 ]; then
+            sleep "$DELAY_SECONDS"
+          fi
+
+      - name: Submit URLs to api.indexnow.org
+        continue-on-error: ${{ inputs.non_blocking == true }}
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          NON_BLOCKING: ${{ inputs.non_blocking == true }}
+        run: |
+          set -euo pipefail
+          if [ "$DRY_RUN" = "true" ]; then
+            npm run indexnow:dry
+          elif [ "$NON_BLOCKING" = "true" ]; then
+            node scripts/indexnow.mjs --optional
+          else
+            if [ -z "${INDEXNOW_KEY:-}" ]; then
+              echo "::notice::INDEXNOW_KEY secret not set yet; running dry-run preview."
+              npm run indexnow:dry
+              exit 0
+            fi
+            npm run indexnow
+          fi

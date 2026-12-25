@@ -1,0 +1,42 @@
+name: GEO Audit CI (Dual-Mode Verification)
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "geo-audit-ci-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  audit-deploy-modes:
+    name: Build & 7-Gate Audit (${{ matrix.mode }} mode)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mode:
+          - ghpages
+          - cname
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build site in ${{ matrix.mode }} mode
+        run: npm run build:${{ matrix.mode }}
+
+      - name: Run 7-Gate GEO Self-Check (${{ matrix.mode }})
+        run: npm run check:${{ matrix.mode }}
+
+      - name: Validate IndexNow sitemap extraction (${{ matrix.mode }})
+        run: npm run indexnow:dry
